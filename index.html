@@ -6,8 +6,10 @@
   <meta name="theme-color" content="#f97316" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CF Tracker" />
   <title>CrossFit PR Tracker</title>
   <link id="pwaManifestLink" rel="manifest" href="" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='36' y='36' width='440' height='440' rx='88' fill='%23f97316'/%3E%3Cpath d='M138 138l236 236M420 420l-22-22M92 92l22 22M372 428l56-56M84 140l56-56M108 208l100-100M304 404l100-100' stroke='%2309090b' stroke-width='38' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -71,11 +73,12 @@
         </div>
         <div class="truncate">
           <h1 class="font-display text-lg leading-none tracking-wide uppercase text-white truncate">CrossFit <span class="text-orange-500">PR Tracker</span></h1>
-          <p class="text-[11px] text-zinc-400 mt-0.5 truncate">1RM Epley • Skills • WOD</p>
+          <p class="text-[11px] text-zinc-400 mt-0.5 truncate">1RM Epley • Skills • WOD • PWA</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
+        <span id="syncBadge" class="hidden px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Drive ON</span>
         <button id="btnReset" type="button" title="Réinitialiser" class="min-w-[38px] min-h-[38px] px-2 rounded-xl bg-surface-800 hover:bg-red-950/60 border border-zinc-700/70 hover:border-red-800/70 text-zinc-400 hover:text-red-400 flex items-center justify-center active:scale-95 transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
@@ -109,7 +112,7 @@
         </div>
         <div class="bg-surface-900 border border-zinc-800/80 rounded-2xl p-3 text-center">
           <p class="text-[11px] text-zinc-400 uppercase tracking-wider font-semibold">Skills</p>
-          <p id="statSkills" class="font-display text-2xl text-emerald-400 mt-0.5">0/16</p>
+          <p id="statSkills" class="font-display text-2xl text-emerald-400 mt-0.5">0/25</p>
         </div>
       </div>
 
@@ -169,6 +172,22 @@
             Enregistrer la performance
           </button>
         </form>
+
+        <!-- Synchronisation auto Google Sheets / Drive -->
+        <div class="mt-6 pt-5 border-t border-zinc-800/80">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Sync Auto Google Sheets (Drive)</h3>
+            <span id="sheetSyncStatus" class="text-[10px] text-zinc-500">Non configuré</span>
+          </div>
+          <p class="text-[11px] text-zinc-400 mb-2.5">Colle l'URL de ton Google Apps Script (stockée uniquement sur ce téléphone). Chaque PR enregistré sera envoyé automatiquement dans ton Sheet.</p>
+          <div class="space-y-2">
+            <input id="inputSheetUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full min-h-[42px] px-3.5 rounded-xl bg-surface-800 border border-zinc-700 text-white text-xs placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btnSaveSheetUrl" type="button" class="min-h-[38px] rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-bold text-emerald-300 transition">Enregistrer l'URL</button>
+              <button id="btnTestSheetUrl" type="button" class="min-h-[38px] rounded-xl bg-surface-800 hover:bg-surface-700 border border-zinc-700 text-xs font-semibold text-zinc-200 transition">Tester l'envoi</button>
+            </div>
+          </div>
+        </div>
 
         <div class="mt-5 pt-4 border-t border-zinc-800/80">
           <button id="btnAddReset" type="button" class="w-full min-h-[42px] rounded-xl bg-surface-800 hover:bg-red-950/60 border border-zinc-700/70 text-xs font-semibold text-red-300 transition">Réinitialiser les données</button>
@@ -482,6 +501,7 @@
 
       const STORAGE_KEY = 'crossfit_pr_tracker_v4';
       const LEGACY_KEYS = ['crossfit_pr_tracker_v3', 'crossfit_pr_tracker_v2', 'crossfit_pr_tracker_v1'];
+      const SHEET_URL_KEY = 'crossfit_pr_sheet_url';
 
       const LIFTS = [
         'Back Squat',
@@ -674,6 +694,55 @@
         }, 2200);
       }
 
+      // --- Google Sheets / Drive Sync ---
+      function getSheetUrl() {
+        try {
+          return window.localStorage.getItem(SHEET_URL_KEY) || '';
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function updateSheetSyncUI() {
+        const url = getSheetUrl();
+        const input = document.getElementById('inputSheetUrl');
+        const status = document.getElementById('sheetSyncStatus');
+        const badge = document.getElementById('syncBadge');
+        if (input && !input.value && url) input.value = url;
+        if (status) {
+          status.textContent = url ? 'Actif' : 'Non configuré';
+          status.className = `text-[10px] font-semibold ${url ? 'text-emerald-400' : 'text-zinc-500'}`;
+        }
+        if (badge) badge.classList.toggle('hidden', !url);
+      }
+
+      async function sendPrToSheet(entry, isTest = false) {
+        const url = getSheetUrl();
+        if (!url) {
+          if (isTest) showToast('Enregistre d’abord ton URL Apps Script', 'error');
+          return;
+        }
+        try {
+          const payload = {
+            date: entry.date,
+            lift: entry.lift,
+            weight: entry.weight,
+            reps: entry.reps,
+            est1RM: calculate1RM(entry.weight, entry.reps)
+          };
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          if (isTest) showToast('Ligne test envoyée au Sheet !', 'emerald');
+        } catch (err) {
+          console.warn('Erreur sync Sheet:', err);
+          if (isTest) showToast('Erreur d’envoi (vérifie le réseau/URL)', 'error');
+        }
+      }
+
       function getAudioContext() {
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -713,6 +782,7 @@
           if (tabId === 'prs') renderPRs();
           else if (tabId === 'chart') renderChartView();
           else if (tabId === 'skills') renderSkills();
+          else if (tabId === 'add') updateSheetSyncUI();
           else if (tabId === 'wod') {
             updateWodBanInfo();
             renderFocusSkillsChips();
@@ -724,19 +794,28 @@
         }
       }
 
-      function setupPwaLocal() {
+      function setupPwa() {
         try {
+          const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='36' y='36' width='440' height='440' rx='88' fill='%23f97316'/%3E%3Cpath d='M138 138l236 236M420 420l-22-22M92 92l22 22M372 428l56-56M84 140l56-56M108 208l100-100M304 404l100-100' stroke='%2309090b' stroke-width='38' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E";
           const manifest = {
             name: 'CrossFit PR Tracker',
             short_name: 'CF Tracker',
-            start_url: '.',
+            start_url: './',
             display: 'standalone',
             background_color: '#09090b',
-            theme_color: '#f97316'
+            theme_color: '#f97316',
+            icons: [
+              { src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+              { src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+            ]
           };
           const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
           const link = document.getElementById('pwaManifestLink');
           if (link) link.href = URL.createObjectURL(blob);
+
+          if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+          }
         } catch (_) {}
       }
 
@@ -1359,7 +1438,6 @@
           return { name, reps: isLift ? '6-8 reps' : '8-10 reps', note: isLift ? 'Focus haltéro' : 'Focus skill', lift: isLift ? normalizeLiftName(name) : undefined, pct: isLift ? 65 : undefined };
         });
 
-        // Intégrer un ergo dans ~55% des WODs (hors Tabata) si compatible avec l'orientation et s'il reste de la place
         const compatibleErgos = WOD_POOL.ERGO.filter(e => e.focus.includes(focus) && !focusPicked.some(fp => normalizeLabel(fp.name) === normalizeLabel(e.name)));
         const remainingPool = filteredPool.filter(e => !focusPicked.some(fp => normalizeLabel(fp.name) === normalizeLabel(e.name)));
         const slotsLeft = Math.max(0, count - focusPicked.length);
@@ -1540,7 +1618,6 @@
           }, 1000);
         };
 
-        // Décompte 5-4-3-2-1-GO uniquement au départ initial
         if (wodSecondsElapsed === 0) {
           getAudioContext();
           let count = 5;
@@ -1608,6 +1685,7 @@
       function init() {
         try {
           appData = loadData();
+          updateSheetSyncUI();
 
           const inputLift = document.getElementById('inputLift');
           const chartLift = document.getElementById('chartLiftSelect');
@@ -1617,6 +1695,22 @@
           if (chartLift) {
             chartLift.innerHTML = LIFTS.map(l => `<option value="${l}">${l}</option>`).join('');
           }
+
+          document.getElementById('btnSaveSheetUrl')?.addEventListener('click', () => {
+            const val = (document.getElementById('inputSheetUrl')?.value || '').trim();
+            try {
+              if (val) window.localStorage.setItem(SHEET_URL_KEY, val);
+              else window.localStorage.removeItem(SHEET_URL_KEY);
+              updateSheetSyncUI();
+              showToast(val ? 'URL Google Sheets enregistrée !' : 'Sync désactivée', val ? 'emerald' : 'orange');
+            } catch (_) {
+              showToast('Impossible de sauvegarder l’URL', 'error');
+            }
+          });
+
+          document.getElementById('btnTestSheetUrl')?.addEventListener('click', () => {
+            sendPrToSheet({ date: getTodayISO(), lift: 'TEST CONNEXION', weight: 100, reps: 1 }, true);
+          });
 
           document.getElementById('btnWodSave')?.addEventListener('click', saveCurrentWod);
           document.getElementById('btnOpenCustomWod')?.addEventListener('click', openCustomWodModal);
@@ -1715,7 +1809,6 @@
           const inputDate = document.getElementById('inputDate');
           if (inputDate) inputDate.value = getTodayISO();
 
-          // Délégation unique sur .nav-bar
           const navBar = document.querySelector('.nav-bar');
           if (navBar) {
             navBar.addEventListener('click', e => {
@@ -1724,7 +1817,6 @@
             });
           }
 
-          // Délégation sur cartes PR
           const prContainer = document.getElementById('prCardsContainer');
           if (prContainer) {
             prContainer.addEventListener('click', e => {
@@ -1742,7 +1834,6 @@
             });
           }
 
-          // Délégation suppression historique
           const histList = document.getElementById('historyList');
           if (histList) {
             histList.addEventListener('click', e => {
@@ -1759,7 +1850,6 @@
             });
           }
 
-          // Délégation Skills
           const skillsList = document.getElementById('skillsList');
           if (skillsList) {
             skillsList.addEventListener('click', e => {
@@ -1804,13 +1894,15 @@
               showToast('Vérifie les champs', 'error');
               return;
             }
-            appData.prs.push({ id: `pr-${Date.now()}`, lift, weight, reps, date });
+            const entry = { id: `pr-${Date.now()}`, lift, weight, reps, date };
+            appData.prs.push(entry);
             saveData();
+            sendPrToSheet(entry, false);
             document.getElementById('inputWeight').value = '';
             document.getElementById('inputReps').value = '1';
             updatePreview1RM();
             if (chartLift) chartLift.value = lift;
-            showToast(`${lift} enregistré !`);
+            showToast(getSheetUrl() ? `${lift} enregistré + envoyé au Sheet !` : `${lift} enregistré !`, 'emerald');
             switchTab('prs');
           });
 
@@ -1918,7 +2010,6 @@
             if (el) el.textContent = `Tour : ${wodRounds}`;
           });
 
-          // Reset
           document.getElementById('btnReset')?.addEventListener('click', triggerReset);
           document.getElementById('btnAddReset')?.addEventListener('click', triggerReset);
 
@@ -1929,7 +2020,7 @@
             if (typeof fn === 'function') fn();
           });
 
-          setupPwaLocal();
+          setupPwa();
           safeRenderTab('prs');
           updateWodBanInfo();
           renderFocusSkillsChips();
