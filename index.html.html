@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#f97316" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>CrossFit PR Tracker</title>
+  <link id="pwaManifestLink" rel="manifest" href="" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+          },
+          colors: {
+            accent: { DEFAULT: '#f97316', light: '#fb923c', dark: '#ea580c' },
+            surface: { 950: '#09090b', 900: '#121215', 800: '#1c1c21', 700: '#27272e' }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+      overscroll-behavior-y: none;
+    }
+    .font-display { font-family: 'Oswald', sans-serif; }
+    .safe-pb { padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px)); }
+    .nav-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tab-view { display: none; animation: fadeIn 0.16s ease-out; }
+    .tab-view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85) sepia(1) saturate(3) hue-rotate(345deg);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface-950 text-zinc-100 flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-surface-950/95 backdrop-blur-md border-b border-zinc-800/80 px-4 py-3">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0">
+          <svg class="w-5 h-5 text-zinc-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 6.5l11 11"/><path d="M21 21l-1-1"/><path d="M3 3l1 1"/>
+            <path d="M18 22l4-4"/><path d="M2 6l4-4"/><path d="M3 10l7-7"/><path d="M14 21l7-7"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="font-display text-lg leading-none tracking-wide uppercase text-white truncate">CrossFit <span class="text-orange-500">PR Tracker</span></h1>
+          <p class="text-[11px] text-zinc-400 mt-0.5 truncate">1RM Epley • Skills • WOD</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnReset" type="button" title="Réinitialiser" class="min-w-[38px] min-h-[38px] px-2 rounded-xl bg-surface-800 hover:bg-red-950/60 border border-zinc-700/70 hover:border-red-800/70 text-zinc-400 hover:text-red-400 flex items-center justify-center active:scale-95 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div id="toastInner" class="px-4 py-2.5 rounded-2xl bg-zinc-900/95 border border-orange-500/50 text-white text-sm font-medium shadow-2xl shadow-black/60 flex items-center gap-2 whitespace-nowrap">
+      <span id="toastIcon" class="w-2 h-2 rounded-full bg-orange-500"></span>
+      <span id="toastMsg">Enregistré</span>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="flex-1 w-full max-w-lg mx-auto px-4 pt-4 safe-pb">
+
+    <!-- ONGLET 1 : PRs -->
+    <section id="view-prs" class="tab-view active">
+      <div class="grid grid-cols-3 gap-2.5 mb-4">
+        <div class="bg-surface-900 border border-zinc-800/80 rounded-2xl p-3 text-center">
+          <p class="text-[11px] text-zinc-400 uppercase tracking-wider font-semibold">Entrées</p>
+          <p id="statTotalEntries" class="font-display text-2xl text-white mt-0.5">0</p>
+        </div>
+        <div class="bg-surface-900 border border-zinc-800/80 rounded-2xl p-3 text-center">
+          <p class="text-[11px] text-zinc-400 uppercase tracking-wider font-semibold">Max 1RM</p>
+          <p id="statBestLift" class="font-display text-2xl text-orange-400 mt-0.5">-</p>
+        </div>
+        <div class="bg-surface-900 border border-zinc-800/80 rounded-2xl p-3 text-center">
+          <p class="text-[11px] text-zinc-400 uppercase tracking-wider font-semibold">Skills</p>
+          <p id="statSkills" class="font-display text-2xl text-emerald-400 mt-0.5">0/16</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-400">Mes 17 mouvements</h2>
+        <span class="text-[11px] text-zinc-500">Formule Epley</span>
+      </div>
+      <div id="prCardsContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- ONGLET 2 : AJOUTER -->
+    <section id="view-add" class="tab-view">
+      <div class="bg-surface-900 border border-zinc-800/80 rounded-3xl p-5 shadow-xl">
+        <h2 class="font-display text-xl uppercase tracking-wide text-white mb-1">Encoder un PR</h2>
+        <p class="text-xs text-zinc-400 mb-5">Enregistre une nouvelle performance pour suivre ta progression.</p>
+
+        <form id="addPrForm" class="space-y-4">
+          <div>
+            <label for="inputLift" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Mouvement</label>
+            <select id="inputLift" required class="w-full min-h-[48px] px-4 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-base font-medium focus:outline-none focus:border-orange-500"></select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="inputWeight" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Poids (kg)</label>
+              <input id="inputWeight" type="number" inputmode="decimal" step="0.5" min="1" max="500" placeholder="ex: 85" required class="w-full min-h-[48px] px-4 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-lg font-bold focus:outline-none focus:border-orange-500" />
+            </div>
+            <div>
+              <label for="inputReps" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Répétitions</label>
+              <input id="inputReps" type="number" inputmode="numeric" step="1" min="1" max="100" value="1" required class="w-full min-h-[48px] px-4 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-lg font-bold focus:outline-none focus:border-orange-500" />
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <span class="text-[11px] text-zinc-500 shrink-0 mr-1">Rapide :</span>
+            <button type="button" data-quick-rep="1" class="quick-rep min-h-[36px] px-3.5 rounded-xl bg-surface-800 hover:bg-orange-500/20 border border-zinc-700/80 text-xs font-semibold text-zinc-200 transition">1 rep</button>
+            <button type="button" data-quick-rep="2" class="quick-rep min-h-[36px] px-3.5 rounded-xl bg-surface-800 hover:bg-orange-500/20 border border-zinc-700/80 text-xs font-semibold text-zinc-200 transition">2 reps</button>
+            <button type="button" data-quick-rep="3" class="quick-rep min-h-[36px] px-3.5 rounded-xl bg-surface-800 hover:bg-orange-500/20 border border-zinc-700/80 text-xs font-semibold text-zinc-200 transition">3 reps</button>
+            <button type="button" data-quick-rep="5" class="quick-rep min-h-[36px] px-3.5 rounded-xl bg-surface-800 hover:bg-orange-500/20 border border-zinc-700/80 text-xs font-semibold text-zinc-200 transition">5 reps</button>
+            <button type="button" data-quick-rep="10" class="quick-rep min-h-[36px] px-3.5 rounded-xl bg-surface-800 hover:bg-orange-500/20 border border-zinc-700/80 text-xs font-semibold text-zinc-200 transition">10 reps</button>
+          </div>
+
+          <div>
+            <label for="inputDate" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Date</label>
+            <input id="inputDate" type="date" required class="w-full min-h-[48px] px-4 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-base font-medium focus:outline-none focus:border-orange-500" />
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-r from-orange-500/10 to-amber-500/5 border border-orange-500/25 p-3.5 flex items-center justify-between">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider font-semibold text-orange-300">1RM estimé (Epley)</p>
+              <p class="text-[11px] text-zinc-400 mt-0.5">Poids × (1 + reps / 30)</p>
+            </div>
+            <p id="preview1RM" class="font-display text-2xl text-orange-400">-- kg</p>
+          </div>
+
+          <button type="submit" class="w-full min-h-[52px] rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 font-bold text-base uppercase tracking-wide shadow-lg shadow-orange-500/25 active:scale-[0.98] transition flex items-center justify-center gap-2">
+            Enregistrer la performance
+          </button>
+        </form>
+
+        <div class="mt-5 pt-4 border-t border-zinc-800/80">
+          <button id="btnAddReset" type="button" class="w-full min-h-[42px] rounded-xl bg-surface-800 hover:bg-red-950/60 border border-zinc-700/70 text-xs font-semibold text-red-300 transition">Réinitialiser les données</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : WOD -->
+    <section id="view-wod" class="tab-view">
+      <div class="bg-surface-900 border border-zinc-800/80 rounded-3xl p-5 mb-4">
+        <div class="flex items-center justify-between mb-1">
+          <h2 class="font-display text-xl uppercase tracking-wide text-white">Générateur de WOD</h2>
+          <span class="px-2.5 py-0.5 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-400 text-[10px] font-bold uppercase tracking-wider">Auto</span>
+        </div>
+        <p class="text-xs text-zinc-400 mb-4">Choisis ton format, ton orientation et tes filtres de maîtrise.</p>
+
+        <div class="mb-4">
+          <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Format</p>
+          <div class="grid grid-cols-2 gap-2" id="wodFormatGroup">
+            <button type="button" data-format="AMRAP" class="wod-opt-btn min-h-[44px] rounded-2xl border text-xs font-bold uppercase tracking-wide transition bg-orange-500/15 border-orange-500 text-orange-300">AMRAP</button>
+            <button type="button" data-format="EMOM" class="wod-opt-btn min-h-[44px] rounded-2xl border text-xs font-bold uppercase tracking-wide transition bg-surface-800 border-zinc-700/80 text-zinc-300">EMOM</button>
+            <button type="button" data-format="FOR_TIME" class="wod-opt-btn min-h-[44px] rounded-2xl border text-xs font-bold uppercase tracking-wide transition bg-surface-800 border-zinc-700/80 text-zinc-300">For Time</button>
+            <button type="button" data-format="TABATA" class="wod-opt-btn min-h-[44px] rounded-2xl border text-xs font-bold uppercase tracking-wide transition bg-surface-800 border-zinc-700/80 text-zinc-300">Tabata</button>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Orientation</p>
+          <div class="grid grid-cols-3 gap-2" id="wodFocusGroup">
+            <button type="button" data-focus="FULL" class="wod-focus-btn min-h-[44px] px-2 rounded-2xl border text-xs font-bold transition bg-orange-500/15 border-orange-500 text-orange-300">Full Body</button>
+            <button type="button" data-focus="UPPER" class="wod-focus-btn min-h-[44px] px-2 rounded-2xl border text-xs font-bold transition bg-surface-800 border-zinc-700/80 text-zinc-300">Haut du corps</button>
+            <button type="button" data-focus="LOWER" class="wod-focus-btn min-h-[44px] px-2 rounded-2xl border text-xs font-bold transition bg-surface-800 border-zinc-700/80 text-zinc-300">Bas du corps</button>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-surface-800/80 border border-zinc-700/80 cursor-pointer select-none">
+            <div>
+              <p class="text-xs font-bold text-white uppercase tracking-wide">Bannir les non maîtrisés</p>
+              <p id="wodBanInfo" class="text-[11px] text-zinc-400 mt-0.5">Exclut les skills non cochés</p>
+            </div>
+            <input id="wodExcludeUnmastered" type="checkbox" checked class="w-5 h-5 accent-orange-500 rounded cursor-pointer shrink-0" />
+          </label>
+        </div>
+
+        <div class="mb-5">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="wodFocusSkillsBtn" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Focus skills <span class="text-zinc-500 normal-case font-normal">(optionnel)</span></label>
+            <button id="btnClearFocusSkills" type="button" class="hidden text-[11px] font-semibold text-orange-400 hover:text-orange-300">Effacer</button>
+          </div>
+          <div id="wodFocusSkillsChips" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto no-scrollbar p-2 rounded-2xl bg-surface-800/60 border border-zinc-800"></div>
+          <p class="text-[10px] text-zinc-500 mt-1">Coche 1 ou plusieurs mouvements pour les inclure prioritairement.</p>
+        </div>
+
+        <button id="btnGenerateWod" type="button" class="w-full min-h-[50px] rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 font-bold text-sm uppercase tracking-wide shadow-lg shadow-orange-500/25 active:scale-[0.98] transition flex items-center justify-center gap-2">
+          Générer un WOD
+        </button>
+      </div>
+
+      <div id="wodDisplayCard" class="hidden bg-surface-900 border border-orange-500/40 rounded-3xl p-5 shadow-xl">
+        <div class="mb-3">
+          <span id="wodBadgeFormat" class="inline-block px-2.5 py-0.5 rounded-lg bg-orange-500/20 text-orange-300 text-[10px] font-bold uppercase tracking-wider mb-1">AMRAP 12'</span>
+          <h3 id="wodTitle" class="font-display text-2xl uppercase tracking-wide text-white leading-none">Full Body WOD</h3>
+          <p id="wodSubtitle" class="text-xs text-zinc-400 mt-1"></p>
+        </div>
+
+        <div class="rounded-2xl bg-surface-950 border border-zinc-800 p-4 text-center mb-4">
+          <p id="wodTimerState" class="text-[10px] uppercase tracking-widest text-zinc-500 font-semibold mb-1">Prêt</p>
+          <p id="wodTimerDisplay" class="font-display text-5xl tracking-wider text-white tabular-nums">12:00</p>
+          <p id="wodTimerHint" class="text-xs text-orange-400 mt-1 min-h-[16px]"></p>
+
+          <div class="grid grid-cols-3 gap-2 mt-4">
+            <button id="btnWodStart" type="button" class="col-span-2 min-h-[46px] rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm uppercase tracking-wide active:scale-95 transition">Lancer le WOD</button>
+            <button id="btnWodReset" type="button" class="min-h-[46px] rounded-xl bg-surface-800 hover:bg-surface-700 border border-zinc-700 text-zinc-200 font-semibold text-xs uppercase active:scale-95 transition">Reset</button>
+          </div>
+
+          <label class="mt-3 flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-surface-900 border border-zinc-800/90 cursor-pointer select-none">
+            <span class="text-xs font-medium text-zinc-300">Bip sonore (EMOM / Tabata / Fin)</span>
+            <input id="wodSoundEnabled" type="checkbox" checked class="w-4 h-4 accent-orange-500 rounded cursor-pointer" />
+          </label>
+        </div>
+
+        <button id="btnToggleWarmup" type="button" class="w-full min-h-[42px] mb-3 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 font-semibold text-xs uppercase tracking-wide active:scale-95 transition flex items-center justify-center gap-2">
+          Voir l'échauffement recommandé
+        </button>
+
+        <div id="wodWarmupPanel" class="hidden mb-4 rounded-2xl bg-surface-950/90 border border-amber-500/25 p-3.5">
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Échauffement (Cardio • Mobilité • Activation)</p>
+            <span id="wodWarmupFocusTag" class="text-[10px] text-zinc-400 uppercase">Full Body</span>
+          </div>
+          <ul id="wodWarmupList" class="space-y-1.5 text-xs text-zinc-200"></ul>
+        </div>
+
+        <div class="mb-2 flex items-center justify-between">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Exercices</h4>
+          <span id="wodRoundCounter" class="hidden text-xs font-bold text-emerald-400">Tour : 1</span>
+        </div>
+        <div id="wodExercisesList" class="space-y-2.5 mb-4"></div>
+
+        <div class="grid grid-cols-2 gap-2 mb-2">
+          <button id="btnWodSave" type="button" class="min-h-[44px] rounded-2xl bg-surface-800 hover:bg-surface-700 border border-orange-500/40 text-orange-300 font-bold text-xs uppercase tracking-wide active:scale-95 transition">Sauvegarder ce WOD</button>
+          <button id="btnWodAddRound" type="button" class="hidden min-h-[44px] rounded-2xl bg-surface-800 hover:bg-surface-700 border border-emerald-500/40 text-emerald-300 font-bold text-xs uppercase tracking-wide active:scale-95 transition">+1 Tour</button>
+        </div>
+        <button id="btnWodFinish" type="button" class="w-full min-h-[46px] rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs uppercase tracking-wide active:scale-95 transition">Terminer &amp; logger la séance</button>
+      </div>
+
+      <!-- Mes WODs sauvegardés -->
+      <div class="mt-4 bg-surface-900 border border-zinc-800/80 rounded-3xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-zinc-300">Mes WODs</h3>
+            <span id="savedWodsCount" class="text-xs text-zinc-500">0</span>
+          </div>
+          <button id="btnOpenCustomWod" type="button" class="min-h-[34px] px-3 rounded-xl bg-orange-500/15 border border-orange-500/40 text-[11px] font-bold text-orange-300 active:scale-95 transition">+ Créer</button>
+        </div>
+        <div id="savedWodsList" class="space-y-2"></div>
+      </div>
+
+      <!-- Historique des WODs -->
+      <div class="mt-4 bg-surface-900 border border-zinc-800/80 rounded-3xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-zinc-300">Historique des WODs</h3>
+          <button id="btnOpenManualWodLog" type="button" class="min-h-[34px] px-3 rounded-xl bg-orange-500/15 border border-orange-500/40 text-[11px] font-bold text-orange-300">+ Logger</button>
+        </div>
+        <div id="wodHistoryList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ONGLET 4 : GRAPHIQUE -->
+    <section id="view-chart" class="tab-view">
+      <div class="bg-surface-900 border border-zinc-800/80 rounded-3xl p-4 mb-4">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <p class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">Progression</p>
+            <h2 id="chartTitle" class="font-display text-xl uppercase text-white leading-tight">Back Squat</h2>
+          </div>
+          <div class="text-right">
+            <p class="text-[10px] uppercase tracking-wider text-orange-400 font-semibold">Meilleur 1RM</p>
+            <p id="chartBest1RM" class="font-display text-2xl text-orange-400 leading-none">--</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 mb-3">
+          <select id="chartLiftSelect" class="flex-1 min-h-[42px] px-3 rounded-xl bg-surface-800 border border-zinc-700 text-white text-sm font-medium focus:outline-none focus:border-orange-500"></select>
+          <button id="btnGoAddFromChart" type="button" class="min-h-[42px] px-3.5 rounded-xl bg-orange-500/15 border border-orange-500/40 text-xs font-bold text-orange-300 shrink-0">+ PR</button>
+        </div>
+
+        <div class="relative w-full h-56 bg-surface-950/60 border border-zinc-800/80 rounded-2xl p-2 flex items-center justify-center">
+          <canvas id="prChart" class="w-full h-full"></canvas>
+          <div id="chartFallback" class="hidden w-full h-full"></div>
+          <p id="chartEmpty" class="hidden text-xs text-zinc-500 text-center">Aucune donnée pour ce mouvement.</p>
+        </div>
+      </div>
+
+      <div class="bg-surface-900 border border-zinc-800/80 rounded-3xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-zinc-300">Historique</h3>
+          <span id="historyCount" class="text-xs text-zinc-500">0 entrée</span>
+        </div>
+        <div id="historyList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ONGLET 5 : SKILLS -->
+    <section id="view-skills" class="tab-view">
+      <div class="bg-surface-900 border border-zinc-800/80 rounded-3xl p-5 mb-4">
+        <div class="flex items-end justify-between mb-2">
+          <div>
+            <h2 class="font-display text-xl uppercase tracking-wide text-white">Mouvements CrossFit</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Coche chaque mouvement dès qu'il est maîtrisé.</p>
+          </div>
+          <span id="skillsProgressText" class="font-display text-2xl text-emerald-400">0%</span>
+        </div>
+        <div class="w-full h-3 bg-surface-800 rounded-full overflow-hidden mt-3 border border-zinc-700/50">
+          <div id="skillsProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-lime-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p id="skillsProgressSub" class="text-[11px] text-zinc-500 mt-2">0 sur 25 maîtrisés</p>
+      </div>
+
+      <form id="addSkillForm" class="flex gap-2 mb-4">
+        <input id="inputSkillName" type="text" placeholder="Ajouter un mouvement (ex: Rope climb)..." required class="flex-1 min-h-[48px] px-4 rounded-2xl bg-surface-900 border border-zinc-700/90 text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
+        <button type="submit" class="min-w-[52px] min-h-[48px] px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-lg active:scale-95 transition flex items-center justify-center">+</button>
+      </form>
+
+      <!-- Filtres rapides & recherche Skills -->
+      <div class="mb-3 space-y-2">
+        <input id="inputSkillSearch" type="search" placeholder="Rechercher un skill..." class="w-full min-h-[42px] px-4 rounded-2xl bg-surface-900 border border-zinc-800 text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
+        <div class="grid grid-cols-3 gap-2" id="skillsFilterGroup">
+          <button type="button" data-skill-filter="ALL" class="skill-filter-btn min-h-[38px] rounded-xl border text-xs font-bold transition bg-emerald-500/15 border-emerald-500 text-emerald-300">Tous</button>
+          <button type="button" data-skill-filter="TODO" class="skill-filter-btn min-h-[38px] rounded-xl border text-xs font-bold transition bg-surface-900 border-zinc-800 text-zinc-400">À maîtriser</button>
+          <button type="button" data-skill-filter="DONE" class="skill-filter-btn min-h-[38px] rounded-xl border text-xs font-bold transition bg-surface-900 border-zinc-800 text-zinc-400">Maîtrisés</button>
+        </div>
+      </div>
+
+      <div id="skillsList" class="space-y-2.5"></div>
+    </section>
+  </main>
+
+  <!-- Modale confirmation -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-surface-900 border border-zinc-700 rounded-3xl p-5 shadow-2xl">
+      <h3 id="confirmTitle" class="font-display text-lg uppercase text-white mb-1">Confirmer</h3>
+      <p id="confirmMessage" class="text-sm text-zinc-300 mb-5"></p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="confirmCancel" type="button" class="min-h-[46px] rounded-2xl bg-surface-800 border border-zinc-700 text-zinc-200 font-semibold text-sm active:scale-95 transition">Annuler</button>
+        <button id="confirmOk" type="button" class="min-h-[46px] rounded-2xl bg-red-600 hover:bg-red-500 text-white font-semibold text-sm active:scale-95 transition">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale log WOD -->
+  <div id="wodLogModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-surface-900 border border-zinc-700 rounded-3xl p-5 shadow-2xl">
+      <h3 class="font-display text-lg uppercase text-white mb-1">Logger le WOD</h3>
+      <p class="text-xs text-zinc-400 mb-4">Enregistre ton score et ton ressenti dans l'historique.</p>
+      <form id="wodLogForm" class="space-y-3">
+        <div>
+          <label for="wodLogTitle" class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1">Titre / Format</label>
+          <input id="wodLogTitle" type="text" required class="w-full min-h-[44px] px-3.5 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="wodLogDate" class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1">Date</label>
+            <input id="wodLogDate" type="date" required class="w-full min-h-[44px] px-3 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm" />
+          </div>
+          <div>
+            <label for="wodLogScore" class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1">Score</label>
+            <input id="wodLogScore" type="text" placeholder="ex: 6 tours + 5" class="w-full min-h-[44px] px-3 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm" />
+          </div>
+        </div>
+        <div>
+          <label for="wodLogNotes" class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1">Notes</label>
+          <input id="wodLogNotes" type="text" placeholder="RPE, adaptations..." class="w-full min-h-[44px] px-3.5 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-2">
+          <button id="wodLogCancel" type="button" class="min-h-[46px] rounded-2xl bg-surface-800 border border-zinc-700 text-zinc-200 font-semibold text-sm">Fermer</button>
+          <button type="submit" class="min-h-[46px] rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale création manuelle de WOD -->
+  <div id="customWodModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-surface-900 border border-zinc-700 rounded-3xl p-5 shadow-2xl">
+      <h3 class="font-display text-lg uppercase text-white mb-1">Créer un WOD</h3>
+      <p class="text-xs text-zinc-400 mb-4">Écris ton propre WOD (1 exercice par ligne) pour l'ajouter à Mes WODs.</p>
+      <form id="customWodForm" class="space-y-3">
+        <div>
+          <label for="customWodTitle" class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1">Titre du WOD</label>
+          <input id="customWodTitle" type="text" placeholder="ex: Fran, Cindy, Perso..." required class="w-full min-h-[44px] px-3.5 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm focus:outline-none focus:border-orange-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="customWodFormat" class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1">Format</label>
+            <select id="customWodFormat" class="w-full min-h-[44px] px-3 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm focus:outline-none focus:border-orange-500">
+              <option value="AMRAP">AMRAP</option>
+              <option value="EMOM">EMOM</option>
+              <option value="FOR_TIME">For Time</option>
+              <option value="TABATA">Tabata</option>
+            </select>
+          </div>
+          <div>
+            <label for="customWodDuration" class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1">Durée (min)</label>
+            <input id="customWodDuration" type="number" min="1" max="60" value="12" required class="w-full min-h-[44px] px-3 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+        </div>
+        <div>
+          <label for="customWodExercises" class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1">Exercices (1 par ligne)</label>
+          <textarea id="customWodExercises" rows="4" required placeholder="5 Pull-ups&#10;10 Push-ups&#10;15 Air Squats" class="w-full p-3 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-orange-500"></textarea>
+          <p class="text-[10px] text-zinc-500 mt-1">Astuce : tu peux écrire « 10 Back Squat » ou « 250m Row ».</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-2">
+          <button id="customWodCancel" type="button" class="min-h-[46px] rounded-2xl bg-surface-800 border border-zinc-700 text-zinc-200 font-semibold text-sm">Annuler</button>
+          <button type="submit" class="min-h-[46px] rounded-2xl bg-orange-500 hover:bg-orange-400 text-zinc-950 font-bold text-sm">Sauvegarder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Navigation fixe (Ajouter au centre) -->
+  <nav id="bottomNav" class="nav-bar fixed bottom-0 inset-x-0 z-30 bg-surface-950/95 backdrop-blur-lg border-t border-zinc-800/90 nav-safe">
+    <div class="max-w-lg mx-auto grid grid-cols-5 gap-1 px-1.5 py-1.5">
+      <button type="button" data-tab="prs" class="nav-btn min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 text-orange-400 bg-orange-500/10 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        <span class="text-[10px] font-semibold">PRs</span>
+      </button>
+      <button type="button" data-tab="wod" class="nav-btn min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 text-zinc-400 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span class="text-[10px] font-semibold">WOD</span>
+      </button>
+      <button type="button" data-tab="add" class="nav-btn min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 text-zinc-400 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        <span class="text-[10px] font-semibold">Ajouter</span>
+      </button>
+      <button type="button" data-tab="chart" class="nav-btn min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 text-zinc-400 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span class="text-[10px] font-semibold">Graphique</span>
+      </button>
+      <button type="button" data-tab="skills" class="nav-btn min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 text-zinc-400 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span class="text-[10px] font-semibold">Skills</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'crossfit_pr_tracker_v4';
+      const LEGACY_KEYS = ['crossfit_pr_tracker_v3', 'crossfit_pr_tracker_v2', 'crossfit_pr_tracker_v1'];
+
+      const LIFTS = [
+        'Back Squat',
+        'Front Squat',
+        'Overhead Squat',
+        'Power Clean',
+        'Squat Clean',
+        'Hang Power Clean',
+        'Hang Squat Clean',
+        'Clean & Jerk',
+        'Deadlift',
+        'Bench Press',
+        'Push Press',
+        'Push Jerk',
+        'Split Jerk',
+        'Snatch',
+        'Hang Power Snatch',
+        'Hang Squat Snatch',
+        'Thruster'
+      ];
+
+      const DEFAULT_SKILLS = [
+        { id: 'sk-1', name: 'Double under', mastered: false },
+        { id: 'sk-2', name: 'Chest to bar', mastered: false },
+        { id: 'sk-3', name: 'Muscle up', mastered: false },
+        { id: 'sk-4', name: 'Handstand walk', mastered: false },
+        { id: 'sk-5', name: 'Toes to bar', mastered: false },
+        { id: 'sk-6', name: 'Wall walk', mastered: false },
+        { id: 'sk-7', name: 'Rope climb', mastered: false },
+        { id: 'sk-8', name: 'Handstand Push-up', mastered: false },
+        { id: 'sk-9', name: 'Pistol squat', mastered: false },
+        { id: 'sk-10', name: 'Kipping Pull-up', mastered: false },
+        { id: 'sk-11', name: 'Bar Muscle-up', mastered: false },
+        { id: 'sk-12', name: 'Ring Muscle-up', mastered: false },
+        { id: 'sk-13', name: 'Butterfly Pull-up', mastered: false },
+        { id: 'sk-14', name: 'Overhead Squat', mastered: false },
+        { id: 'sk-15', name: 'Box Jump Over', mastered: false },
+        { id: 'sk-16', name: 'Kettlebell Snatch', mastered: false },
+        { id: 'sk-17', name: 'Hang Power Clean', mastered: false },
+        { id: 'sk-18', name: 'Hang Squat Clean', mastered: false },
+        { id: 'sk-19', name: 'Hang Power Snatch', mastered: false },
+        { id: 'sk-20', name: 'Hang Squat Snatch', mastered: false },
+        { id: 'sk-21', name: 'Clean & Jerk', mastered: false },
+        { id: 'sk-22', name: 'Split Jerk', mastered: false },
+        { id: 'sk-23', name: 'Thruster', mastered: false },
+        { id: 'sk-24', name: 'Front Rack Lunge', mastered: false },
+        { id: 'sk-25', name: 'Legless Rope Climb', mastered: false }
+      ];
+
+      function getDefaultData() {
+        return {
+          version: 4,
+          prs: [],
+          skills: DEFAULT_SKILLS.map(s => ({ ...s })),
+          savedWods: [],
+          wodHistory: []
+        };
+      }
+
+      const WOD_POOL = {
+        UPPER: [
+          { name: 'Push-ups', reps: '12-15 reps', note: 'Poitrine au sol' },
+          { name: 'Kipping Pull-up', reps: '8-10 reps', note: 'Ou strict' },
+          { name: 'Push Press', reps: '10 reps', note: '40/30 kg', lift: 'Push Press', pct: 60 },
+          { name: 'Push Jerk', reps: '8 reps', note: '45/35 kg', lift: 'Push Jerk', pct: 65 },
+          { name: 'Bench Press', reps: '8 reps', note: '50/35 kg', lift: 'Bench Press', pct: 65 },
+          { name: 'Toes to bar', reps: '10 reps', note: 'Ou knee raises' },
+          { name: 'Wall walk', reps: '2 reps', note: 'Contrôlé' },
+          { name: 'Handstand Push-up', reps: '6-8 reps', note: 'Ou pike push-ups' },
+          { name: 'Chest to bar', reps: '8 reps', note: 'Poitrine barre' },
+          { name: 'Rope climb', reps: '1-2 montées', note: '4.5 m' },
+          { name: 'Legless Rope Climb', reps: '1 montée', note: 'Sans les jambes' },
+          { name: 'Farmer Carry', reps: '40 m', note: '2×24/16 kg' }
+        ],
+        LOWER: [
+          { name: 'Air Squats', reps: '20 reps', note: 'Amplitude complète' },
+          { name: 'Front Squat', reps: '8 reps', note: '50/35 kg', lift: 'Front Squat', pct: 65 },
+          { name: 'Back Squat', reps: '10 reps', note: '60/40 kg', lift: 'Back Squat', pct: 65 },
+          { name: 'Deadlift', reps: '10 reps', note: '70/50 kg', lift: 'Deadlift', pct: 65 },
+          { name: 'Box Jump Over', reps: '12 reps', note: '60/50 cm' },
+          { name: 'Pistol squat', reps: '10 reps', note: 'Alternées' },
+          { name: 'Kettlebell Swings', reps: '15 reps', note: '24/16 kg' },
+          { name: 'Overhead Squat', reps: '8 reps', note: '40/30 kg' },
+          { name: 'Power Clean', reps: '6 reps', note: '50/35 kg', lift: 'Power Clean', pct: 70 },
+          { name: 'Wall Balls', reps: '20 reps', note: '9/6 kg' }
+        ],
+        FULL: [
+          { name: 'Burpees', reps: '10 reps', note: 'Poitrine au sol + saut' },
+          { name: 'Thrusters', reps: '10 reps', note: '40/30 kg' },
+          { name: 'Double under', reps: '40 reps', note: 'Ou 80 simple unders' },
+          { name: 'Squat Clean', reps: '6 reps', note: '50/35 kg', lift: 'Squat Clean', pct: 70 },
+          { name: 'Snatch', reps: '6 reps', note: '40/30 kg', lift: 'Snatch', pct: 70 },
+          { name: 'Kettlebell Snatch', reps: '12 reps', note: 'Alternées' },
+          { name: 'Bar Muscle-up', reps: '4 reps', note: 'Ou chest to bar' },
+          { name: 'Handstand walk', reps: '15 m', note: 'Ou bear crawl' },
+          { name: 'Wall Balls', reps: '20 reps', note: '9/6 kg' },
+          { name: 'Farmer Carry', reps: '40 m', note: '2×24/16 kg' }
+        ],
+        ERGO: [
+          { name: 'Row (Rameur)', reps: '250 m / 15 cal', note: 'Cardio • tirage', isErgo: true, focus: ['UPPER', 'FULL'] },
+          { name: 'Echo Bike', reps: '15 cal', note: 'Cardio • full body', isErgo: true, focus: ['LOWER', 'FULL'] },
+          { name: 'SkiErg', reps: '250 m / 15 cal', note: 'Cardio • haut du corps', isErgo: true, focus: ['UPPER', 'FULL'] }
+        ]
+      };
+
+      const WOD_WARMUPS = {
+        UPPER: [
+          'Cardio : 2 min rameur, corde à sauter ou jumping jacks',
+          'Mobilité : 2×10 dislocates élastique + cercles d’épaules',
+          'Activation : 2×10 scapular pull-ups + 10 scapular push-ups',
+          'Montée en charge : 1-2 séries légères sur le mouvement poussée/tirage'
+        ],
+        LOWER: [
+          'Cardio : 2 min vélo, rameur ou course légère',
+          'Mobilité : 2×10 balancements de jambes + ouverture hanches',
+          'Activation : 2×10 air squats tempo (3s descente) + 10 glute bridges',
+          'Montée en charge : 1-2 séries légères de squat/hinge'
+        ],
+        FULL: [
+          'Cardio : 2 min jumping jacks, corde ou rameur progressif',
+          'Mobilité : 2×5 inchworms + 8 rotations thoraciques',
+          'Activation : 2×8 air squats + 6 burpees contrôlés',
+          'Montée en charge : 2 séries courtes à intensité modérée'
+        ]
+      };
+
+      let memoryFallbackData = null;
+      let appData = getDefaultData();
+      let chartInstance = null;
+      let currentTab = 'prs';
+      let confirmCallback = null;
+      let wodConfig = { format: 'AMRAP', focus: 'FULL', duration: 12, excludeUnmastered: true, focusSkills: [] };
+      let currentWod = null;
+      let sharedAudioCtx = null;
+      let wodTimerInterval = null;
+      let wodCountdownInterval = null;
+      let wodCountdownActive = false;
+      let wodSecondsLeft = 0;
+      let wodSecondsElapsed = 0;
+      let wodRunning = false;
+      let wodRounds = 1;
+      let wakeLockSentinel = null;
+      let skillFilter = 'ALL';
+      let skillSearchQuery = '';
+
+      function normalizeLabel(str) {
+        return String(str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9\s]/g, ' ')
+          .replace(/\b(unders|walks|climbs|ups|bars|squats|jumps)\b/g, m => m.slice(0, -1))
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function getTodayISO() {
+        return new Date().toISOString().slice(0, 10);
+      }
+
+      function formatDateFR(iso) {
+        if (!iso || typeof iso !== 'string') return '';
+        const parts = iso.split('-');
+        return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : iso;
+      }
+
+      function formatKg(val) {
+        const n = Number(val) || 0;
+        return Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, '');
+      }
+
+      let toastTimer = null;
+      function showToast(msg, type = 'orange') {
+        const toast = document.getElementById('toast');
+        const msgEl = document.getElementById('toastMsg');
+        const iconEl = document.getElementById('toastIcon');
+        const innerEl = document.getElementById('toastInner');
+        if (!toast || !msgEl) return;
+        msgEl.textContent = msg;
+        if (iconEl && innerEl) {
+          iconEl.className = `w-2 h-2 rounded-full ${type === 'emerald' ? 'bg-emerald-400' : (type === 'error' ? 'bg-red-400' : 'bg-orange-500')}`;
+          innerEl.className = `px-4 py-2.5 rounded-2xl bg-zinc-900/95 border ${type === 'emerald' ? 'border-emerald-500/50' : (type === 'error' ? 'border-red-500/50' : 'border-orange-500/50')} text-white text-sm font-medium shadow-2xl shadow-black/60 flex items-center gap-2 whitespace-nowrap`;
+        }
+        toast.classList.remove('opacity-0');
+        toast.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0');
+        }, 2200);
+      }
+
+      function getAudioContext() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+          if (sharedAudioCtx.state === 'suspended') {
+            sharedAudioCtx.resume().catch(() => {});
+          }
+          return sharedAudioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function playBeep(freq = 880, duration = 120) {
+        try {
+          const soundEl = document.getElementById('wodSoundEnabled');
+          if (soundEl && !soundEl.checked) return;
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.value = 0.1;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          setTimeout(() => {
+            try { osc.stop(); } catch (_) {}
+          }, duration);
+        } catch (_) {}
+      }
+
+      function safeRenderTab(tabId) {
+        try {
+          if (tabId === 'prs') renderPRs();
+          else if (tabId === 'chart') renderChartView();
+          else if (tabId === 'skills') renderSkills();
+          else if (tabId === 'wod') {
+            updateWodBanInfo();
+            renderFocusSkillsChips();
+            renderSavedWods();
+            renderWodHistory();
+          }
+        } catch (err) {
+          console.error(`Erreur rendu onglet ${tabId}:`, err);
+        }
+      }
+
+      function setupPwaLocal() {
+        try {
+          const manifest = {
+            name: 'CrossFit PR Tracker',
+            short_name: 'CF Tracker',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#09090b',
+            theme_color: '#f97316'
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+          const link = document.getElementById('pwaManifestLink');
+          if (link) link.href = URL.createObjectURL(blob);
+        } catch (_) {}
+      }
+
+      function normalizeLiftName(lift) {
+        const raw = String(lift || '').trim();
+        if (raw === 'Clean Squat') return 'Squat Clean';
+        return LIFTS.includes(raw) ? raw : null;
+      }
+
+      function sanitizeData(rawObj) {
+        const fallback = getDefaultData();
+        if (!rawObj || typeof rawObj !== 'object') return fallback;
+
+        const prs = Array.isArray(rawObj.prs)
+          ? rawObj.prs
+              .map((p, i) => {
+                if (!p) return null;
+                const lift = normalizeLiftName(p.lift);
+                const weight = Number(p.weight);
+                const reps = Math.max(1, parseInt(p.reps, 10) || 1);
+                if (!lift || !(weight > 0)) return null;
+                return {
+                  id: String(p.id || `pr-${i}-${Date.now()}`),
+                  lift,
+                  date: /^\d{4}-\d{2}-\d{2}$/.test(String(p.date)) ? p.date : getTodayISO(),
+                  weight,
+                  reps
+                };
+              })
+              .filter(Boolean)
+          : fallback.prs;
+
+        const skills = Array.isArray(rawObj.skills) && rawObj.skills.length > 0
+          ? rawObj.skills
+              .filter(s => s && typeof s.name === 'string' && s.name.trim().length > 0)
+              .map((s, i) => ({
+                id: String(s.id || `sk-${i}-${Date.now()}`),
+                name: s.name.trim(),
+                mastered: Boolean(s.mastered)
+              }))
+          : fallback.skills;
+
+        const savedWods = Array.isArray(rawObj.savedWods)
+          ? rawObj.savedWods.filter(w => w && typeof w.title === 'string' && Array.isArray(w.exercises))
+          : [];
+
+        const wodHistory = Array.isArray(rawObj.wodHistory)
+          ? rawObj.wodHistory.filter(h => h && typeof h.title === 'string')
+          : [];
+
+        return { version: 4, prs, skills, savedWods, wodHistory };
+      }
+
+      function loadData() {
+        try {
+          const keys = [STORAGE_KEY, ...LEGACY_KEYS];
+          for (const key of keys) {
+            const raw = window.localStorage.getItem(key);
+            if (!raw) continue;
+            const parsed = JSON.parse(raw);
+            return sanitizeData(parsed);
+          }
+        } catch (err) {
+          console.warn('Lecture localStorage indisponible, repli mémoire:', err);
+        }
+        return memoryFallbackData ? sanitizeData(memoryFallbackData) : getDefaultData();
+      }
+
+      function saveData() {
+        memoryFallbackData = sanitizeData(appData);
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        } catch (err) {
+          showToast('Mode mémoire actif (stockage local limité)', 'error');
+        }
+      }
+
+      function calculate1RM(weight, reps) {
+        const w = Number(weight) || 0;
+        const r = Math.max(1, parseInt(reps, 10) || 1);
+        return r <= 1 ? Math.round(w * 10) / 10 : Math.round(w * (1 + r / 30) * 10) / 10;
+      }
+
+      function getBest1RMForLift(liftName) {
+        if (!liftName) return 0;
+        const target = normalizeLiftName(liftName);
+        if (!target) return 0;
+        return appData.prs
+          .filter(e => e.lift === target)
+          .reduce((max, e) => Math.max(max, calculate1RM(e.weight, e.reps)), 0);
+      }
+
+      function getRecommendedLoadLabel(ex) {
+        const liftName = ex.lift || ex.name;
+        const best1RM = getBest1RMForLift(liftName);
+        if (!(best1RM > 0)) return ex.note || '';
+        const pct = ex.pct || 65;
+        const kg = Math.round((best1RM * pct) / 100);
+        return `${pct} % ≈ ${kg} kg (1RM ${formatKg(best1RM)} kg)`;
+      }
+
+      async function acquireWakeLock() {
+        try {
+          if ('wakeLock' in navigator && !wakeLockSentinel) {
+            wakeLockSentinel = await navigator.wakeLock.request('screen');
+            wakeLockSentinel.addEventListener('release', () => { wakeLockSentinel = null; });
+          }
+        } catch (_) {}
+      }
+
+      async function releaseWakeLock() {
+        try {
+          if (wakeLockSentinel) {
+            await wakeLockSentinel.release();
+            wakeLockSentinel = null;
+          }
+        } catch (_) {}
+      }
+
+      function saveCurrentWod() {
+        if (!currentWod) return;
+        const newWod = {
+          id: `wod-${Date.now()}`,
+          savedAt: getTodayISO(),
+          format: currentWod.format,
+          focusLabel: currentWod.focusLabel || 'Full Body',
+          badge: currentWod.badge,
+          title: currentWod.title,
+          subtitle: currentWod.subtitle || '',
+          totalSeconds: currentWod.totalSeconds || 720,
+          warmupItems: Array.isArray(currentWod.warmupItems) ? [...currentWod.warmupItems] : WOD_WARMUPS.FULL,
+          exercises: currentWod.exercises.map(ex => ({ ...ex }))
+        };
+        appData.savedWods.unshift(newWod);
+        saveData();
+        renderSavedWods();
+        showToast('WOD sauvegardé !', 'emerald');
+      }
+
+      function getBestScoreForWod(wod) {
+        if (!wod || !Array.isArray(appData.wodHistory)) return null;
+        const targetTitle = normalizeLabel(wod.title);
+        const matches = appData.wodHistory.filter(h => {
+          const hTitle = normalizeLabel(h.title);
+          return hTitle && targetTitle && (hTitle === targetTitle || hTitle.includes(targetTitle));
+        });
+        if (matches.length === 0) return null;
+        const withScore = matches.find(m => m.score && String(m.score).trim().length > 0);
+        return {
+          count: matches.length,
+          score: withScore ? String(withScore.score).trim() : null,
+          date: withScore ? withScore.date : matches[0].date
+        };
+      }
+
+      function renderSavedWods() {
+        const list = document.getElementById('savedWodsList');
+        const countEl = document.getElementById('savedWodsCount');
+        if (!list || !countEl) return;
+        const items = appData.savedWods || [];
+        countEl.textContent = String(items.length);
+        list.innerHTML = '';
+        if (items.length === 0) {
+          list.innerHTML = '<p class="text-xs text-zinc-500 text-center py-3">Aucun WOD sauvegardé.</p>';
+          return;
+        }
+        items.forEach(w => {
+          const best = getBestScoreForWod(w);
+          const bestHtml = best
+            ? (best.score
+              ? `<p class="text-[11px] text-emerald-400 font-semibold mt-0.5 truncate">Meilleur / dernier : ${best.score} • ${formatDateFR(best.date)}</p>`
+              : `<p class="text-[11px] text-zinc-500 mt-0.5 truncate">Fait ${best.count}× • ${formatDateFR(best.date)}</p>`)
+            : '';
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 bg-surface-800/80 border border-zinc-800 rounded-2xl px-3.5 py-2.5';
+          row.innerHTML = `
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-white truncate">${w.title} <span class="text-[11px] text-orange-400 font-semibold">${w.badge}</span></p>
+              <p class="text-[11px] text-zinc-400 truncate">${w.exercises.length} exercices • ${formatDateFR(w.savedAt)}</p>
+              ${bestHtml}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-replay-wod="${w.id}" class="min-h-[36px] px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs font-bold text-emerald-300">Rejouer</button>
+              <button type="button" data-delete-wod="${w.id}" class="min-w-[36px] min-h-[36px] rounded-xl bg-surface-900 border border-zinc-700/70 text-zinc-400 hover:text-red-400">✕</button>
+            </div>
+          `;
+          list.appendChild(row);
+        });
+      }
+
+      function renderWodHistory() {
+        const list = document.getElementById('wodHistoryList');
+        if (!list) return;
+        const items = appData.wodHistory || [];
+        list.innerHTML = '';
+        if (items.length === 0) {
+          list.innerHTML = '<p class="text-xs text-zinc-500 text-center py-3">Aucune séance loggée.</p>';
+          return;
+        }
+        items.forEach(h => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 bg-surface-800/80 border border-zinc-800 rounded-2xl px-3.5 py-2.5';
+          row.innerHTML = `
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-white truncate">${h.title} ${h.score ? `<span class="text-emerald-400 font-semibold">• ${h.score}</span>` : ''}</p>
+              <p class="text-[11px] text-zinc-400 truncate">${formatDateFR(h.date)}${h.notes ? ` • ${h.notes}` : ''}</p>
+            </div>
+            <button type="button" data-delete-wod-hist="${h.id}" class="min-w-[36px] min-h-[36px] rounded-xl bg-surface-900 border border-zinc-700/70 text-zinc-400 hover:text-red-400 shrink-0">✕</button>
+          `;
+          list.appendChild(row);
+        });
+      }
+
+      function openWodLogModal(prefillTitle = '') {
+        const modal = document.getElementById('wodLogModal');
+        if (!modal) return;
+        document.getElementById('wodLogTitle').value = prefillTitle || (currentWod ? `${currentWod.title} (${currentWod.badge})` : 'WOD');
+        document.getElementById('wodLogDate').value = getTodayISO();
+        document.getElementById('wodLogScore').value = currentWod?.format === 'AMRAP' ? `${wodRounds} tours` : '';
+        document.getElementById('wodLogNotes').value = '';
+        modal.classList.remove('hidden');
+      }
+
+      function closeWodLogModal() {
+        document.getElementById('wodLogModal')?.classList.add('hidden');
+      }
+
+      function openCustomWodModal() {
+        const modal = document.getElementById('customWodModal');
+        if (!modal) return;
+        document.getElementById('customWodTitle').value = '';
+        document.getElementById('customWodFormat').value = 'AMRAP';
+        document.getElementById('customWodDuration').value = '12';
+        document.getElementById('customWodExercises').value = '';
+        modal.classList.remove('hidden');
+      }
+
+      function closeCustomWodModal() {
+        document.getElementById('customWodModal')?.classList.add('hidden');
+      }
+
+      function parseCustomExerciseLine(line) {
+        const clean = line.trim();
+        const match = clean.match(/^(\d+(?:\s*(?:m|cal|reps?|x|tours?))?|\d+\/\d+)\s+(.+)$/i);
+        if (match) {
+          return { name: match[2].trim(), reps: match[1].trim(), note: 'Perso' };
+        }
+        return { name: clean, reps: '—', note: 'Perso' };
+      }
+
+      function renderPRs() {
+        const container = document.getElementById('prCardsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        let globalMax = 0;
+
+        LIFTS.forEach(lift => {
+          const entries = appData.prs
+            .filter(e => e.lift === lift)
+            .sort((a, b) => a.date.localeCompare(b.date));
+
+          let best1RM = 0;
+          let bestEntry = null;
+          entries.forEach(e => {
+            const est = calculate1RM(e.weight, e.reps);
+            if (est >= best1RM) { best1RM = est; bestEntry = e; }
+          });
+          if (best1RM > globalMax) globalMax = best1RM;
+
+          const lastEntry = entries[entries.length - 1] || null;
+          const card = document.createElement('div');
+          card.className = 'bg-surface-900 border border-zinc-800/80 rounded-3xl p-4';
+
+          if (bestEntry && lastEntry) {
+            card.innerHTML = `
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-display text-lg uppercase tracking-wide text-white leading-tight">${lift}</h3>
+                  <p class="text-xs text-zinc-400 mt-1">Dernier : <span class="text-zinc-200 font-semibold">${formatKg(lastEntry.weight)} kg × ${lastEntry.reps}</span> <span class="text-zinc-500">• ${formatDateFR(lastEntry.date)}</span></p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="text-[10px] uppercase tracking-wider text-orange-400 font-semibold">1RM est.</p>
+                  <p class="font-display text-2xl text-orange-400 leading-none mt-0.5">${formatKg(best1RM)} <span class="text-xs font-sans text-zinc-400">kg</span></p>
+                </div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-zinc-800/80 flex items-center justify-between gap-2">
+                <span class="text-[11px] text-zinc-500">${entries.length} entrée${entries.length > 1 ? 's' : ''}</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-action="chart" data-lift="${lift}" class="min-h-[38px] px-3 rounded-xl bg-surface-800 border border-zinc-700/80 text-xs font-semibold text-zinc-200">Historique</button>
+                  <button type="button" data-action="add" data-lift="${lift}" class="min-h-[38px] px-3 rounded-xl bg-orange-500/15 border border-orange-500/40 text-xs font-semibold text-orange-300">+ PR</button>
+                </div>
+              </div>
+            `;
+          } else {
+            card.innerHTML = `
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-display text-lg uppercase tracking-wide text-zinc-300">${lift}</h3>
+                  <p class="text-xs text-zinc-500 mt-1">Aucune performance encodée</p>
+                </div>
+                <button type="button" data-action="add" data-lift="${lift}" class="min-h-[42px] px-4 rounded-xl bg-orange-500/15 border border-orange-500/40 text-xs font-bold text-orange-300">+ Encoder</button>
+              </div>
+            `;
+          }
+          container.appendChild(card);
+        });
+
+        document.getElementById('statTotalEntries').textContent = String(appData.prs.length);
+        document.getElementById('statBestLift').textContent = globalMax > 0 ? `${formatKg(globalMax)} kg` : '-';
+        const mastered = appData.skills.filter(s => s.mastered).length;
+        document.getElementById('statSkills').textContent = `${mastered}/${appData.skills.length}`;
+      }
+
+      function updatePreview1RM() {
+        const wEl = document.getElementById('inputWeight');
+        const rEl = document.getElementById('inputReps');
+        const out = document.getElementById('preview1RM');
+        if (!wEl || !rEl || !out) return;
+        const w = parseFloat(wEl.value);
+        const r = parseInt(rEl.value, 10);
+        out.textContent = (!w || w <= 0 || !r || r <= 0) ? '-- kg' : `${formatKg(calculate1RM(w, r))} kg`;
+      }
+
+      function buildSvgFallback(entries, ests, weights) {
+        const width = 460;
+        const height = 210;
+        const padL = 38;
+        const padR = 14;
+        const padT = 16;
+        const padB = 28;
+        const allVals = [...weights, ...ests];
+        const minV = Math.max(0, Math.floor(Math.min(...allVals) * 0.9));
+        const maxV = Math.max(minV + 10, Math.ceil(Math.max(...allVals) * 1.05));
+        const span = maxV - minV || 1;
+        const plotW = width - padL - padR;
+        const plotH = height - padT - padB;
+
+        const pts = (arr) => arr.map((v, idx) => {
+          const x = arr.length === 1 ? padL + plotW / 2 : padL + (idx / (arr.length - 1)) * plotW;
+          const y = padT + (1 - (v - minV) / span) * plotH;
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+
+        const labels = entries.map((e, idx) => {
+          const x = entries.length === 1 ? padL + plotW / 2 : padL + (idx / (entries.length - 1)) * plotW;
+          return `<text x="${x.toFixed(1)}" y="${height - 6}" fill="#a1a1aa" font-size="10" text-anchor="middle">${formatDateFR(e.date).slice(0, 5)}</text>`;
+        }).join('');
+
+        return `
+          <svg viewBox="0 0 ${width} ${height}" class="w-full h-full">
+            <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${height - padB}" stroke="#3f3f46" stroke-width="1"/>
+            <line x1="${padL}" y1="${height - padB}" x2="${width - padR}" y2="${height - padB}" stroke="#3f3f46" stroke-width="1"/>
+            <text x="${padL - 6}" y="${padT + 8}" fill="#a1a1aa" font-size="10" text-anchor="end">${maxV}</text>
+            <text x="${padL - 6}" y="${height - padB}" fill="#a1a1aa" font-size="10" text-anchor="end">${minV}</text>
+            <polyline fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5,4" points="${pts(ests)}"/>
+            <polyline fill="none" stroke="#f97316" stroke-width="3" points="${pts(weights)}"/>
+            ${labels}
+          </svg>
+        `;
+      }
+
+      function renderChartView() {
+        const selectEl = document.getElementById('chartLiftSelect');
+        if (!selectEl) return;
+        const lift = selectEl.value || LIFTS[0];
+        const entries = appData.prs.filter(e => e.lift === lift).sort((a, b) => a.date.localeCompare(b.date));
+        document.getElementById('chartTitle').textContent = lift;
+
+        const best1RM = entries.reduce((m, e) => Math.max(m, calculate1RM(e.weight, e.reps)), 0);
+        document.getElementById('chartBest1RM').textContent = best1RM > 0 ? `${formatKg(best1RM)} kg` : '--';
+
+        const canvas = document.getElementById('prChart');
+        const fallback = document.getElementById('chartFallback');
+        const empty = document.getElementById('chartEmpty');
+
+        if (chartInstance) {
+          try { chartInstance.destroy(); } catch (_) {}
+          chartInstance = null;
+        }
+        fallback.classList.add('hidden');
+        fallback.innerHTML = '';
+
+        if (entries.length === 0) {
+          canvas.style.display = 'none';
+          empty.classList.remove('hidden');
+        } else {
+          empty.classList.add('hidden');
+          const labels = entries.map(e => formatDateFR(e.date));
+          const weights = entries.map(e => e.weight);
+          const ests = entries.map(e => calculate1RM(e.weight, e.reps));
+
+          let renderedWithChartJs = false;
+          if (typeof window.Chart === 'function' && canvas && typeof canvas.getContext === 'function') {
+            try {
+              canvas.style.display = 'block';
+              chartInstance = new window.Chart(canvas.getContext('2d'), {
+                type: 'line',
+                data: {
+                  labels,
+                  datasets: [
+                    { label: 'Poids (kg)', data: weights, borderColor: '#f97316', backgroundColor: 'rgba(249,115,22,0.15)', borderWidth: 3, tension: 0.25, fill: true },
+                    { label: '1RM est. (kg)', data: ests, borderColor: '#34d399', borderDash: [5, 5], borderWidth: 2, tension: 0.25, fill: false }
+                  ]
+                },
+                options: {
+                  responsive: true,
+                  maintainAspectRatio: false,
+                  plugins: { legend: { labels: { color: '#a1a1aa', boxWidth: 12 } } },
+                  scales: {
+                    x: { ticks: { color: '#a1a1aa', font: { size: 10 } }, grid: { color: 'rgba(63,63,70,0.25)' } },
+                    y: { ticks: { color: '#a1a1aa', font: { size: 10 }, callback: v => `${v} kg` }, grid: { color: 'rgba(63,63,70,0.25)' } }
+                  }
+                }
+              });
+              renderedWithChartJs = true;
+            } catch (_) {
+              renderedWithChartJs = false;
+            }
+          }
+
+          if (!renderedWithChartJs) {
+            canvas.style.display = 'none';
+            fallback.classList.remove('hidden');
+            fallback.innerHTML = buildSvgFallback(entries, ests, weights);
+          }
+        }
+
+        const hist = document.getElementById('historyList');
+        document.getElementById('historyCount').textContent = `${entries.length} entrée${entries.length > 1 ? 's' : ''}`;
+        hist.innerHTML = '';
+
+        if (entries.length === 0) {
+          hist.innerHTML = '<p class="text-xs text-zinc-500 text-center py-4">Aucun historique.</p>';
+          return;
+        }
+
+        [...entries].reverse().forEach(entry => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-3 bg-surface-800/80 border border-zinc-800 rounded-2xl px-3.5 py-2.5';
+          row.innerHTML = `
+            <div>
+              <p class="text-sm font-bold text-white">${formatKg(entry.weight)} kg <span class="text-zinc-400 font-medium">× ${entry.reps}</span></p>
+              <p class="text-[11px] text-zinc-400">${formatDateFR(entry.date)} • <span class="text-emerald-400">1RM est. ${formatKg(calculate1RM(entry.weight, entry.reps))} kg</span></p>
+            </div>
+            <button type="button" data-delete-id="${entry.id}" class="min-w-[40px] min-h-[40px] rounded-xl bg-surface-900 border border-zinc-700/70 text-zinc-400 hover:text-red-400 flex items-center justify-center">✕</button>
+          `;
+          hist.appendChild(row);
+        });
+      }
+
+      function renderSkills() {
+        const list = document.getElementById('skillsList');
+        if (!list) return;
+        list.innerHTML = '';
+        const total = appData.skills.length;
+        const mastered = appData.skills.filter(s => s.mastered).length;
+        const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+
+        document.getElementById('skillsProgressText').textContent = `${pct}%`;
+        document.getElementById('skillsProgressBar').style.width = `${pct}%`;
+        document.getElementById('skillsProgressSub').textContent = `${mastered} sur ${total} maîtrisés`;
+
+        const q = normalizeLabel(skillSearchQuery);
+        const filtered = appData.skills.filter(sk => {
+          if (skillFilter === 'TODO' && sk.mastered) return false;
+          if (skillFilter === 'DONE' && !sk.mastered) return false;
+          if (q && !normalizeLabel(sk.name).includes(q)) return false;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          list.innerHTML = '<p class="text-xs text-zinc-500 text-center py-5">Aucun skill ne correspond à ce filtre.</p>';
+          updateWodBanInfo();
+          return;
+        }
+
+        filtered.forEach(sk => {
+          const row = document.createElement('div');
+          row.className = `flex items-center justify-between gap-2 rounded-2xl border px-3.5 py-2.5 transition ${
+            sk.mastered
+              ? 'bg-emerald-500/10 border-emerald-500/40'
+              : 'bg-surface-900 border-zinc-800/80'
+          }`;
+          row.innerHTML = `
+            <button type="button" data-toggle-skill="${sk.id}" class="flex items-center gap-3 min-w-0 flex-1 text-left">
+              <span class="w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 ${
+                sk.mastered
+                  ? 'bg-emerald-500 border-emerald-400 text-zinc-950 font-bold text-xs'
+                  : 'bg-surface-800 border-zinc-700 text-transparent'
+              }">✓</span>
+              <span class="text-sm font-medium truncate ${sk.mastered ? 'text-emerald-200 line-through opacity-85' : 'text-white'}">${sk.name}</span>
+            </button>
+            <button type="button" data-delete-skill="${sk.id}" class="min-w-[34px] min-h-[34px] rounded-xl bg-surface-800/70 border border-zinc-700/60 text-zinc-400 hover:text-red-400 shrink-0">✕</button>
+          `;
+          list.appendChild(row);
+        });
+        updateWodBanInfo();
+      }
+
+      function openConfirm(title, message, onConfirm) {
+        const modal = document.getElementById('confirmModal');
+        if (!modal) return;
+        document.getElementById('confirmTitle').textContent = title || 'Confirmer';
+        document.getElementById('confirmMessage').textContent = message || '';
+        confirmCallback = typeof onConfirm === 'function' ? onConfirm : null;
+        modal.classList.remove('hidden');
+      }
+
+      function closeConfirm() {
+        const modal = document.getElementById('confirmModal');
+        if (modal) modal.classList.add('hidden');
+        confirmCallback = null;
+      }
+
+      function getUnmasteredSkills() {
+        return appData.skills.filter(s => !s.mastered);
+      }
+
+      function isExerciseBanned(exName) {
+        if (!wodConfig.excludeUnmastered) return false;
+        const normEx = normalizeLabel(exName);
+        if (!normEx) return false;
+        return getUnmasteredSkills().some(sk => {
+          const normSk = normalizeLabel(sk.name);
+          return normSk && (normEx === normSk || normEx.includes(normSk) || normSk.includes(normEx));
+        });
+      }
+
+      function renderFocusSkillsChips() {
+        const container = document.getElementById('wodFocusSkillsChips');
+        const clearBtn = document.getElementById('btnClearFocusSkills');
+        if (!container) return;
+        const selected = Array.isArray(wodConfig.focusSkills) ? wodConfig.focusSkills : [];
+        if (clearBtn) clearBtn.classList.toggle('hidden', selected.length === 0);
+
+        const allNames = Array.from(new Set([
+          ...appData.skills.map(s => s.name),
+          ...LIFTS
+        ]));
+
+        container.innerHTML = '';
+        allNames.forEach(name => {
+          const active = selected.includes(name);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.focusSkill = name;
+          btn.className = `px-2.5 py-1 rounded-xl border text-[11px] font-semibold transition active:scale-95 ${
+            active
+              ? 'bg-orange-500/20 border-orange-500 text-orange-300'
+              : 'bg-surface-900 border-zinc-700/80 text-zinc-400 hover:text-zinc-200'
+          }`;
+          btn.textContent = active ? `★ ${name}` : name;
+          container.appendChild(btn);
+        });
+      }
+
+      function updateWodBanInfo() {
+        const unmastered = getUnmasteredSkills();
+        const el = document.getElementById('wodBanInfo');
+        if (!el) return;
+        el.textContent = unmastered.length === 0
+          ? 'Tous les skills sont maîtrisés (0 exclu)'
+          : `${unmastered.length} skill(s) non maîtrisé(s) ciblé(s)`;
+      }
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function formatMMSS(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      function stopWodTimer() {
+        if (wodTimerInterval) { clearInterval(wodTimerInterval); wodTimerInterval = null; }
+        if (wodCountdownInterval) { clearInterval(wodCountdownInterval); wodCountdownInterval = null; }
+        wodCountdownActive = false;
+        wodRunning = false;
+        releaseWakeLock();
+        const btn = document.getElementById('btnWodStart');
+        if (btn) btn.textContent = 'Lancer le WOD';
+        const disp = document.getElementById('wodTimerDisplay');
+        if (disp) {
+          disp.classList.remove('text-orange-400', 'text-emerald-400');
+          disp.classList.add('text-white');
+        }
+      }
+
+      function generateWod() {
+        stopWodTimer();
+        wodRounds = 1;
+        const { format, focus, duration } = wodConfig;
+
+        const basePool = focus === 'UPPER'
+          ? [...WOD_POOL.UPPER]
+          : (focus === 'LOWER'
+            ? [...WOD_POOL.LOWER]
+            : [...WOD_POOL.FULL, ...WOD_POOL.UPPER.slice(0, 3), ...WOD_POOL.LOWER.slice(0, 3)]);
+        const beforeCount = basePool.length;
+        let filteredPool = basePool.filter(ex => !isExerciseBanned(ex.name));
+        const excludedCount = Math.max(0, beforeCount - filteredPool.length);
+
+        if (filteredPool.length < 2) {
+          filteredPool = basePool;
+          showToast('Trop peu de mouvements restants : filtre assoupli', 'error');
+        }
+
+        const count = format === 'TABATA' ? 2 : (format === 'EMOM' ? 3 : 4);
+        const allAvailable = [...WOD_POOL.UPPER, ...WOD_POOL.LOWER, ...WOD_POOL.FULL, ...WOD_POOL.ERGO];
+        const focusPicked = (wodConfig.focusSkills || []).slice(0, count).map(name => {
+          const found = allAvailable.find(e => normalizeLabel(e.name) === normalizeLabel(name));
+          if (found) return { ...found };
+          const isLift = Boolean(normalizeLiftName(name));
+          return { name, reps: isLift ? '6-8 reps' : '8-10 reps', note: isLift ? 'Focus haltéro' : 'Focus skill', lift: isLift ? normalizeLiftName(name) : undefined, pct: isLift ? 65 : undefined };
+        });
+
+        // Intégrer un ergo dans ~55% des WODs (hors Tabata) si compatible avec l'orientation et s'il reste de la place
+        const compatibleErgos = WOD_POOL.ERGO.filter(e => e.focus.includes(focus) && !focusPicked.some(fp => normalizeLabel(fp.name) === normalizeLabel(e.name)));
+        const remainingPool = filteredPool.filter(e => !focusPicked.some(fp => normalizeLabel(fp.name) === normalizeLabel(e.name)));
+        const slotsLeft = Math.max(0, count - focusPicked.length);
+        const includeErgo = format !== 'TABATA' && slotsLeft > 0 && compatibleErgos.length > 0 && Math.random() < 0.55;
+
+        let extraExercises = [];
+        if (includeErgo) {
+          const pickedErgo = shuffle(compatibleErgos)[0];
+          extraExercises = [pickedErgo, ...shuffle(remainingPool).slice(0, Math.max(0, slotsLeft - 1))];
+        } else {
+          extraExercises = shuffle(remainingPool).slice(0, slotsLeft);
+        }
+        const exercises = [...focusPicked, ...extraExercises].slice(0, count);
+
+        const focusLabel = focus === 'UPPER' ? 'Haut du corps' : (focus === 'LOWER' ? 'Bas du corps' : 'Full Body');
+        let badge = `AMRAP ${duration}'`;
+        let subtitle = `Maximum de tours en ${duration} minutes.`;
+        let totalSeconds = duration * 60;
+
+        if (format === 'EMOM') {
+          badge = `EMOM ${duration}'`;
+          subtitle = `1 mouvement par minute pendant ${duration} min.`;
+        } else if (format === 'FOR_TIME') {
+          badge = `FOR TIME • TC ${duration}'`;
+          subtitle = `Time cap ${duration} min.`;
+        } else if (format === 'TABATA') {
+          badge = 'TABATA • 8×20"/10"';
+          subtitle = '20s effort / 10s récup (4 min).';
+          totalSeconds = 240;
+        }
+
+        if (wodConfig.excludeUnmastered && excludedCount > 0) {
+          subtitle += ` (${excludedCount} non maîtrisé(s) exclu(s))`;
+        }
+
+        const warmupItems = WOD_WARMUPS[focus] || WOD_WARMUPS.FULL;
+        currentWod = { format, focusLabel, warmupItems, exercises, totalSeconds, badge, title: `${focusLabel} WOD`, subtitle };
+        wodSecondsLeft = totalSeconds;
+        wodSecondsElapsed = 0;
+
+        document.getElementById('wodWarmupPanel').classList.add('hidden');
+        document.getElementById('btnToggleWarmup').textContent = "Voir l'échauffement recommandé";
+
+        renderCurrentWod();
+        document.getElementById('wodDisplayCard').classList.remove('hidden');
+        showToast('WOD généré !');
+      }
+
+      function renderCurrentWod() {
+        if (!currentWod) return;
+        document.getElementById('wodBadgeFormat').textContent = currentWod.badge;
+        document.getElementById('wodTitle').textContent = currentWod.title;
+        document.getElementById('wodSubtitle').textContent = currentWod.subtitle;
+        document.getElementById('wodTimerDisplay').textContent = formatMMSS(wodSecondsLeft);
+        document.getElementById('wodTimerState').textContent = wodRunning ? 'En cours' : 'Prêt';
+        document.getElementById('wodTimerHint').textContent = '';
+
+        document.getElementById('wodWarmupFocusTag').textContent = currentWod.focusLabel || 'Full Body';
+        const warmupList = document.getElementById('wodWarmupList');
+        warmupList.innerHTML = '';
+        (currentWod.warmupItems || []).forEach(step => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2';
+          li.innerHTML = `<span class="text-amber-400 font-bold leading-none mt-0.5">•</span><span>${step}</span>`;
+          warmupList.appendChild(li);
+        });
+
+        const isAmrap = currentWod.format === 'AMRAP';
+        document.getElementById('wodRoundCounter').classList.toggle('hidden', !isAmrap);
+        document.getElementById('btnWodAddRound').classList.toggle('hidden', !isAmrap);
+        document.getElementById('wodRoundCounter').textContent = `Tour : ${wodRounds}`;
+
+        const list = document.getElementById('wodExercisesList');
+        list.innerHTML = '';
+        currentWod.exercises.forEach((ex, idx) => {
+          const row = document.createElement('div');
+          row.id = `wod-ex-${idx}`;
+          row.className = 'flex items-center justify-between gap-3 bg-surface-800/90 border border-zinc-700/70 rounded-2xl px-4 py-3';
+          const prefix = currentWod.format === 'EMOM' ? `Min ${idx + 1}` : `${idx + 1}`;
+          const loadLabel = getRecommendedLoadLabel(ex);
+          const isPrLinked = Boolean(getBest1RMForLift(ex.lift || ex.name) > 0);
+          row.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="min-w-[40px] h-9 px-2 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-400 text-xs font-bold flex items-center justify-center shrink-0">${prefix}</span>
+              <div class="min-w-0">
+                <p class="text-base font-bold text-white leading-tight truncate">${ex.name}</p>
+                <p class="text-[11px] ${isPrLinked ? 'text-emerald-400 font-semibold' : 'text-zinc-400'} truncate">${loadLabel}</p>
+              </div>
+            </div>
+            <span class="text-sm font-display text-orange-300 shrink-0">${currentWod.format === 'TABATA' ? 'MAX REPS' : ex.reps}</span>
+          `;
+          list.appendChild(row);
+        });
+      }
+
+      function highlightActiveExercise(activeIdx) {
+        if (!currentWod) return;
+        currentWod.exercises.forEach((_, idx) => {
+          const el = document.getElementById(`wod-ex-${idx}`);
+          if (!el) return;
+          const active = idx === activeIdx;
+          el.classList.toggle('border-emerald-400', active);
+          el.classList.toggle('bg-emerald-500/10', active);
+        });
+      }
+
+      function toggleWodTimer() {
+        if (!currentWod) return;
+        const btn = document.getElementById('btnWodStart');
+        const stateEl = document.getElementById('wodTimerState');
+        const hintEl = document.getElementById('wodTimerHint');
+        const dispEl = document.getElementById('wodTimerDisplay');
+
+        if (wodRunning || wodCountdownActive) {
+          const wasCountdown = wodCountdownActive;
+          stopWodTimer();
+          if (wasCountdown) {
+            stateEl.textContent = 'Prêt';
+            hintEl.textContent = '';
+            dispEl.textContent = formatMMSS(wodSecondsLeft);
+            btn.textContent = 'Lancer le WOD';
+          } else {
+            stateEl.textContent = 'En pause';
+            btn.textContent = 'Reprendre';
+          }
+          return;
+        }
+        if (wodSecondsLeft <= 0) { wodSecondsLeft = currentWod.totalSeconds; wodSecondsElapsed = 0; }
+
+        const startActualTimer = () => {
+          wodRunning = true;
+          acquireWakeLock();
+          stateEl.textContent = 'En cours';
+          btn.textContent = 'Pause';
+          dispEl.classList.remove('text-orange-400', 'text-emerald-400');
+          dispEl.classList.add('text-white');
+          dispEl.textContent = formatMMSS(wodSecondsLeft);
+
+          if (wodSecondsElapsed === 0) {
+            if (currentWod.format === 'EMOM') {
+              const idx = Math.floor(wodSecondsElapsed / 60) % currentWod.exercises.length;
+              highlightActiveExercise(idx);
+              hintEl.textContent = `Minute ${Math.floor(wodSecondsElapsed / 60) + 1} : ${currentWod.exercises[idx].name}`;
+            } else if (currentWod.format === 'TABATA') {
+              highlightActiveExercise(0);
+              hintEl.textContent = `EFFORT (20s) : ${currentWod.exercises[0].name}`;
+            }
+          }
+
+          wodTimerInterval = setInterval(() => {
+            wodSecondsLeft -= 1;
+            wodSecondsElapsed += 1;
+            dispEl.textContent = formatMMSS(wodSecondsLeft);
+
+            if (currentWod.format === 'EMOM') {
+              const idx = Math.floor(wodSecondsElapsed / 60) % currentWod.exercises.length;
+              if (wodSecondsElapsed > 0 && wodSecondsElapsed % 60 === 0 && wodSecondsLeft > 0) playBeep(880, 180);
+              highlightActiveExercise(idx);
+              hintEl.textContent = `Minute ${Math.floor(wodSecondsElapsed / 60) + 1} : ${currentWod.exercises[idx].name}`;
+            } else if (currentWod.format === 'TABATA') {
+              const cycle = (wodSecondsElapsed - 1) % 30;
+              const isWork = cycle < 20;
+              const idx = Math.floor((wodSecondsElapsed - 1) / 30) % currentWod.exercises.length;
+              if (cycle === 0 || cycle === 20) playBeep(isWork ? 987 : 523, 140);
+              highlightActiveExercise(isWork ? idx : -1);
+              hintEl.textContent = isWork ? `EFFORT (${20 - cycle}s) : ${currentWod.exercises[idx].name}` : `RÉCUP (${30 - cycle}s)`;
+            }
+
+            if (wodSecondsLeft <= 0) {
+              stopWodTimer();
+              playBeep(1046, 320);
+              highlightActiveExercise(-1);
+              stateEl.textContent = 'Terminé !';
+              hintEl.textContent = 'Bravo';
+              btn.textContent = 'Relancer';
+              showToast('WOD terminé !', 'emerald');
+            }
+          }, 1000);
+        };
+
+        // Décompte 5-4-3-2-1-GO uniquement au départ initial
+        if (wodSecondsElapsed === 0) {
+          getAudioContext();
+          let count = 5;
+          wodCountdownActive = true;
+          acquireWakeLock();
+          stateEl.textContent = 'Départ dans...';
+          hintEl.textContent = 'Prépare-toi !';
+          btn.textContent = 'Annuler';
+          dispEl.classList.remove('text-white', 'text-emerald-400');
+          dispEl.classList.add('text-orange-400');
+          dispEl.textContent = String(count);
+          playBeep(660, 120);
+
+          wodCountdownInterval = setInterval(() => {
+            count -= 1;
+            if (count > 0) {
+              dispEl.textContent = String(count);
+              playBeep(660, 120);
+            } else if (count === 0) {
+              dispEl.textContent = 'GO !';
+              dispEl.classList.remove('text-orange-400');
+              dispEl.classList.add('text-emerald-400');
+              playBeep(1046, 280);
+            } else {
+              clearInterval(wodCountdownInterval);
+              wodCountdownInterval = null;
+              wodCountdownActive = false;
+              hintEl.textContent = '';
+              startActualTimer();
+            }
+          }, 1000);
+          return;
+        }
+
+        startActualTimer();
+      }
+
+      function switchTab(tabId) {
+        currentTab = tabId;
+        document.querySelectorAll('.tab-view').forEach(view => {
+          view.classList.toggle('active', view.id === `view-${tabId}`);
+        });
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.dataset.tab === tabId;
+          btn.classList.toggle('text-orange-400', active);
+          btn.classList.toggle('bg-orange-500/10', active);
+          btn.classList.toggle('text-zinc-400', !active);
+        });
+        safeRenderTab(tabId);
+      }
+
+      function triggerReset() {
+        openConfirm('Réinitialiser les données ?', 'Toutes vos modifications locales seront remplacées par les valeurs par défaut.', () => {
+          appData = getDefaultData();
+          saveData();
+          renderPRs();
+          renderSkills();
+          renderSavedWods();
+          renderWodHistory();
+          if (currentTab === 'chart') renderChartView();
+          showToast('Données réinitialisées', 'emerald');
+        });
+      }
+
+      function init() {
+        try {
+          appData = loadData();
+
+          const inputLift = document.getElementById('inputLift');
+          const chartLift = document.getElementById('chartLiftSelect');
+          if (inputLift) {
+            inputLift.innerHTML = LIFTS.map(l => `<option value="${l}">${l}</option>`).join('');
+          }
+          if (chartLift) {
+            chartLift.innerHTML = LIFTS.map(l => `<option value="${l}">${l}</option>`).join('');
+          }
+
+          document.getElementById('btnWodSave')?.addEventListener('click', saveCurrentWod);
+          document.getElementById('btnOpenCustomWod')?.addEventListener('click', openCustomWodModal);
+          document.getElementById('customWodCancel')?.addEventListener('click', closeCustomWodModal);
+          document.getElementById('customWodForm')?.addEventListener('submit', e => {
+            e.preventDefault();
+            const title = document.getElementById('customWodTitle').value.trim();
+            const format = document.getElementById('customWodFormat').value || 'AMRAP';
+            const duration = Math.max(1, parseInt(document.getElementById('customWodDuration').value, 10) || 12);
+            const rawLines = document.getElementById('customWodExercises').value
+              .split('\n')
+              .map(l => l.trim())
+              .filter(Boolean);
+            if (!title || rawLines.length === 0) {
+              showToast('Ajoute un titre et au moins 1 exercice', 'error');
+              return;
+            }
+            const exercises = rawLines.map(parseCustomExerciseLine);
+            const totalSeconds = format === 'TABATA' ? 240 : duration * 60;
+            const badge = format === 'TABATA' ? 'TABATA • 8×20"/10"' : (format === 'FOR_TIME' ? `FOR TIME • TC ${duration}'` : `${format} ${duration}'`);
+            const newWod = {
+              id: `wod-${Date.now()}`,
+              savedAt: getTodayISO(),
+              format,
+              focusLabel: 'Perso',
+              badge,
+              title,
+              subtitle: 'WOD personnalisé',
+              totalSeconds,
+              warmupItems: WOD_WARMUPS.FULL,
+              exercises
+            };
+            appData.savedWods.unshift(newWod);
+            saveData();
+            renderSavedWods();
+            closeCustomWodModal();
+            showToast('WOD personnalisé créé !', 'emerald');
+          });
+          document.getElementById('btnOpenManualWodLog')?.addEventListener('click', () => openWodLogModal(''));
+          document.getElementById('wodLogCancel')?.addEventListener('click', closeWodLogModal);
+          document.getElementById('wodLogForm')?.addEventListener('submit', e => {
+            e.preventDefault();
+            const title = document.getElementById('wodLogTitle').value.trim();
+            const date = document.getElementById('wodLogDate').value || getTodayISO();
+            const score = document.getElementById('wodLogScore').value.trim();
+            const notes = document.getElementById('wodLogNotes').value.trim();
+            if (!title) return;
+            appData.wodHistory.unshift({ id: `wh-${Date.now()}`, title, date, score, notes });
+            saveData();
+            renderSavedWods();
+            renderWodHistory();
+            closeWodLogModal();
+            showToast('Séance WOD enregistrée', 'emerald');
+          });
+
+          document.getElementById('savedWodsList')?.addEventListener('click', e => {
+            const replayBtn = e.target.closest('button[data-replay-wod]');
+            if (replayBtn) {
+              const found = appData.savedWods.find(w => w.id === replayBtn.dataset.replayWod);
+              if (!found) return;
+              stopWodTimer();
+              wodRounds = 1;
+              currentWod = { ...found, exercises: found.exercises.map(x => ({ ...x })) };
+              wodSecondsLeft = found.totalSeconds || 720;
+              wodSecondsElapsed = 0;
+              renderCurrentWod();
+              document.getElementById('wodDisplayCard')?.classList.remove('hidden');
+              showToast('WOD chargé !');
+              return;
+            }
+            const delBtn = e.target.closest('button[data-delete-wod]');
+            if (delBtn) {
+              appData.savedWods = appData.savedWods.filter(w => w.id !== delBtn.dataset.deleteWod);
+              saveData();
+              renderSavedWods();
+              showToast('WOD supprimé');
+            }
+          });
+
+          document.getElementById('wodHistoryList')?.addEventListener('click', e => {
+            const delBtn = e.target.closest('button[data-delete-wod-hist]');
+            if (!delBtn) return;
+            appData.wodHistory = appData.wodHistory.filter(h => h.id !== delBtn.dataset.deleteWodHist);
+            saveData();
+            renderSavedWods();
+            renderWodHistory();
+            showToast('Entrée WOD supprimée');
+          });
+
+          document.getElementById('btnWodFinish')?.addEventListener('click', () => {
+            stopWodTimer();
+            highlightActiveExercise(-1);
+            const label = currentWod ? `${currentWod.title} (${currentWod.badge})` : 'WOD';
+            openWodLogModal(label);
+          });
+          const inputDate = document.getElementById('inputDate');
+          if (inputDate) inputDate.value = getTodayISO();
+
+          // Délégation unique sur .nav-bar
+          const navBar = document.querySelector('.nav-bar');
+          if (navBar) {
+            navBar.addEventListener('click', e => {
+              const btn = e.target.closest('.nav-btn');
+              if (btn && btn.dataset.tab) switchTab(btn.dataset.tab);
+            });
+          }
+
+          // Délégation sur cartes PR
+          const prContainer = document.getElementById('prCardsContainer');
+          if (prContainer) {
+            prContainer.addEventListener('click', e => {
+              const btn = e.target.closest('button[data-action]');
+              if (!btn) return;
+              const lift = btn.dataset.lift;
+              if (btn.dataset.action === 'add') {
+                if (inputLift) inputLift.value = lift;
+                updatePreview1RM();
+                switchTab('add');
+              } else {
+                if (chartLift) chartLift.value = lift;
+                switchTab('chart');
+              }
+            });
+          }
+
+          // Délégation suppression historique
+          const histList = document.getElementById('historyList');
+          if (histList) {
+            histList.addEventListener('click', e => {
+              const btn = e.target.closest('button[data-delete-id]');
+              if (!btn) return;
+              const id = btn.dataset.deleteId;
+              openConfirm('Supprimer cette entrée ?', 'Action irréversible.', () => {
+                appData.prs = appData.prs.filter(p => p.id !== id);
+                saveData();
+                renderChartView();
+                renderPRs();
+                showToast('Entrée supprimée');
+              });
+            });
+          }
+
+          // Délégation Skills
+          const skillsList = document.getElementById('skillsList');
+          if (skillsList) {
+            skillsList.addEventListener('click', e => {
+              const toggleBtn = e.target.closest('button[data-toggle-skill]');
+              if (toggleBtn) {
+                const sk = appData.skills.find(s => s.id === toggleBtn.dataset.toggleSkill);
+                if (sk) {
+                  sk.mastered = !sk.mastered;
+                  saveData();
+                  renderSkills();
+                  if (sk.mastered) showToast(`${sk.name} maîtrisé !`, 'emerald');
+                }
+                return;
+              }
+              const delBtn = e.target.closest('button[data-delete-skill]');
+              if (delBtn) {
+                appData.skills = appData.skills.filter(s => s.id !== delBtn.dataset.deleteSkill);
+                saveData();
+                renderSkills();
+                showToast('Mouvement retiré');
+              }
+            });
+          }
+
+          document.getElementById('inputWeight')?.addEventListener('input', updatePreview1RM);
+          document.getElementById('inputReps')?.addEventListener('input', updatePreview1RM);
+          document.querySelectorAll('.quick-rep').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const rEl = document.getElementById('inputReps');
+              if (rEl) rEl.value = btn.dataset.quickRep;
+              updatePreview1RM();
+            });
+          });
+
+          document.getElementById('addPrForm')?.addEventListener('submit', e => {
+            e.preventDefault();
+            const lift = inputLift ? inputLift.value : '';
+            const weight = parseFloat(document.getElementById('inputWeight')?.value);
+            const reps = parseInt(document.getElementById('inputReps')?.value, 10);
+            const date = inputDate ? inputDate.value : getTodayISO();
+            if (!lift || !(weight > 0) || !(reps > 0) || !date) {
+              showToast('Vérifie les champs', 'error');
+              return;
+            }
+            appData.prs.push({ id: `pr-${Date.now()}`, lift, weight, reps, date });
+            saveData();
+            document.getElementById('inputWeight').value = '';
+            document.getElementById('inputReps').value = '1';
+            updatePreview1RM();
+            if (chartLift) chartLift.value = lift;
+            showToast(`${lift} enregistré !`);
+            switchTab('prs');
+          });
+
+          chartLift?.addEventListener('change', renderChartView);
+          document.getElementById('btnGoAddFromChart')?.addEventListener('click', () => {
+            if (inputLift && chartLift) inputLift.value = chartLift.value;
+            switchTab('add');
+          });
+
+          document.getElementById('addSkillForm')?.addEventListener('submit', e => {
+            e.preventDefault();
+            const input = document.getElementById('inputSkillName');
+            const name = input ? input.value.trim() : '';
+            if (!name) return;
+            appData.skills.push({ id: `sk-${Date.now()}`, name, mastered: false });
+            saveData();
+            input.value = '';
+            renderSkills();
+            showToast('Skill ajouté', 'emerald');
+          });
+
+          document.getElementById('inputSkillSearch')?.addEventListener('input', e => {
+            skillSearchQuery = e.target.value || '';
+            renderSkills();
+          });
+
+          document.querySelectorAll('.skill-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              skillFilter = btn.dataset.skillFilter || 'ALL';
+              document.querySelectorAll('.skill-filter-btn').forEach(b => {
+                const active = b === btn;
+                b.className = `skill-filter-btn min-h-[38px] rounded-xl border text-xs font-bold transition ${active ? 'bg-emerald-500/15 border-emerald-500 text-emerald-300' : 'bg-surface-900 border-zinc-800 text-zinc-400'}`;
+              });
+              renderSkills();
+            });
+          });
+
+          document.querySelectorAll('.wod-opt-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              wodConfig.format = btn.dataset.format;
+              document.querySelectorAll('.wod-opt-btn').forEach(b => {
+                const active = b === btn;
+                b.className = `wod-opt-btn min-h-[44px] rounded-2xl border text-xs font-bold uppercase tracking-wide transition ${active ? 'bg-orange-500/15 border-orange-500 text-orange-300' : 'bg-surface-800 border-zinc-700/80 text-zinc-300'}`;
+              });
+            });
+          });
+
+          document.querySelectorAll('.wod-focus-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              wodConfig.focus = btn.dataset.focus;
+              document.querySelectorAll('.wod-focus-btn').forEach(b => {
+                const active = b === btn;
+                b.className = `wod-focus-btn min-h-[44px] px-2 rounded-2xl border text-xs font-bold transition ${active ? 'bg-orange-500/15 border-orange-500 text-orange-300' : 'bg-surface-800 border-zinc-700/80 text-zinc-300'}`;
+              });
+            });
+          });
+
+          document.getElementById('wodDuration')?.addEventListener('input', e => {
+            wodConfig.duration = parseInt(e.target.value, 10) || 12;
+            const lbl = document.getElementById('wodDurationLabel');
+            if (lbl) lbl.textContent = `${wodConfig.duration} min`;
+          });
+
+          document.getElementById('wodExcludeUnmastered')?.addEventListener('change', e => {
+            wodConfig.excludeUnmastered = e.target.checked;
+            updateWodBanInfo();
+          });
+
+          document.getElementById('wodFocusSkillsChips')?.addEventListener('click', e => {
+            const btn = e.target.closest('button[data-focus-skill]');
+            if (!btn) return;
+            const name = btn.dataset.focusSkill;
+            const idx = wodConfig.focusSkills.indexOf(name);
+            if (idx >= 0) wodConfig.focusSkills.splice(idx, 1);
+            else wodConfig.focusSkills.push(name);
+            renderFocusSkillsChips();
+          });
+
+          document.getElementById('btnClearFocusSkills')?.addEventListener('click', () => {
+            wodConfig.focusSkills = [];
+            renderFocusSkillsChips();
+          });
+
+          document.getElementById('btnGenerateWod')?.addEventListener('click', generateWod);
+          document.getElementById('btnToggleWarmup')?.addEventListener('click', () => {
+            const panel = document.getElementById('wodWarmupPanel');
+            if (!panel) return;
+            const isHidden = panel.classList.toggle('hidden');
+            const btn = document.getElementById('btnToggleWarmup');
+            if (btn) btn.textContent = isHidden ? "Voir l'échauffement recommandé" : "Masquer l'échauffement";
+          });
+          document.getElementById('btnWodStart')?.addEventListener('click', toggleWodTimer);
+          document.getElementById('btnWodReset')?.addEventListener('click', () => {
+            if (!currentWod) return;
+            stopWodTimer();
+            wodSecondsLeft = currentWod.totalSeconds;
+            wodSecondsElapsed = 0;
+            wodRounds = 1;
+            highlightActiveExercise(-1);
+            renderCurrentWod();
+          });
+          document.getElementById('btnWodAddRound')?.addEventListener('click', () => {
+            wodRounds += 1;
+            const el = document.getElementById('wodRoundCounter');
+            if (el) el.textContent = `Tour : ${wodRounds}`;
+          });
+
+          // Reset
+          document.getElementById('btnReset')?.addEventListener('click', triggerReset);
+          document.getElementById('btnAddReset')?.addEventListener('click', triggerReset);
+
+          document.getElementById('confirmCancel')?.addEventListener('click', closeConfirm);
+          document.getElementById('confirmOk')?.addEventListener('click', () => {
+            const fn = confirmCallback;
+            closeConfirm();
+            if (typeof fn === 'function') fn();
+          });
+
+          setupPwaLocal();
+          safeRenderTab('prs');
+          updateWodBanInfo();
+          renderFocusSkillsChips();
+          renderSavedWods();
+          renderWodHistory();
+        } catch (err) {
+          console.error('Erreur init CrossFit PR Tracker:', err);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
