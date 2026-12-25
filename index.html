@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#f97316" />
+  <meta name="theme-color" content="#09090b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CF Tracker" />
   <title>CrossFit PR Tracker</title>
   <link id="pwaManifestLink" rel="manifest" href="" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='36' y='36' width='440' height='440' rx='88' fill='%23f97316'/%3E%3Cpath d='M138 138l236 236M420 420l-22-22M92 92l22 22M372 428l56-56M84 140l56-56M108 208l100-100M304 404l100-100' stroke='%2309090b' stroke-width='38' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='none' stroke='%2327272a' stroke-width='12'/%3E%3Cpath d='M190 218 L242 166 L278 198 L334 134' fill='none' stroke='%23f97316' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M300 132 L338 130 L336 168' fill='none' stroke='%23f97316' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='84' y1='256' x2='428' y2='256' stroke='%23ffffff' stroke-width='24' stroke-linecap='round'/%3E%3Crect x='118' y='190' width='32' height='132' rx='10' fill='%2309090b' stroke='%23ffffff' stroke-width='20'/%3E%3Crect x='158' y='210' width='24' height='92' rx='8' fill='%2309090b' stroke='%23ffffff' stroke-width='16'/%3E%3Crect x='362' y='190' width='32' height='132' rx='10' fill='%2309090b' stroke='%23ffffff' stroke-width='20'/%3E%3Crect x='330' y='210' width='24' height='92' rx='8' fill='%2309090b' stroke='%23ffffff' stroke-width='16'/%3E%3Ctext x='256' y='406' fill='%23ffffff' font-family='Arial Black, sans-serif' font-size='98' font-weight='900' text-anchor='middle' letter-spacing='6'%3EPR%3C/text%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='none' stroke='%2327272a' stroke-width='12'/%3E%3Cpath d='M190 218 L242 166 L278 198 L334 134' fill='none' stroke='%23f97316' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M300 132 L338 130 L336 168' fill='none' stroke='%23f97316' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='84' y1='256' x2='428' y2='256' stroke='%23ffffff' stroke-width='24' stroke-linecap='round'/%3E%3Crect x='118' y='190' width='32' height='132' rx='10' fill='%2309090b' stroke='%23ffffff' stroke-width='20'/%3E%3Crect x='158' y='210' width='24' height='92' rx='8' fill='%2309090b' stroke='%23ffffff' stroke-width='16'/%3E%3Crect x='362' y='190' width='32' height='132' rx='10' fill='%2309090b' stroke='%23ffffff' stroke-width='20'/%3E%3Crect x='330' y='210' width='24' height='92' rx='8' fill='%2309090b' stroke='%23ffffff' stroke-width='16'/%3E%3Ctext x='256' y='406' fill='%23ffffff' font-family='Arial Black, sans-serif' font-size='98' font-weight='900' text-anchor='middle' letter-spacing='6'%3EPR%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -57,6 +58,48 @@
       filter: invert(0.85) sepia(1) saturate(3) hue-rotate(345deg);
       cursor: pointer;
     }
+    input[type="range"].wod-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #27272e;
+      height: 8px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"].wod-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #f97316;
+      border: 3px solid #09090b;
+      cursor: pointer;
+      box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.35);
+    }
+    input[type="range"].wod-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #f97316;
+      border: 3px solid #09090b;
+      cursor: pointer;
+      box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.35);
+    }
+    @keyframes skillPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.28); }
+      70% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    .skill-check-pop {
+      animation: skillPop 0.32s ease-out;
+    }
+    .skill-row-exit {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      opacity: 0;
+      transform: translateX(18px);
+    }
   </style>
 </head>
 <body class="min-h-screen bg-surface-950 text-zinc-100 flex flex-col">
@@ -65,10 +108,17 @@
   <header class="sticky top-0 z-30 bg-surface-950/95 backdrop-blur-md border-b border-zinc-800/80 px-4 py-3">
     <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0">
-          <svg class="w-5 h-5 text-zinc-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6.5 6.5l11 11"/><path d="M21 21l-1-1"/><path d="M3 3l1 1"/>
-            <path d="M18 22l4-4"/><path d="M2 6l4-4"/><path d="M3 10l7-7"/><path d="M14 21l7-7"/>
+        <!-- Logo : The Minimal Barbell -->
+        <div class="w-10 h-10 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-center shadow-lg shrink-0">
+          <svg class="w-8 h-8" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M180 218 L240 162 L278 196 L336 130" stroke="#f97316" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M298 128 L340 126 L338 168" stroke="#f97316" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="76" y1="256" x2="436" y2="256" stroke="#ffffff" stroke-width="24" stroke-linecap="round"/>
+            <rect x="112" y="186" width="34" height="140" rx="10" fill="#09090b" stroke="#ffffff" stroke-width="20"/>
+            <rect x="154" y="208" width="24" height="96" rx="8" fill="#09090b" stroke="#ffffff" stroke-width="16"/>
+            <rect x="366" y="186" width="34" height="140" rx="10" fill="#09090b" stroke="#ffffff" stroke-width="20"/>
+            <rect x="334" y="208" width="24" height="96" rx="8" fill="#09090b" stroke="#ffffff" stroke-width="16"/>
+            <text x="256" y="422" fill="#ffffff" font-family="Arial Black, Inter, sans-serif" font-size="112" font-weight="900" text-anchor="middle" letter-spacing="6">PR</text>
           </svg>
         </div>
         <div class="truncate">
@@ -78,7 +128,7 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <span id="syncBadge" class="hidden px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Drive ON</span>
+        <span id="syncBadge" class="hidden px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">Sheet ON</span>
         <button id="btnReset" type="button" title="Réinitialiser" class="min-w-[38px] min-h-[38px] px-2 rounded-xl bg-surface-800 hover:bg-red-950/60 border border-zinc-700/70 hover:border-red-800/70 text-zinc-400 hover:text-red-400 flex items-center justify-center active:scale-95 transition">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
@@ -127,7 +177,7 @@
     <section id="view-add" class="tab-view">
       <div class="bg-surface-900 border border-zinc-800/80 rounded-3xl p-5 shadow-xl">
         <h2 class="font-display text-xl uppercase tracking-wide text-white mb-1">Encoder un PR</h2>
-        <p class="text-xs text-zinc-400 mb-5">Enregistre une nouvelle performance pour suivre ta progression.</p>
+        <p class="text-xs text-zinc-400 mb-5">Enregistre une nouvelle performance en local sur ton téléphone.</p>
 
         <form id="addPrForm" class="space-y-4">
           <div>
@@ -173,13 +223,15 @@
           </button>
         </form>
 
-        <!-- Synchronisation auto Google Sheets / Drive -->
+        <!-- Synchronisation GLOBALE Google Sheets -->
         <div class="mt-6 pt-5 border-t border-zinc-800/80">
           <div class="flex items-center justify-between mb-1">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Sync Auto Google Sheets (Drive)</h3>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Sync Globale Google Sheets</h3>
             <span id="sheetSyncStatus" class="text-[10px] text-zinc-500">Non configuré</span>
           </div>
-          <p class="text-[11px] text-zinc-400 mb-2.5">Colle l'URL de ton Google Apps Script (stockée uniquement sur ce téléphone). Chaque PR enregistré sera envoyé automatiquement dans ton Sheet.</p>
+          <p class="text-[11px] text-zinc-400 mb-3">Envoie tous tes PR enregistrés vers ton Google Sheet quand tu le souhaites (et non à chaque encodage).</p>
+          <button id="btnSyncAllSheet" type="button" class="w-full min-h-[44px] mb-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs uppercase tracking-wide active:scale-[0.98] transition">Tout synchroniser vers Google Sheets</button>
+          <p id="lastSyncInfo" class="text-[10px] text-zinc-500 mb-3">Aucune synchronisation effectuée.</p>
           <div class="space-y-2">
             <input id="inputSheetUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full min-h-[42px] px-3.5 rounded-xl bg-surface-800 border border-zinc-700 text-white text-xs placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
             <div class="grid grid-cols-2 gap-2">
@@ -202,7 +254,7 @@
           <h2 class="font-display text-xl uppercase tracking-wide text-white">Générateur de WOD</h2>
           <span class="px-2.5 py-0.5 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-400 text-[10px] font-bold uppercase tracking-wider">Auto</span>
         </div>
-        <p class="text-xs text-zinc-400 mb-4">Choisis ton format, ton orientation et tes filtres de maîtrise.</p>
+        <p class="text-xs text-zinc-400 mb-4">Choisis ton format, ta durée, ton nombre de mouvements et ton orientation.</p>
 
         <div class="mb-4">
           <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Format</p>
@@ -213,6 +265,36 @@
             <button type="button" data-format="TABATA" class="wod-opt-btn min-h-[44px] rounded-2xl border text-xs font-bold uppercase tracking-wide transition bg-surface-800 border-zinc-700/80 text-zinc-300">Tabata</button>
           </div>
         </div>
+
+        <!-- Curseur Durée (4 à 30 min) + Nombre de mouvements (2 à 6) côte à côte -->
+        <div id="wodDurationBlock" class="mb-4 grid grid-cols-12 gap-2.5">
+          <div class="col-span-7 p-3 rounded-2xl bg-surface-800/70 border border-zinc-700/70 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <label for="wodDuration" class="text-[11px] font-semibold uppercase tracking-wider text-zinc-300">Durée</label>
+              <span id="wodDurationLabel" class="font-display text-base text-orange-400 tracking-wide">12 min</span>
+            </div>
+            <input id="wodDuration" type="range" min="4" max="30" step="1" value="12" class="wod-slider w-full" />
+            <div class="flex justify-between text-[10px] text-zinc-500 mt-1.5 font-medium">
+              <span>4m</span>
+              <span id="wodDurationMid">15m</span>
+              <span>30m</span>
+            </div>
+          </div>
+
+          <div id="wodMoveCountBlock" class="col-span-5 p-3 rounded-2xl bg-surface-800/70 border border-zinc-700/70 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <label for="wodMoveCount" class="text-[11px] font-semibold uppercase tracking-wider text-zinc-300">Mouv.</label>
+              <span id="wodMoveCountLabel" class="font-display text-base text-orange-400 tracking-wide">4</span>
+            </div>
+            <input id="wodMoveCount" type="range" min="2" max="6" step="1" value="4" class="wod-slider w-full" />
+            <div class="flex justify-between text-[10px] text-zinc-500 mt-1.5 font-medium">
+              <span>2</span>
+              <span>4</span>
+              <span>6</span>
+            </div>
+          </div>
+        </div>
+        <p id="wodEmomRoundHint" class="hidden -mt-2.5 mb-3 text-[10px] text-emerald-400 font-medium text-right"></p>
 
         <div class="mb-4">
           <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Orientation</p>
@@ -235,7 +317,7 @@
 
         <div class="mb-5">
           <div class="flex items-center justify-between mb-1.5">
-            <label for="wodFocusSkillsBtn" class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Focus skills <span class="text-zinc-500 normal-case font-normal">(optionnel)</span></label>
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Focus skills <span class="text-zinc-500 normal-case font-normal">(optionnel)</span></span>
             <button id="btnClearFocusSkills" type="button" class="hidden text-[11px] font-semibold text-orange-400 hover:text-orange-300">Effacer</button>
           </div>
           <div id="wodFocusSkillsChips" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto no-scrollbar p-2 rounded-2xl bg-surface-800/60 border border-zinc-800"></div>
@@ -352,13 +434,13 @@
       </div>
     </section>
 
-    <!-- ONGLET 5 : SKILLS -->
+    <!-- ONGLET 5 : SKILLS (2 onglets stricts : Non maîtrisés / Maîtrisés) -->
     <section id="view-skills" class="tab-view">
       <div class="bg-surface-900 border border-zinc-800/80 rounded-3xl p-5 mb-4">
         <div class="flex items-end justify-between mb-2">
           <div>
-            <h2 class="font-display text-xl uppercase tracking-wide text-white">Mouvements CrossFit</h2>
-            <p class="text-xs text-zinc-400 mt-0.5">Coche chaque mouvement dès qu'il est maîtrisé.</p>
+            <h2 class="font-display text-xl uppercase tracking-wide text-white">Skills CrossFit</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Coche un mouvement pour le basculer dans « Maîtrisés ».</p>
           </div>
           <span id="skillsProgressText" class="font-display text-2xl text-emerald-400">0%</span>
         </div>
@@ -368,19 +450,16 @@
         <p id="skillsProgressSub" class="text-[11px] text-zinc-500 mt-2">0 sur 25 maîtrisés</p>
       </div>
 
-      <form id="addSkillForm" class="flex gap-2 mb-4">
-        <input id="inputSkillName" type="text" placeholder="Ajouter un mouvement (ex: Rope climb)..." required class="flex-1 min-h-[48px] px-4 rounded-2xl bg-surface-900 border border-zinc-700/90 text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
-        <button type="submit" class="min-w-[52px] min-h-[48px] px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-lg active:scale-95 transition flex items-center justify-center">+</button>
-      </form>
-
-      <!-- Filtres rapides & recherche Skills -->
-      <div class="mb-3 space-y-2">
-        <input id="inputSkillSearch" type="search" placeholder="Rechercher un skill..." class="w-full min-h-[42px] px-4 rounded-2xl bg-surface-900 border border-zinc-800 text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
-        <div class="grid grid-cols-3 gap-2" id="skillsFilterGroup">
-          <button type="button" data-skill-filter="ALL" class="skill-filter-btn min-h-[38px] rounded-xl border text-xs font-bold transition bg-emerald-500/15 border-emerald-500 text-emerald-300">Tous</button>
-          <button type="button" data-skill-filter="TODO" class="skill-filter-btn min-h-[38px] rounded-xl border text-xs font-bold transition bg-surface-900 border-zinc-800 text-zinc-400">À maîtriser</button>
-          <button type="button" data-skill-filter="DONE" class="skill-filter-btn min-h-[38px] rounded-xl border text-xs font-bold transition bg-surface-900 border-zinc-800 text-zinc-400">Maîtrisés</button>
-        </div>
+      <!-- 2 onglets exclusifs -->
+      <div class="grid grid-cols-2 gap-2 mb-4" id="skillsFilterGroup">
+        <button type="button" data-skill-filter="TODO" class="skill-filter-btn min-h-[44px] rounded-2xl border text-xs font-bold uppercase tracking-wide transition bg-orange-500/15 border-orange-500 text-orange-300 flex items-center justify-center gap-1.5">
+          <span>Non maîtrisés</span>
+          <span id="countSkillsTodo" class="px-1.5 py-0.5 rounded-full bg-orange-500/20 text-[10px]">25</span>
+        </button>
+        <button type="button" data-skill-filter="DONE" class="skill-filter-btn min-h-[44px] rounded-2xl border text-xs font-bold uppercase tracking-wide transition bg-surface-900 border-zinc-800 text-zinc-400 flex items-center justify-center gap-1.5">
+          <span>Maîtrisés</span>
+          <span id="countSkillsDone" class="px-1.5 py-0.5 rounded-full bg-surface-800 text-[10px]">0</span>
+        </button>
       </div>
 
       <div id="skillsList" class="space-y-2.5"></div>
@@ -499,9 +578,10 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'crossfit_pr_tracker_v4';
-      const LEGACY_KEYS = ['crossfit_pr_tracker_v3', 'crossfit_pr_tracker_v2', 'crossfit_pr_tracker_v1'];
+      const STORAGE_KEY = 'crossfit_pr_tracker_v5';
+      const LEGACY_KEYS = ['crossfit_pr_tracker_v4', 'crossfit_pr_tracker_v3', 'crossfit_pr_tracker_v2', 'crossfit_pr_tracker_v1'];
       const SHEET_URL_KEY = 'crossfit_pr_sheet_url';
+      const LAST_SYNC_KEY = 'crossfit_pr_last_sync';
 
       const LIFTS = [
         'Back Squat',
@@ -553,7 +633,7 @@
 
       function getDefaultData() {
         return {
-          version: 4,
+          version: 5,
           prs: [],
           skills: DEFAULT_SKILLS.map(s => ({ ...s })),
           savedWods: [],
@@ -584,13 +664,13 @@
           { name: 'Box Jump Over', reps: '12 reps', note: '60/50 cm' },
           { name: 'Pistol squat', reps: '10 reps', note: 'Alternées' },
           { name: 'Kettlebell Swings', reps: '15 reps', note: '24/16 kg' },
-          { name: 'Overhead Squat', reps: '8 reps', note: '40/30 kg' },
+          { name: 'Overhead Squat', reps: '8 reps', note: '40/30 kg', lift: 'Overhead Squat', pct: 60 },
           { name: 'Power Clean', reps: '6 reps', note: '50/35 kg', lift: 'Power Clean', pct: 70 },
           { name: 'Wall Balls', reps: '20 reps', note: '9/6 kg' }
         ],
         FULL: [
           { name: 'Burpees', reps: '10 reps', note: 'Poitrine au sol + saut' },
-          { name: 'Thrusters', reps: '10 reps', note: '40/30 kg' },
+          { name: 'Thrusters', reps: '10 reps', note: '40/30 kg', lift: 'Thruster', pct: 60 },
           { name: 'Double under', reps: '40 reps', note: 'Ou 80 simple unders' },
           { name: 'Squat Clean', reps: '6 reps', note: '50/35 kg', lift: 'Squat Clean', pct: 70 },
           { name: 'Snatch', reps: '6 reps', note: '40/30 kg', lift: 'Snatch', pct: 70 },
@@ -633,7 +713,7 @@
       let chartInstance = null;
       let currentTab = 'prs';
       let confirmCallback = null;
-      let wodConfig = { format: 'AMRAP', focus: 'FULL', duration: 12, excludeUnmastered: true, focusSkills: [] };
+      let wodConfig = { format: 'AMRAP', focus: 'FULL', duration: 12, moveCount: 4, excludeUnmastered: true, focusSkills: [] };
       let currentWod = null;
       let sharedAudioCtx = null;
       let wodTimerInterval = null;
@@ -644,8 +724,7 @@
       let wodRunning = false;
       let wodRounds = 1;
       let wakeLockSentinel = null;
-      let skillFilter = 'ALL';
-      let skillSearchQuery = '';
+      let skillFilter = 'TODO'; // Onglet par défaut : Non maîtrisés
 
       function normalizeLabel(str) {
         return String(str || '')
@@ -694,52 +773,95 @@
         }, 2200);
       }
 
-      // --- Google Sheets / Drive Sync ---
+      // --- Google Sheets Sync (Globale) ---
       function getSheetUrl() {
-        try {
-          return window.localStorage.getItem(SHEET_URL_KEY) || '';
-        } catch (_) {
-          return '';
-        }
+        try { return window.localStorage.getItem(SHEET_URL_KEY) || ''; } catch (_) { return ''; }
+      }
+
+      function getLastSyncLabel() {
+        try { return window.localStorage.getItem(LAST_SYNC_KEY) || ''; } catch (_) { return ''; }
       }
 
       function updateSheetSyncUI() {
         const url = getSheetUrl();
+        const lastSync = getLastSyncLabel();
         const input = document.getElementById('inputSheetUrl');
         const status = document.getElementById('sheetSyncStatus');
         const badge = document.getElementById('syncBadge');
+        const info = document.getElementById('lastSyncInfo');
         if (input && !input.value && url) input.value = url;
         if (status) {
-          status.textContent = url ? 'Actif' : 'Non configuré';
+          status.textContent = url ? 'Configuré' : 'Non configuré';
           status.className = `text-[10px] font-semibold ${url ? 'text-emerald-400' : 'text-zinc-500'}`;
         }
         if (badge) badge.classList.toggle('hidden', !url);
+        if (info) {
+          info.textContent = lastSync ? `Dernière synchro : ${lastSync}` : 'Aucune synchronisation effectuée.';
+        }
       }
 
-      async function sendPrToSheet(entry, isTest = false) {
+      async function sendAllPrsToSheet() {
         const url = getSheetUrl();
         if (!url) {
-          if (isTest) showToast('Enregistre d’abord ton URL Apps Script', 'error');
+          showToast('Enregistre d’abord ton URL Apps Script', 'error');
+          return;
+        }
+        if (!appData.prs.length) {
+          showToast('Aucun PR à synchroniser', 'error');
+          return;
+        }
+        const btn = document.getElementById('btnSyncAllSheet');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Synchronisation en cours...';
+        }
+        try {
+          for (const entry of appData.prs) {
+            const payload = {
+              date: entry.date,
+              lift: entry.lift,
+              weight: entry.weight,
+              reps: entry.reps,
+              est1RM: calculate1RM(entry.weight, entry.reps)
+            };
+            await fetch(url, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+          }
+          const nowStr = new Date().toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+          try { window.localStorage.setItem(LAST_SYNC_KEY, `${nowStr} (${appData.prs.length} PR)`); } catch (_) {}
+          updateSheetSyncUI();
+          showToast(`${appData.prs.length} PR envoyés au Sheet !`, 'emerald');
+        } catch (err) {
+          console.warn('Erreur sync globale Sheet:', err);
+          showToast('Erreur réseau lors de la synchro', 'error');
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Tout synchroniser vers Google Sheets';
+          }
+        }
+      }
+
+      async function testSheetConnection() {
+        const url = getSheetUrl();
+        if (!url) {
+          showToast('Enregistre d’abord ton URL Apps Script', 'error');
           return;
         }
         try {
-          const payload = {
-            date: entry.date,
-            lift: entry.lift,
-            weight: entry.weight,
-            reps: entry.reps,
-            est1RM: calculate1RM(entry.weight, entry.reps)
-          };
           await fetch(url, {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
+            body: JSON.stringify({ date: getTodayISO(), lift: 'TEST CONNEXION', weight: 100, reps: 1, est1RM: 100 })
           });
-          if (isTest) showToast('Ligne test envoyée au Sheet !', 'emerald');
-        } catch (err) {
-          console.warn('Erreur sync Sheet:', err);
-          if (isTest) showToast('Erreur d’envoi (vérifie le réseau/URL)', 'error');
+          showToast('Ligne test envoyée au Sheet !', 'emerald');
+        } catch (_) {
+          showToast('Erreur d’envoi (vérifie l’URL)', 'error');
         }
       }
 
@@ -771,9 +893,7 @@
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start();
-          setTimeout(() => {
-            try { osc.stop(); } catch (_) {}
-          }, duration);
+          setTimeout(() => { try { osc.stop(); } catch (_) {} }, duration);
         } catch (_) {}
       }
 
@@ -796,22 +916,53 @@
 
       function setupPwa() {
         try {
-          const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='36' y='36' width='440' height='440' rx='88' fill='%23f97316'/%3E%3Cpath d='M138 138l236 236M420 420l-22-22M92 92l22 22M372 428l56-56M84 140l56-56M108 208l100-100M304 404l100-100' stroke='%2309090b' stroke-width='38' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E";
-          const manifest = {
-            name: 'CrossFit PR Tracker',
-            short_name: 'CF Tracker',
-            start_url: './',
-            display: 'standalone',
-            background_color: '#09090b',
-            theme_color: '#f97316',
-            icons: [
-              { src: iconSvg, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-              { src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-            ]
+          const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='none' stroke='%2327272a' stroke-width='12'/%3E%3Cpath d='M190 218 L242 166 L278 198 L334 134' fill='none' stroke='%23f97316' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M300 132 L338 130 L336 168' fill='none' stroke='%23f97316' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='84' y1='256' x2='428' y2='256' stroke='%23ffffff' stroke-width='24' stroke-linecap='round'/%3E%3Crect x='118' y='190' width='32' height='132' rx='10' fill='%2309090b' stroke='%23ffffff' stroke-width='20'/%3E%3Crect x='158' y='210' width='24' height='92' rx='8' fill='%2309090b' stroke='%23ffffff' stroke-width='16'/%3E%3Crect x='362' y='190' width='32' height='132' rx='10' fill='%2309090b' stroke='%23ffffff' stroke-width='20'/%3E%3Crect x='330' y='210' width='24' height='92' rx='8' fill='%2309090b' stroke='%23ffffff' stroke-width='16'/%3E%3Ctext x='256' y='406' fill='%23ffffff' font-family='Arial Black, sans-serif' font-size='98' font-weight='900' text-anchor='middle' letter-spacing='6'%3EPR%3C/text%3E%3C/svg%3E";
+
+          const applyManifest = (icon192, icon512, mimeType) => {
+            const manifest = {
+              name: 'CrossFit PR Tracker',
+              short_name: 'CF Tracker',
+              start_url: './',
+              display: 'standalone',
+              background_color: '#09090b',
+              theme_color: '#09090b',
+              icons: [
+                { src: icon192, sizes: '192x192', type: mimeType, purpose: 'any maskable' },
+                { src: icon512, sizes: '512x512', type: mimeType, purpose: 'any maskable' }
+              ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            const link = document.getElementById('pwaManifestLink');
+            if (link) link.href = URL.createObjectURL(blob);
           };
-          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-          const link = document.getElementById('pwaManifestLink');
-          if (link) link.href = URL.createObjectURL(blob);
+
+          // Fallback immédiat en SVG
+          applyManifest(iconSvg, iconSvg, 'image/svg+xml');
+
+          // Génération d'une vraie icône PNG pour compatibilité écran d'accueil Android / iOS
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const makePng = (size) => {
+                const c = document.createElement('canvas');
+                c.width = size;
+                c.height = size;
+                const ctx = c.getContext('2d');
+                ctx.fillStyle = '#09090b';
+                ctx.fillRect(0, 0, size, size);
+                ctx.drawImage(img, 0, 0, size, size);
+                return c.toDataURL('image/png');
+              };
+              const png192 = makePng(192);
+              const png512 = makePng(512);
+              const appleIcon = document.getElementById('appleTouchIcon');
+              if (appleIcon) appleIcon.href = png192;
+              const favIcon = document.getElementById('faviconLink');
+              if (favIcon) favIcon.href = png192;
+              applyManifest(png192, png512, 'image/png');
+            } catch (_) {}
+          };
+          img.src = iconSvg;
 
           if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
             navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -866,7 +1017,7 @@
           ? rawObj.wodHistory.filter(h => h && typeof h.title === 'string')
           : [];
 
-        return { version: 4, prs, skills, savedWods, wodHistory };
+        return { version: 5, prs, skills, savedWods, wodHistory };
       }
 
       function loadData() {
@@ -875,8 +1026,7 @@
           for (const key of keys) {
             const raw = window.localStorage.getItem(key);
             if (!raw) continue;
-            const parsed = JSON.parse(raw);
-            return sanitizeData(parsed);
+            return sanitizeData(JSON.parse(raw));
           }
         } catch (err) {
           console.warn('Lecture localStorage indisponible, repli mémoire:', err);
@@ -888,7 +1038,7 @@
         memoryFallbackData = sanitizeData(appData);
         try {
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-        } catch (err) {
+        } catch (_) {
           showToast('Mode mémoire actif (stockage local limité)', 'error');
         }
       }
@@ -1272,29 +1422,31 @@
         list.innerHTML = '';
         const total = appData.skills.length;
         const mastered = appData.skills.filter(s => s.mastered).length;
+        const todo = total - mastered;
         const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
 
         document.getElementById('skillsProgressText').textContent = `${pct}%`;
         document.getElementById('skillsProgressBar').style.width = `${pct}%`;
         document.getElementById('skillsProgressSub').textContent = `${mastered} sur ${total} maîtrisés`;
 
-        const q = normalizeLabel(skillSearchQuery);
-        const filtered = appData.skills.filter(sk => {
-          if (skillFilter === 'TODO' && sk.mastered) return false;
-          if (skillFilter === 'DONE' && !sk.mastered) return false;
-          if (q && !normalizeLabel(sk.name).includes(q)) return false;
-          return true;
-        });
+        const todoBadge = document.getElementById('countSkillsTodo');
+        const doneBadge = document.getElementById('countSkillsDone');
+        if (todoBadge) todoBadge.textContent = String(todo);
+        if (doneBadge) doneBadge.textContent = String(mastered);
+
+        const filtered = appData.skills.filter(sk => skillFilter === 'DONE' ? sk.mastered : !sk.mastered);
 
         if (filtered.length === 0) {
-          list.innerHTML = '<p class="text-xs text-zinc-500 text-center py-5">Aucun skill ne correspond à ce filtre.</p>';
+          list.innerHTML = skillFilter === 'TODO'
+            ? '<p class="text-xs text-emerald-400 text-center py-6 font-semibold">Bravo ! Tous tes skills sont maîtrisés.</p>'
+            : '<p class="text-xs text-zinc-500 text-center py-6">Aucun skill maîtrisé pour le moment.</p>';
           updateWodBanInfo();
           return;
         }
 
         filtered.forEach(sk => {
           const row = document.createElement('div');
-          row.className = `flex items-center justify-between gap-2 rounded-2xl border px-3.5 py-2.5 transition ${
+          row.className = `flex items-center justify-between gap-2 rounded-2xl border px-3.5 py-3 transition ${
             sk.mastered
               ? 'bg-emerald-500/10 border-emerald-500/40'
               : 'bg-surface-900 border-zinc-800/80'
@@ -1306,9 +1458,8 @@
                   ? 'bg-emerald-500 border-emerald-400 text-zinc-950 font-bold text-xs'
                   : 'bg-surface-800 border-zinc-700 text-transparent'
               }">✓</span>
-              <span class="text-sm font-medium truncate ${sk.mastered ? 'text-emerald-200 line-through opacity-85' : 'text-white'}">${sk.name}</span>
+              <span class="text-sm font-medium truncate ${sk.mastered ? 'text-emerald-200' : 'text-white'}">${sk.name}</span>
             </button>
-            <button type="button" data-delete-skill="${sk.id}" class="min-w-[34px] min-h-[34px] rounded-xl bg-surface-800/70 border border-zinc-700/60 text-zinc-400 hover:text-red-400 shrink-0">✕</button>
           `;
           list.appendChild(row);
         });
@@ -1429,7 +1580,7 @@
           showToast('Trop peu de mouvements restants : filtre assoupli', 'error');
         }
 
-        const count = format === 'TABATA' ? 2 : (format === 'EMOM' ? 3 : 4);
+        const count = format === 'TABATA' ? 2 : Math.min(6, Math.max(2, parseInt(wodConfig.moveCount, 10) || 4));
         const allAvailable = [...WOD_POOL.UPPER, ...WOD_POOL.LOWER, ...WOD_POOL.FULL, ...WOD_POOL.ERGO];
         const focusPicked = (wodConfig.focusSkills || []).slice(0, count).map(name => {
           const found = allAvailable.find(e => normalizeLabel(e.name) === normalizeLabel(name));
@@ -1670,7 +1821,7 @@
       }
 
       function triggerReset() {
-        openConfirm('Réinitialiser les données ?', 'Toutes vos modifications locales seront remplacées par les valeurs par défaut.', () => {
+        openConfirm('Réinitialiser les données ?', 'Toutes vos modifications locales seront remplacées par les valeurs par défaut (vierges).', () => {
           appData = getDefaultData();
           saveData();
           renderPRs();
@@ -1689,12 +1840,8 @@
 
           const inputLift = document.getElementById('inputLift');
           const chartLift = document.getElementById('chartLiftSelect');
-          if (inputLift) {
-            inputLift.innerHTML = LIFTS.map(l => `<option value="${l}">${l}</option>`).join('');
-          }
-          if (chartLift) {
-            chartLift.innerHTML = LIFTS.map(l => `<option value="${l}">${l}</option>`).join('');
-          }
+          if (inputLift) inputLift.innerHTML = LIFTS.map(l => `<option value="${l}">${l}</option>`).join('');
+          if (chartLift) chartLift.innerHTML = LIFTS.map(l => `<option value="${l}">${l}</option>`).join('');
 
           document.getElementById('btnSaveSheetUrl')?.addEventListener('click', () => {
             const val = (document.getElementById('inputSheetUrl')?.value || '').trim();
@@ -1708,9 +1855,8 @@
             }
           });
 
-          document.getElementById('btnTestSheetUrl')?.addEventListener('click', () => {
-            sendPrToSheet({ date: getTodayISO(), lift: 'TEST CONNEXION', weight: 100, reps: 1 }, true);
-          });
+          document.getElementById('btnSyncAllSheet')?.addEventListener('click', sendAllPrsToSheet);
+          document.getElementById('btnTestSheetUrl')?.addEventListener('click', testSheetConnection);
 
           document.getElementById('btnWodSave')?.addEventListener('click', saveCurrentWod);
           document.getElementById('btnOpenCustomWod')?.addEventListener('click', openCustomWodModal);
@@ -1731,7 +1877,7 @@
             const exercises = rawLines.map(parseCustomExerciseLine);
             const totalSeconds = format === 'TABATA' ? 240 : duration * 60;
             const badge = format === 'TABATA' ? 'TABATA • 8×20"/10"' : (format === 'FOR_TIME' ? `FOR TIME • TC ${duration}'` : `${format} ${duration}'`);
-            const newWod = {
+            appData.savedWods.unshift({
               id: `wod-${Date.now()}`,
               savedAt: getTodayISO(),
               format,
@@ -1742,13 +1888,13 @@
               totalSeconds,
               warmupItems: WOD_WARMUPS.FULL,
               exercises
-            };
-            appData.savedWods.unshift(newWod);
+            });
             saveData();
             renderSavedWods();
             closeCustomWodModal();
             showToast('WOD personnalisé créé !', 'emerald');
           });
+
           document.getElementById('btnOpenManualWodLog')?.addEventListener('click', () => openWodLogModal(''));
           document.getElementById('wodLogCancel')?.addEventListener('click', closeWodLogModal);
           document.getElementById('wodLogForm')?.addEventListener('submit', e => {
@@ -1806,139 +1952,110 @@
             const label = currentWod ? `${currentWod.title} (${currentWod.badge})` : 'WOD';
             openWodLogModal(label);
           });
+
           const inputDate = document.getElementById('inputDate');
           if (inputDate) inputDate.value = getTodayISO();
 
-          const navBar = document.querySelector('.nav-bar');
-          if (navBar) {
-            navBar.addEventListener('click', e => {
-              const btn = e.target.closest('.nav-btn');
-              if (btn && btn.dataset.tab) switchTab(btn.dataset.tab);
-            });
-          }
+          document.querySelector('.nav-bar')?.addEventListener('click', e => {
+            const btn = e.target.closest('.nav-btn');
+            if (btn && btn.dataset.tab) switchTab(btn.dataset.tab);
+          });
 
-          const prContainer = document.getElementById('prCardsContainer');
-          if (prContainer) {
-            prContainer.addEventListener('click', e => {
-              const btn = e.target.closest('button[data-action]');
-              if (!btn) return;
-              const lift = btn.dataset.lift;
-              if (btn.dataset.action === 'add') {
-                if (inputLift) inputLift.value = lift;
-                updatePreview1RM();
-                switchTab('add');
-              } else {
-                if (chartLift) chartLift.value = lift;
-                switchTab('chart');
-              }
-            });
-          }
-
-          const histList = document.getElementById('historyList');
-          if (histList) {
-            histList.addEventListener('click', e => {
-              const btn = e.target.closest('button[data-delete-id]');
-              if (!btn) return;
-              const id = btn.dataset.deleteId;
-              openConfirm('Supprimer cette entrée ?', 'Action irréversible.', () => {
-                appData.prs = appData.prs.filter(p => p.id !== id);
-                saveData();
-                renderChartView();
-                renderPRs();
-                showToast('Entrée supprimée');
-              });
-            });
-          }
-
-          const skillsList = document.getElementById('skillsList');
-          if (skillsList) {
-            skillsList.addEventListener('click', e => {
-              const toggleBtn = e.target.closest('button[data-toggle-skill]');
-              if (toggleBtn) {
-                const sk = appData.skills.find(s => s.id === toggleBtn.dataset.toggleSkill);
-                if (sk) {
-                  sk.mastered = !sk.mastered;
-                  saveData();
-                  renderSkills();
-                  if (sk.mastered) showToast(`${sk.name} maîtrisé !`, 'emerald');
-                }
-                return;
-              }
-              const delBtn = e.target.closest('button[data-delete-skill]');
-              if (delBtn) {
-                appData.skills = appData.skills.filter(s => s.id !== delBtn.dataset.deleteSkill);
-                saveData();
-                renderSkills();
-                showToast('Mouvement retiré');
-              }
-            });
-          }
-
-          document.getElementById('inputWeight')?.addEventListener('input', updatePreview1RM);
-          document.getElementById('inputReps')?.addEventListener('input', updatePreview1RM);
-          document.querySelectorAll('.quick-rep').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const rEl = document.getElementById('inputReps');
-              if (rEl) rEl.value = btn.dataset.quickRep;
+          document.getElementById('prCardsContainer')?.addEventListener('click', e => {
+            const btn = e.target.closest('button[data-action]');
+            if (!btn) return;
+            const lift = btn.dataset.lift;
+            if (btn.dataset.action === 'add') {
+              if (inputLift) inputLift.value = lift;
               updatePreview1RM();
-            });
-          });
-
-          document.getElementById('addPrForm')?.addEventListener('submit', e => {
-            e.preventDefault();
-            const lift = inputLift ? inputLift.value : '';
-            const weight = parseFloat(document.getElementById('inputWeight')?.value);
-            const reps = parseInt(document.getElementById('inputReps')?.value, 10);
-            const date = inputDate ? inputDate.value : getTodayISO();
-            if (!lift || !(weight > 0) || !(reps > 0) || !date) {
-              showToast('Vérifie les champs', 'error');
-              return;
+              switchTab('add');
+            } else {
+              if (chartLift) chartLift.value = lift;
+              switchTab('chart');
             }
-            const entry = { id: `pr-${Date.now()}`, lift, weight, reps, date };
-            appData.prs.push(entry);
-            saveData();
-            sendPrToSheet(entry, false);
-            document.getElementById('inputWeight').value = '';
-            document.getElementById('inputReps').value = '1';
-            updatePreview1RM();
-            if (chartLift) chartLift.value = lift;
-            showToast(getSheetUrl() ? `${lift} enregistré + envoyé au Sheet !` : `${lift} enregistré !`, 'emerald');
-            switchTab('prs');
           });
 
-          chartLift?.addEventListener('change', renderChartView);
-          document.getElementById('btnGoAddFromChart')?.addEventListener('click', () => {
-            if (inputLift && chartLift) inputLift.value = chartLift.value;
-            switchTab('add');
-          });
-
-          document.getElementById('addSkillForm')?.addEventListener('submit', e => {
-            e.preventDefault();
-            const input = document.getElementById('inputSkillName');
-            const name = input ? input.value.trim() : '';
-            if (!name) return;
-            appData.skills.push({ id: `sk-${Date.now()}`, name, mastered: false });
-            saveData();
-            input.value = '';
-            renderSkills();
-            showToast('Skill ajouté', 'emerald');
-          });
-
-          document.getElementById('inputSkillSearch')?.addEventListener('input', e => {
-            skillSearchQuery = e.target.value || '';
-            renderSkills();
-          });
-
-          document.querySelectorAll('.skill-filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-              skillFilter = btn.dataset.skillFilter || 'ALL';
-              document.querySelectorAll('.skill-filter-btn').forEach(b => {
-                const active = b === btn;
-                b.className = `skill-filter-btn min-h-[38px] rounded-xl border text-xs font-bold transition ${active ? 'bg-emerald-500/15 border-emerald-500 text-emerald-300' : 'bg-surface-900 border-zinc-800 text-zinc-400'}`;
-              });
-              renderSkills();
+          document.getElementById('historyList')?.addEventListener('click', e => {
+            const btn = e.target.closest('button[data-delete-id]');
+            if (!btn) return;
+            const id = btn.dataset.deleteId;
+            openConfirm('Supprimer cette entrée ?', 'Action irréversible.', () => {
+              appData.prs = appData.prs.filter(p => p.id !== id);
+              saveData();
+              renderChartView();
+              renderPRs();
+              showToast('Entrée supprimée');
             });
           });
+
+          document.getElementById('skillsList')?.addEventListener('click', e => {
+            const toggleBtn = e.target.closest('button[data-toggle-skill]');
+            if (!toggleBtn || toggleBtn.dataset.animating === '1') return;
+            const sk = appData.skills.find(s => s.id === toggleBtn.dataset.toggleSkill);
+            if (!sk) return;
+
+            toggleBtn.dataset.animating = '1';
+            const targetMastered = !sk.mastered;
+            const checkBox = toggleBtn.querySelector('span');
+            const row = toggleBtn.closest('div');
+
+            if (checkBox) {
+              checkBox.classList.remove('text-transparent', 'bg-surface-800', 'border-zinc-700');
+              checkBox.classList.add(
+                targetMastered ? 'bg-emerald-500' : 'bg-orange-500',
+                targetMastered ? 'border-emerald-400' : 'border-orange-400',
+                'text-zinc-950',
+                'font-bold',
+                'text-xs',
+                'skill-check-pop'
+              );
+            }
+            if (row) {
+              setTimeout(() => row.classList.add('skill-row-exit'), 140);
+            }
+
+            setTimeout(() => {
+              sk.mastered = targetMastered;
+              saveData();
+              renderSkills();
+              showToast(sk.mastered ? `${sk.name} → Maîtrisés` : `${sk.name} → Non maîtrisés`, sk.mastered ? 'emerald' : 'orange');
+            }, 340);
+          });
+          function syncDurationWithMoves() {
+            const durInput = document.getElementById('wodDuration');
+            const durLbl = document.getElementById('wodDurationLabel');
+            const moveLbl = document.getElementById('wodMoveCountLabel');
+            const hint = document.getElementById('wodEmomRoundHint');
+            if (!durInput) return;
+
+            const moves = Math.min(6, Math.max(2, parseInt(wodConfig.moveCount, 10) || 4));
+            if (moveLbl) moveLbl.textContent = String(moves);
+
+            if (wodConfig.format === 'EMOM') {
+              const minVal = Math.max(4, Math.ceil(4 / moves) * moves);
+              const maxVal = Math.floor(30 / moves) * moves;
+              durInput.min = String(minVal);
+              durInput.max = String(maxVal);
+              durInput.step = String(moves);
+              let snapped = Math.round(wodConfig.duration / moves) * moves;
+              snapped = Math.min(maxVal, Math.max(minVal, snapped));
+              wodConfig.duration = snapped;
+              durInput.value = String(snapped);
+              if (hint) {
+                const rounds = Math.floor(snapped / moves);
+                hint.textContent = `EMOM : ${rounds} tour${rounds > 1 ? 's' : ''} complet${rounds > 1 ? 's' : ''} (${moves} mouv. × ${rounds} = ${snapped} min)`;
+                hint.classList.remove('hidden');
+              }
+            } else {
+              durInput.min = '4';
+              durInput.max = '30';
+              durInput.step = '1';
+              wodConfig.duration = Math.min(30, Math.max(4, wodConfig.duration));
+              durInput.value = String(wodConfig.duration);
+              if (hint) hint.classList.add('hidden');
+            }
+            if (durLbl) durLbl.textContent = `${wodConfig.duration} min`;
+          }
 
           document.querySelectorAll('.wod-opt-btn').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -1947,6 +2064,11 @@
                 const active = b === btn;
                 b.className = `wod-opt-btn min-h-[44px] rounded-2xl border text-xs font-bold uppercase tracking-wide transition ${active ? 'bg-orange-500/15 border-orange-500 text-orange-300' : 'bg-surface-800 border-zinc-700/80 text-zinc-300'}`;
               });
+              const durBlock = document.getElementById('wodDurationBlock');
+              if (durBlock) durBlock.classList.toggle('hidden', wodConfig.format === 'TABATA');
+              const moveBlock = document.getElementById('wodMoveCountBlock');
+              if (moveBlock) moveBlock.classList.toggle('hidden', wodConfig.format === 'TABATA');
+              syncDurationWithMoves();
             });
           });
 
@@ -1961,9 +2083,55 @@
           });
 
           document.getElementById('wodDuration')?.addEventListener('input', e => {
-            wodConfig.duration = parseInt(e.target.value, 10) || 12;
-            const lbl = document.getElementById('wodDurationLabel');
-            if (lbl) lbl.textContent = `${wodConfig.duration} min`;
+            wodConfig.duration = Math.min(30, Math.max(4, parseInt(e.target.value, 10) || 12));
+            syncDurationWithMoves();
+          });
+
+          document.getElementById('wodMoveCount')?.addEventListener('input', e => {
+            wodConfig.moveCount = Math.min(6, Math.max(2, parseInt(e.target.value, 10) || 4));
+            syncDurationWithMoves();
+          });
+
+          document.getElementById('addPrForm')?.addEventListener('submit', e => {
+            e.preventDefault();
+            const lift = inputLift ? inputLift.value : '';
+            const weight = parseFloat(document.getElementById('inputWeight')?.value);
+            const reps = parseInt(document.getElementById('inputReps')?.value, 10);
+            const date = inputDate ? inputDate.value : getTodayISO();
+            if (!lift || !(weight > 0) || !(reps > 0) || !date) {
+              showToast('Vérifie les champs', 'error');
+              return;
+            }
+            appData.prs.push({ id: `pr-${Date.now()}`, lift, weight, reps, date });
+            saveData();
+            document.getElementById('inputWeight').value = '';
+            document.getElementById('inputReps').value = '1';
+            updatePreview1RM();
+            if (chartLift) chartLift.value = lift;
+            showToast(`${lift} enregistré !`, 'emerald');
+            switchTab('prs');
+          });
+
+          chartLift?.addEventListener('change', renderChartView);
+          document.getElementById('btnGoAddFromChart')?.addEventListener('click', () => {
+            if (inputLift && chartLift) inputLift.value = chartLift.value;
+            switchTab('add');
+          });
+
+          document.querySelectorAll('.skill-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              skillFilter = btn.dataset.skillFilter === 'DONE' ? 'DONE' : 'TODO';
+              document.querySelectorAll('.skill-filter-btn').forEach(b => {
+                const isTodo = b.dataset.skillFilter === 'TODO';
+                const active = b.dataset.skillFilter === skillFilter;
+                if (active) {
+                  b.className = `skill-filter-btn min-h-[44px] rounded-2xl border text-xs font-bold uppercase tracking-wide transition flex items-center justify-center gap-1.5 ${isTodo ? 'bg-orange-500/15 border-orange-500 text-orange-300' : 'bg-emerald-500/15 border-emerald-500 text-emerald-300'}`;
+                } else {
+                  b.className = 'skill-filter-btn min-h-[44px] rounded-2xl border text-xs font-bold uppercase tracking-wide transition bg-surface-900 border-zinc-800 text-zinc-400 flex items-center justify-center gap-1.5';
+                }
+              });
+              renderSkills();
+            });
           });
 
           document.getElementById('wodExcludeUnmastered')?.addEventListener('change', e => {
@@ -2021,7 +2189,9 @@
           });
 
           setupPwa();
+          syncDurationWithMoves();
           safeRenderTab('prs');
+          renderSkills();
           updateWodBanInfo();
           renderFocusSkillsChips();
           renderSavedWods();
