@@ -19,25 +19,53 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
 
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Oswald', 'sans-serif']
-          },
-          colors: {
-            accent: { DEFAULT: '#f97316', light: '#fb923c', dark: '#ea580c' },
-            surface: { 950: '#09090b', 900: '#121215', 800: '#1c1c21', 700: '#27272e' }
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Oswald', 'sans-serif']
+            },
+            colors: {
+              orange: {
+                300: 'rgb(var(--theme-300) / <alpha-value>)',
+                400: 'rgb(var(--theme-400) / <alpha-value>)',
+                500: 'rgb(var(--theme-500) / <alpha-value>)',
+                600: 'rgb(var(--theme-600) / <alpha-value>)'
+              },
+              amber: {
+                300: 'rgb(var(--theme-light-300) / <alpha-value>)',
+                400: 'rgb(var(--theme-light-400) / <alpha-value>)',
+                500: 'rgb(var(--theme-light-500) / <alpha-value>)'
+              },
+              accent: {
+                DEFAULT: 'rgb(var(--theme-500) / <alpha-value>)',
+                light: 'rgb(var(--theme-400) / <alpha-value>)',
+                dark: 'rgb(var(--theme-600) / <alpha-value>)'
+              },
+              surface: { 950: '#09090b', 900: '#121215', 800: '#1c1c21', 700: '#27272e' }
+            }
           }
         }
-      }
-    };
+      };
+    }
   </script>
 
   <style>
+    :root {
+      --theme-300: 253 186 116;
+      --theme-400: 251 146 60;
+      --theme-500: 249 115 22;
+      --theme-600: 234 88 12;
+      --theme-light-300: 252 211 77;
+      --theme-light-400: 251 191 36;
+      --theme-light-500: 245 158 11;
+    }
     * { -webkit-tap-highlight-color: transparent; }
+    .hidden { display: none !important; }
+    .theme-logo-arrow { stroke: rgb(var(--theme-500)); transition: stroke 0.2s ease; }
     body {
       background-color: #09090b;
       color: #f4f4f5;
@@ -76,9 +104,9 @@
       width: 22px;
       height: 22px;
       border-radius: 9999px;
-      background: #f97316;
+      background: rgb(var(--theme-500));
       border: 3px solid #09090b;
-      box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.45), 0 4px 12px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 0 2px rgba(var(--theme-500), 0.45), 0 4px 12px rgba(0, 0, 0, 0.5);
       transition: transform 0.12s ease;
     }
     .wod-slider::-webkit-slider-thumb:active {
@@ -88,9 +116,9 @@
       width: 22px;
       height: 22px;
       border-radius: 9999px;
-      background: #f97316;
+      background: rgb(var(--theme-500));
       border: 3px solid #09090b;
-      box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.45);
+      box-shadow: 0 0 0 2px rgba(var(--theme-500), 0.45);
     }
 
     /* Animation validation case Skills */
@@ -126,8 +154,8 @@
               <rect x="374" y="152" width="28" height="120" rx="12" fill="#09090b"/>
               <rect x="342" y="168" width="22" height="88" rx="10" fill="#09090b"/>
             </g>
-            <polyline points="190,170 245,126 276,154 334,96" fill="none" stroke="#f97316" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
-            <polyline points="294,96 334,96 334,136" fill="none" stroke="#f97316" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline class="theme-logo-arrow" points="190,170 245,126 276,154 334,96" fill="none" stroke="#f97316" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline class="theme-logo-arrow" points="294,96 334,96 334,136" fill="none" stroke="#f97316" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
             <text x="256" y="382" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="126" letter-spacing="6">PR</text>
           </svg>
         </div>
@@ -202,7 +230,7 @@
             <h2 class="font-display text-xl uppercase tracking-wide text-white">Générateur de WOD</h2>
             <button type="button" id="wodModePill" class="px-2.5 py-1 rounded-full bg-surface-800 border border-zinc-700/80 text-zinc-300 text-[10px] font-bold uppercase tracking-wider active:scale-95 transition">Non maîtrisés : Bannis</button>
           </div>
-          <p class="text-xs text-zinc-400 mb-4">Choisis ton format, ta durée, ton nombre de mouvements et ton orientation.</p>
+          <p class="text-xs text-zinc-400 mb-4">Choisis ton format, ta durée et ton orientation.</p>
 
           <div class="mb-4">
             <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Format</p>
@@ -214,7 +242,7 @@
             </div>
           </div>
 
-          <!-- Curseur Durée (4 à 30 min) + Nombre de mouvements (2 à 6) côte à côte -->
+          <!-- Curseur Durée + Nombre de mouvements (masqué en For Time) -->
           <div id="wodDurationBlock" class="mb-4 grid grid-cols-2 gap-2.5">
             <div class="p-3.5 rounded-2xl bg-surface-950/80 border border-zinc-800 flex flex-col justify-between gap-2.5">
               <div class="flex items-center justify-between gap-1">
@@ -395,9 +423,8 @@
       </div>
     </section>
 
-    <!-- ONGLET 4 : FORCE (10 à 20 min, même principe que WOD) -->
+    <!-- ONGLET 4 : FORCE (10 à 20 min) -->
     <section id="view-strength" class="tab-view">
-      <!-- Sous-onglets Force -->
       <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-surface-900 border border-zinc-800/90 mb-4" id="strengthSubTabs">
         <button type="button" data-str-sub="gen" class="str-sub-btn min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide transition bg-orange-500/20 text-orange-300 border border-orange-500/40">Générer</button>
         <button type="button" data-str-sub="saved" class="str-sub-btn min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide transition text-zinc-400 border border-transparent">Mes séances</button>
@@ -413,7 +440,6 @@
           </div>
           <p class="text-xs text-zinc-400 mb-4">Choisis ta durée, ton objectif et 1 à 3 mouvements pour générer ta séance avec charges calculées sur tes 1RM.</p>
 
-          <!-- Durée Force (10 à 20 min) -->
           <div class="p-3.5 rounded-2xl bg-surface-950/80 border border-zinc-800 mb-4">
             <div class="flex items-center justify-between mb-2.5">
               <label for="strengthDuration" class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Durée de la séance</label>
@@ -427,7 +453,6 @@
             </div>
           </div>
 
-          <!-- Objectif Force -->
           <div class="mb-4">
             <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Objectif</p>
             <div class="grid grid-cols-3 gap-2" id="strengthStyleGroup">
@@ -437,7 +462,6 @@
             </div>
           </div>
 
-          <!-- Sélection des mouvements à travailler -->
           <div class="mb-5">
             <div class="flex items-center justify-between mb-1.5">
               <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Mouvement(s) à travailler</span>
@@ -509,7 +533,7 @@
     </section>
   </main>
 
-  <!-- PAGE DÉDIÉE : WOD ACTIF (Plein écran, minuteur XXL, tous les exercices visibles) -->
+  <!-- PAGE DÉDIÉE : WOD ACTIF -->
   <div id="wodActivePage" class="hidden fixed inset-0 z-40 bg-surface-950 overflow-y-auto">
     <div class="max-w-lg mx-auto px-4 pt-3 pb-10">
       <div class="flex items-center justify-between gap-2 mb-3">
@@ -534,11 +558,10 @@
 
       <div class="mb-3">
         <span id="wodBadgeFormat" class="inline-block px-2.5 py-0.5 rounded-lg bg-orange-500/20 text-orange-300 text-[10px] font-bold uppercase tracking-wider mb-1">AMRAP 12'</span>
-        <h3 id="wodTitle" class="font-display text-2xl uppercase tracking-wide text-white leading-none">Full Body WOD</h3>
-        <p id="wodSubtitle" class="text-xs text-zinc-400 mt-1"></p>
+        <h3 id="wodTitle" class="font-display text-2xl uppercase tracking-wide text-white leading-tight break-words">Full Body WOD</h3>
+        <p id="wodSubtitle" class="text-xs text-zinc-400 mt-1 break-words leading-snug"></p>
       </div>
 
-      <!-- Minuteur XXL sticky -->
       <div id="wodTimerBox" class="sticky top-2 z-20 rounded-3xl bg-surface-900/95 backdrop-blur-md border border-orange-500/40 p-4 text-center mb-4 shadow-2xl">
         <p id="wodTimerState" class="text-[11px] uppercase tracking-widest text-zinc-400 font-semibold mb-1">Prêt</p>
         <p id="wodTimerDisplay" class="font-display text-7xl sm:text-8xl tracking-wider text-white tabular-nums leading-none py-1">12:00</p>
@@ -600,8 +623,8 @@
 
       <div class="mb-3">
         <span id="strengthBadge" class="inline-block px-2.5 py-0.5 rounded-lg bg-orange-500/20 text-orange-300 text-[10px] font-bold uppercase tracking-wider mb-1">FORCE • 15'</span>
-        <h3 id="strengthTitle" class="font-display text-2xl uppercase tracking-wide text-white leading-none">Séance Force</h3>
-        <p id="strengthSubtitle" class="text-xs text-zinc-400 mt-1"></p>
+        <h3 id="strengthTitle" class="font-display text-2xl uppercase tracking-wide text-white leading-tight break-words">Séance Force</h3>
+        <p id="strengthSubtitle" class="text-xs text-zinc-400 mt-1 break-words leading-snug"></p>
       </div>
 
       <div class="sticky top-2 z-20 rounded-3xl bg-surface-900/95 backdrop-blur-md border border-orange-500/40 p-4 text-center mb-4 shadow-2xl">
@@ -626,7 +649,7 @@
     </div>
   </div>
 
-  <!-- Modale Graphiques PR (ouverte depuis l'onglet PRs) -->
+  <!-- Modale Graphiques PR -->
   <div id="chartModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
     <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto no-scrollbar bg-surface-900 border border-zinc-700 rounded-3xl p-4 shadow-2xl">
       <div class="flex items-center justify-between gap-2 mb-3">
@@ -662,7 +685,7 @@
     </div>
   </div>
 
-  <!-- Modale Paramètres (Rouage ⚙️ en haut à droite) -->
+  <!-- Modale Paramètres -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <div class="w-full max-w-sm bg-surface-900 border border-zinc-700 rounded-3xl p-5 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
@@ -670,7 +693,30 @@
         <button id="btnCloseSettings" type="button" class="w-9 h-9 rounded-xl bg-surface-800 border border-zinc-700 text-zinc-300 hover:text-white flex items-center justify-center">✕</button>
       </div>
 
-      <!-- Mouvements non maîtrisés -->
+      <div class="mb-4">
+        <p class="text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">Thème de couleur</p>
+        <div class="grid grid-cols-3 gap-2" id="settingsThemeGroup">
+          <button type="button" data-theme="orange" class="theme-swatch-btn min-h-[40px] px-2.5 rounded-xl border border-zinc-700 bg-surface-800 text-xs font-semibold text-zinc-200 flex items-center gap-2 active:scale-95 transition">
+            <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color:#f97316"></span><span>Orange</span>
+          </button>
+          <button type="button" data-theme="blue" class="theme-swatch-btn min-h-[40px] px-2.5 rounded-xl border border-zinc-700 bg-surface-800 text-xs font-semibold text-zinc-200 flex items-center gap-2 active:scale-95 transition">
+            <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color:#3b82f6"></span><span>Bleu</span>
+          </button>
+          <button type="button" data-theme="green" class="theme-swatch-btn min-h-[40px] px-2.5 rounded-xl border border-zinc-700 bg-surface-800 text-xs font-semibold text-zinc-200 flex items-center gap-2 active:scale-95 transition">
+            <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color:#10b981"></span><span>Vert</span>
+          </button>
+          <button type="button" data-theme="purple" class="theme-swatch-btn min-h-[40px] px-2.5 rounded-xl border border-zinc-700 bg-surface-800 text-xs font-semibold text-zinc-200 flex items-center gap-2 active:scale-95 transition">
+            <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color:#a855f7"></span><span>Mauve</span>
+          </button>
+          <button type="button" data-theme="pink" class="theme-swatch-btn min-h-[40px] px-2.5 rounded-xl border border-zinc-700 bg-surface-800 text-xs font-semibold text-zinc-200 flex items-center gap-2 active:scale-95 transition">
+            <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color:#ec4899"></span><span>Rose</span>
+          </button>
+          <button type="button" data-theme="red" class="theme-swatch-btn min-h-[40px] px-2.5 rounded-xl border border-zinc-700 bg-surface-800 text-xs font-semibold text-zinc-200 flex items-center gap-2 active:scale-95 transition">
+            <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color:#ef4444"></span><span>Rouge</span>
+          </button>
+        </div>
+      </div>
+
       <div class="mb-4">
         <p class="text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1">Mouvements non maîtrisés (WOD)</p>
         <p id="settingsUnmasteredInfo" class="text-[11px] text-zinc-400 mb-2.5">Choisis comment gérer les skills non cochés.</p>
@@ -681,7 +727,6 @@
         </div>
       </div>
 
-      <!-- Bip sonore -->
       <div class="mb-5 p-3.5 rounded-2xl bg-surface-950/80 border border-zinc-800">
         <div class="flex items-center justify-between gap-2">
           <label class="flex items-center gap-2.5 cursor-pointer select-none min-w-0">
@@ -699,18 +744,18 @@
     </div>
   </div>
 
-  <!-- Modale Consultation Détails (WOD / Force / Historique) -->
+  <!-- Modale Consultation Détails -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <div class="w-full max-w-md max-h-[85vh] overflow-y-auto no-scrollbar bg-surface-900 border border-zinc-700 rounded-3xl p-5 shadow-2xl">
       <div class="flex items-start justify-between gap-2 mb-3">
-        <div class="min-w-0">
+        <div class="min-w-0 flex-1">
           <span id="detailBadge" class="inline-block px-2.5 py-0.5 rounded-lg bg-orange-500/20 text-orange-300 text-[10px] font-bold uppercase tracking-wider mb-1">DÉTAIL</span>
-          <h3 id="detailTitle" class="font-display text-2xl uppercase text-white leading-tight truncate">Titre</h3>
-          <p id="detailMeta" class="text-xs text-zinc-400 mt-0.5"></p>
+          <h3 id="detailTitle" class="font-display text-2xl uppercase text-white leading-tight break-words">Titre</h3>
+          <p id="detailMeta" class="text-xs text-zinc-400 mt-0.5 break-words leading-snug"></p>
         </div>
         <button id="btnCloseDetail" type="button" class="w-9 h-9 rounded-xl bg-surface-800 border border-zinc-700 text-zinc-300 hover:text-white flex items-center justify-center shrink-0">✕</button>
       </div>
-      <div id="detailExtra" class="hidden mb-3 p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300"></div>
+      <div id="detailExtra" class="hidden mb-3 p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 break-words leading-snug"></div>
       <div id="detailItems" class="space-y-2 mb-4"></div>
       <div class="flex gap-2">
         <button id="btnDetailLaunch" type="button" class="hidden flex-1 min-h-[44px] rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs uppercase tracking-wide active:scale-95 transition">Lancer</button>
@@ -733,9 +778,9 @@
 
   <!-- Modale log WOD -->
   <div id="wodLogModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-    <div class="w-full max-w-sm bg-surface-900 border border-zinc-700 rounded-3xl p-5 shadow-2xl">
+    <div class="w-full max-w-sm max-h-[90vh] overflow-y-auto no-scrollbar bg-surface-900 border border-zinc-700 rounded-3xl p-5 shadow-2xl">
       <h3 class="font-display text-lg uppercase text-white mb-1">Logger le WOD</h3>
-      <p class="text-xs text-zinc-400 mb-4">Enregistre ton score et ton ressenti dans l'historique.</p>
+      <p class="text-xs text-zinc-400 mb-4">Enregistre ton score, tes mouvements et ton ressenti dans l'historique.</p>
       <form id="wodLogForm" class="space-y-3">
         <div>
           <label for="wodLogTitle" class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1">Titre / Format</label>
@@ -748,8 +793,12 @@
           </div>
           <div>
             <label for="wodLogScore" class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1">Score</label>
-            <input id="wodLogScore" type="text" placeholder="ex: 6 tours + 5" class="w-full min-h-[44px] px-3 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm" />
+            <input id="wodLogScore" type="text" placeholder="ex: 11:42 ou 6 tours" class="w-full min-h-[44px] px-3 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm" />
           </div>
+        </div>
+        <div>
+          <label for="wodLogExercises" class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1">Mouvements (1 par ligne)</label>
+          <textarea id="wodLogExercises" rows="3" placeholder="21-15-9 Thrusters&#10;21-15-9 Pull-ups" class="w-full p-3 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-xs placeholder-zinc-500 focus:outline-none focus:border-emerald-500"></textarea>
         </div>
         <div>
           <label for="wodLogNotes" class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1">Notes</label>
@@ -833,7 +882,7 @@
     </div>
   </div>
 
-  <!-- Navigation fixe (PRs | WOD | Ajouter | Force | Skills) -->
+  <!-- Navigation fixe -->
   <nav id="bottomNav" class="nav-bar fixed bottom-0 inset-x-0 z-30 bg-surface-950/95 backdrop-blur-lg border-t border-zinc-800/90 nav-safe">
     <div class="max-w-lg mx-auto grid grid-cols-5 gap-1 px-1.5 py-1.5">
       <button type="button" data-tab="prs" class="nav-btn min-h-[54px] rounded-2xl flex flex-col items-center justify-center gap-1 text-orange-400 bg-orange-500/10 transition">
@@ -868,6 +917,45 @@
       const SHEET_URL_KEY = 'crossfit_pr_sheet_url';
       const LAST_SYNC_KEY = 'crossfit_pr_last_sync';
       const SETTINGS_KEY = 'crossfit_pr_settings';
+
+      const THEMES = {
+        orange: {
+          label: 'Orange',
+          c300: '253 186 116', c400: '251 146 60', c500: '249 115 22', c600: '234 88 12',
+          l300: '252 211 77', l400: '251 191 36', l500: '245 158 11',
+          hex500: '#f97316', rgba15: 'rgba(249,115,22,0.15)'
+        },
+        blue: {
+          label: 'Bleu',
+          c300: '147 197 253', c400: '96 165 250', c500: '59 130 246', c600: '37 99 235',
+          l300: '103 232 249', l400: '34 211 238', l500: '6 182 212',
+          hex500: '#3b82f6', rgba15: 'rgba(59,130,246,0.15)'
+        },
+        green: {
+          label: 'Vert',
+          c300: '110 231 183', c400: '52 211 153', c500: '16 185 129', c600: '5 150 105',
+          l300: '190 242 100', l400: '163 230 53', l500: '132 204 22',
+          hex500: '#10b981', rgba15: 'rgba(16,185,129,0.15)'
+        },
+        purple: {
+          label: 'Mauve',
+          c300: '216 180 254', c400: '192 132 252', c500: '168 85 247', c600: '147 51 234',
+          l300: '196 181 253', l400: '167 139 250', l500: '139 92 246',
+          hex500: '#a855f7', rgba15: 'rgba(168,85,247,0.15)'
+        },
+        pink: {
+          label: 'Rose',
+          c300: '249 168 212', c400: '244 114 182', c500: '236 72 153', c600: '219 39 119',
+          l300: '253 164 175', l400: '251 113 133', l500: '244 63 94',
+          hex500: '#ec4899', rgba15: 'rgba(236,72,153,0.15)'
+        },
+        red: {
+          label: 'Rouge',
+          c300: '252 165 165', c400: '248 113 113', c500: '239 68 68', c600: '220 38 38',
+          l300: '253 186 116', l400: '251 146 60', l500: '249 115 22',
+          hex500: '#ef4444', rgba15: 'rgba(239,68,68,0.15)'
+        }
+      };
 
       const LIFTS = [
         'Back Squat',
@@ -1043,7 +1131,7 @@
           title: 'Annie',
           format: 'FOR_TIME',
           focusLabel: 'Gym',
-          badge: "FOR TIME • 50-40-30-20-10",
+          badge: 'FOR TIME • 50-40-30-20-10',
           subtitle: 'Benchmark • Time cap 12 min.',
           totalSeconds: 720,
           exercises: [
@@ -1107,9 +1195,26 @@
         ]
       };
 
+      // Formats réels CrossFit For Time calibrés (12 à 30 min)
+      const FOR_TIME_TEMPLATES = [
+        { id: 'ft-21-15-9', type: 'LADDER', label: '21-15-9', repsText: '21-15-9', minMoves: 3, maxMoves: 4, baseMin: 6, perMoveMin: 2.2, desc: 'Classique style Fran / Diane (45 reps/mouv.)' },
+        { id: 'ft-30-20-10', type: 'LADDER', label: '30-20-10', repsText: '30-20-10', minMoves: 2, maxMoves: 3, baseMin: 8, perMoveMin: 2.6, desc: 'Décroissant volume (60 reps/mouv.)' },
+        { id: 'ft-10-1', type: 'LADDER', label: '10-9-8-...-1', repsText: '10-9-8-...-1', minMoves: 2, maxMoves: 3, baseMin: 9, perMoveMin: 2.5, desc: 'Échelle descendante 10 à 1 (55 reps/mouv.)' },
+        { id: 'ft-4rft', type: 'ROUNDS', label: '4 Tours', rounds: 4, minMoves: 3, maxMoves: 5, baseMin: 6, perMoveMin: 2.5, desc: '4 tours complets à allure soutenue' },
+        { id: 'ft-5rft', type: 'ROUNDS', label: '5 Tours', rounds: 5, minMoves: 3, maxMoves: 5, baseMin: 8, perMoveMin: 2.8, desc: '5 tours complets style Kelly / Nancy' },
+        { id: 'ft-chip-35', type: 'CHIPPER', label: 'Chipper 35', chipReps: 35, minMoves: 4, maxMoves: 6, baseMin: 4, perMoveMin: 2.5, desc: 'Enchaîne chaque bloc 1 seule fois jusqu’au bout' },
+        { id: 'ft-21-15-9-15-21', type: 'LADDER', label: '21-15-9-9-15-21', repsText: '21-15-9-9-15-21', minMoves: 2, maxMoves: 3, baseMin: 13, perMoveMin: 3, desc: 'Miroir style Donny (90 reps/mouv.)' },
+        { id: 'ft-50-40-30', type: 'LADDER', label: '50-40-30-20-10', repsText: '50-40-30-20-10', minMoves: 2, maxMoves: 3, baseMin: 12, perMoveMin: 3.5, desc: 'Classique style Annie (150 reps/mouv.)' },
+        { id: 'ft-6rft', type: 'ROUNDS', label: '6 Tours', rounds: 6, minMoves: 3, maxMoves: 5, baseMin: 10, perMoveMin: 3, desc: '6 tours complets, gestion de rythme' },
+        { id: 'ft-chip-50', type: 'CHIPPER', label: 'Chipper 50', chipReps: 50, minMoves: 4, maxMoves: 6, baseMin: 5, perMoveMin: 3.3, desc: 'Format Filthy Fifty : 1 seul passage, gros volume' },
+        { id: 'ft-8rft', type: 'ROUNDS', label: '8 Tours', rounds: 8, minMoves: 2, maxMoves: 4, baseMin: 14, perMoveMin: 3.2, desc: '8 tours soutenus, endurance musculaire' },
+        { id: 'ft-10rft', type: 'ROUNDS', label: '10 Tours', rounds: 10, minMoves: 2, maxMoves: 4, baseMin: 16, perMoveMin: 3.2, desc: '10 tours complets, régularité sur la durée' },
+        { id: 'ft-chip-60', type: 'CHIPPER', label: 'Chipper 60', chipReps: 60, minMoves: 4, maxMoves: 6, baseMin: 7, perMoveMin: 3.8, desc: 'Long Chipper type Hero : 1 seul passage' }
+      ];
+
       let memoryFallbackData = null;
       let appData = getDefaultData();
-      let appSettings = { unmasteredMode: 'BAN', soundEnabled: true };
+      let appSettings = { unmasteredMode: 'BAN', soundEnabled: true, theme: 'orange' };
       let chartInstance = null;
       let currentTab = 'prs';
       let confirmCallback = null;
@@ -1125,7 +1230,7 @@
       let wodRunning = false;
       let wodRounds = 1;
       let wakeLockSentinel = null;
-      let skillFilter = 'TODO'; // Par défaut : Non maîtrisés
+      let skillFilter = 'TODO';
       let strengthConfig = { duration: 15, style: 'HEAVY', lifts: [] };
       let currentStrength = null;
       let strengthTimerInterval = null;
@@ -1158,13 +1263,28 @@
         return Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, '');
       }
 
+      function formatMMSS(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+
       function paintSliderTrack(input) {
         if (!input) return;
         const min = Number(input.min) || 0;
         const max = Number(input.max) || 100;
         const val = Number(input.value) || min;
         const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
-        input.style.background = `linear-gradient(to right, #f97316 0%, #f97316 ${pct}%, #27272e ${pct}%, #27272e 100%)`;
+        const color = getCurrentTheme().hex500;
+        input.style.background = `linear-gradient(to right, ${color} 0%, ${color} ${pct}%, #27272e ${pct}%, #27272e 100%)`;
+      }
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
       }
 
       let toastTimer = null;
@@ -1188,7 +1308,29 @@
         }, 2200);
       }
 
-      // --- Paramètres ---
+      // --- Paramètres & Thème ---
+      function getCurrentTheme() {
+        return THEMES[appSettings.theme] || THEMES.orange;
+      }
+
+      function applyTheme(themeKey) {
+        const key = THEMES[themeKey] ? themeKey : 'orange';
+        appSettings.theme = key;
+        const t = THEMES[key];
+        const root = document.documentElement.style;
+        root.setProperty('--theme-300', t.c300);
+        root.setProperty('--theme-400', t.c400);
+        root.setProperty('--theme-500', t.c500);
+        root.setProperty('--theme-600', t.c600);
+        root.setProperty('--theme-light-300', t.l300);
+        root.setProperty('--theme-light-400', t.l400);
+        root.setProperty('--theme-light-500', t.l500);
+
+        ['wodDuration', 'wodMoveCount', 'strengthDuration'].forEach(id => {
+          paintSliderTrack(document.getElementById(id));
+        });
+      }
+
       function loadSettings() {
         try {
           const raw = window.localStorage.getItem(SETTINGS_KEY);
@@ -1196,7 +1338,8 @@
             const parsed = JSON.parse(raw);
             appSettings = {
               unmasteredMode: ['BAN', 'ADAPT', 'ALLOW'].includes(parsed.unmasteredMode) ? parsed.unmasteredMode : 'BAN',
-              soundEnabled: parsed.soundEnabled !== false
+              soundEnabled: parsed.soundEnabled !== false,
+              theme: THEMES[parsed.theme] ? parsed.theme : 'orange'
             };
           }
         } catch (_) {}
@@ -1213,6 +1356,15 @@
         const soundEl = document.getElementById('settingsSoundEnabled');
         if (soundEl) soundEl.checked = Boolean(appSettings.soundEnabled);
 
+        document.querySelectorAll('.theme-swatch-btn').forEach(btn => {
+          const active = btn.dataset.theme === appSettings.theme;
+          btn.className = `theme-swatch-btn min-h-[40px] px-2.5 rounded-xl border text-xs font-semibold flex items-center gap-2 active:scale-95 transition ${
+            active
+              ? 'bg-orange-500/15 border-orange-500 text-white'
+              : 'bg-surface-800 border-zinc-700 text-zinc-300'
+          }`;
+        });
+
         document.querySelectorAll('.unmastered-mode-btn').forEach(btn => {
           const active = btn.dataset.unmasteredMode === appSettings.unmasteredMode;
           btn.className = `unmastered-mode-btn min-h-[42px] px-1.5 rounded-xl border text-[11px] font-bold transition ${
@@ -1228,6 +1380,15 @@
           pill.textContent = map[appSettings.unmasteredMode] || 'Non maîtrisés : Bannis';
         }
         updateWodBanInfo();
+      }
+
+      function updateWodBanInfo() {
+        const unmastered = getUnmasteredSkills();
+        const el = document.getElementById('settingsUnmasteredInfo');
+        if (!el) return;
+        el.textContent = unmastered.length === 0
+          ? 'Tous tes skills sont maîtrisés !'
+          : `${unmastered.length} skill(s) non maîtrisé(s) actuellement.`;
       }
 
       // --- Google Sheets Sync Globale ---
@@ -1372,7 +1533,7 @@
         } catch (_) {}
       }
 
-      // --- PWA & génération d'icône PNG pour écran d'accueil ---
+      // --- PWA & génération d'icône PNG ---
       function generatePngIconDataUrl(size) {
         try {
           const canvas = document.createElement('canvas');
@@ -1398,7 +1559,11 @@
           const drawPlate = (x, y, w, h, r) => {
             ctx.fillStyle = '#09090b';
             ctx.beginPath();
-            ctx.roundRect(x, y, w, h, r);
+            if (typeof ctx.roundRect === 'function') {
+              ctx.roundRect(x, y, w, h, r);
+            } else {
+              ctx.rect(x, y, w, h);
+            }
             ctx.fill();
             ctx.stroke();
           };
@@ -1459,7 +1624,9 @@
           if (link) link.href = URL.createObjectURL(blob);
 
           if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-            navigator.serviceWorker.register('./sw.js').catch(() => {});
+            navigator.serviceWorker.register('./sw.js').then(reg => {
+              if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
+            }).catch(() => {});
           }
         } catch (_) {}
       }
@@ -1664,13 +1831,13 @@
         if (Array.isArray(items) && items.length > 0) {
           items.forEach((it, idx) => {
             const row = document.createElement('div');
-            row.className = 'flex items-center justify-between gap-2 bg-surface-800/80 border border-zinc-800 rounded-2xl px-3.5 py-2.5';
+            row.className = 'flex items-start justify-between gap-2.5 bg-surface-800/80 border border-zinc-800 rounded-2xl px-3.5 py-2.5';
             row.innerHTML = `
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-white truncate">${idx + 1}. ${it.title}</p>
-                ${it.sub ? `<p class="text-[11px] text-zinc-400 truncate">${it.sub}</p>` : ''}
+              <div class="min-w-0 flex-1">
+                <p class="text-sm font-bold text-white break-words leading-snug">${idx + 1}. ${it.title}</p>
+                ${it.sub ? `<p class="text-[11px] text-zinc-400 break-words leading-snug mt-0.5">${it.sub}</p>` : ''}
               </div>
-              ${it.right ? `<span class="text-xs font-display text-orange-300 shrink-0">${it.right}</span>` : ''}
+              ${it.right ? `<span class="text-xs font-display text-orange-300 shrink-0 text-right leading-snug">${it.right}</span>` : ''}
             `;
             listEl.appendChild(row);
           });
@@ -1814,7 +1981,7 @@
             <text x="${padL - 6}" y="${padT + 8}" fill="#a1a1aa" font-size="10" text-anchor="end">${maxV}</text>
             <text x="${padL - 6}" y="${height - padB}" fill="#a1a1aa" font-size="10" text-anchor="end">${minV}</text>
             <polyline fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="5,4" points="${pts(ests)}"/>
-            <polyline fill="none" stroke="#f97316" stroke-width="3" points="${pts(weights)}"/>
+            <polyline fill="none" stroke="${getCurrentTheme().hex500}" stroke-width="3" points="${pts(weights)}"/>
             ${labels}
           </svg>
         `;
@@ -1854,12 +2021,13 @@
           if (typeof window.Chart === 'function' && canvas && typeof canvas.getContext === 'function') {
             try {
               canvas.style.display = 'block';
+              const themeColors = getCurrentTheme();
               chartInstance = new window.Chart(canvas.getContext('2d'), {
                 type: 'line',
                 data: {
                   labels,
                   datasets: [
-                    { label: 'Poids (kg)', data: weights, borderColor: '#f97316', backgroundColor: 'rgba(249,115,22,0.15)', borderWidth: 3, tension: 0.25, fill: true },
+                    { label: 'Poids (kg)', data: weights, borderColor: themeColors.hex500, backgroundColor: themeColors.rgba15, borderWidth: 3, tension: 0.25, fill: true },
                     { label: '1RM est. (kg)', data: ests, borderColor: '#34d399', borderDash: [5, 5], borderWidth: 2, tension: 0.25, fill: false }
                   ]
                 },
@@ -1962,7 +2130,7 @@
                   ? 'bg-emerald-500 border-emerald-400 text-zinc-950 font-bold text-xs'
                   : 'bg-surface-800 border-zinc-700 text-transparent'
               }">✓</span>
-              <span class="text-sm font-medium truncate ${sk.mastered ? 'text-emerald-200' : 'text-white'}">${sk.name}</span>
+              <span class="text-sm font-medium break-words ${sk.mastered ? 'text-emerald-200' : 'text-white'}">${sk.name}</span>
             </button>
           `;
           list.appendChild(row);
@@ -2022,24 +2190,48 @@
           const best = getBestScoreForWod(w);
           const bestHtml = best
             ? (best.score
-              ? `<p class="text-[11px] text-emerald-400 font-semibold mt-0.5 truncate">Meilleur / dernier : ${best.score} • ${formatDateFR(best.date)}</p>`
-              : `<p class="text-[11px] text-zinc-500 mt-0.5 truncate">Fait ${best.count}× • ${formatDateFR(best.date)}</p>`)
+              ? `<p class="text-[11px] text-emerald-400 font-semibold mt-1 break-words leading-snug">Meilleur / dernier : ${best.score} • ${formatDateFR(best.date)}</p>`
+              : `<p class="text-[11px] text-zinc-500 mt-1 break-words leading-snug">Fait ${best.count}× • ${formatDateFR(best.date)}</p>`)
             : '';
           const row = document.createElement('div');
-          row.className = 'flex items-center justify-between gap-2 bg-surface-800/80 border border-zinc-800 rounded-2xl px-3.5 py-2.5';
+          row.className = 'bg-surface-800/80 border border-zinc-800 rounded-2xl p-3.5 space-y-2.5';
           row.innerHTML = `
-            <button type="button" data-detail-wod="${w.id}" class="min-w-0 flex-1 text-left">
-              <p class="text-sm font-bold text-white truncate">${w.title} <span class="text-[11px] text-orange-400 font-semibold">${w.badge}</span></p>
-              <p class="text-[11px] text-zinc-400 truncate">${w.exercises.length} exercices • ${formatDateFR(w.savedAt)} • Voir détails</p>
+            <button type="button" data-detail-wod="${w.id}" class="w-full text-left block">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <p class="text-sm font-bold text-white break-words leading-snug">${w.title}</p>
+                <span class="px-2 py-0.5 rounded-md bg-orange-500/15 border border-orange-500/30 text-[10px] text-orange-400 font-bold uppercase tracking-wide">${w.badge}</span>
+              </div>
+              <p class="text-[11px] text-zinc-400 mt-1 break-words leading-snug">${w.exercises.length} exercices • ${formatDateFR(w.savedAt)} • Toucher pour les détails</p>
               ${bestHtml}
             </button>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-replay-wod="${w.id}" class="min-h-[36px] px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs font-bold text-emerald-300">Lancer</button>
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-zinc-700/50">
+              <button type="button" data-replay-wod="${w.id}" class="flex-1 min-h-[36px] px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-bold text-emerald-300">Lancer</button>
               <button type="button" data-delete-wod="${w.id}" class="min-w-[36px] min-h-[36px] rounded-xl bg-surface-900 border border-zinc-700/70 text-zinc-400 hover:text-red-400">✕</button>
             </div>
           `;
           list.appendChild(row);
         });
+      }
+
+      function resolveHistoryExercises(h) {
+        if (h && Array.isArray(h.exercises) && h.exercises.length > 0) return h.exercises;
+        if (!h || !h.title) return [];
+        const normH = normalizeLabel(h.title);
+        const savedMatch = (appData.savedWods || []).find(w => {
+          const nw = normalizeLabel(w.title);
+          return nw && (normH === nw || normH.includes(nw));
+        });
+        if (savedMatch && Array.isArray(savedMatch.exercises) && savedMatch.exercises.length > 0) {
+          return savedMatch.exercises;
+        }
+        const classicMatch = Object.values(CLASSIC_WODS).find(c => {
+          const nc = normalizeLabel(c.title);
+          return nc && (normH === nc || normH.includes(nc));
+        });
+        if (classicMatch && Array.isArray(classicMatch.exercises)) {
+          return classicMatch.exercises;
+        }
+        return [];
       }
 
       function renderWodHistory() {
@@ -2052,12 +2244,20 @@
           return;
         }
         items.forEach(h => {
+          const exList = resolveHistoryExercises(h);
+          const movesSummary = exList.length > 0
+            ? `<p class="text-[11px] text-zinc-300 mt-1 break-words leading-snug">${exList.map(ex => `${ex.reps && ex.reps !== '—' ? `${ex.reps} ` : ''}${ex.name}`).join(' • ')}</p>`
+            : '';
           const row = document.createElement('div');
-          row.className = 'flex items-center justify-between gap-2 bg-surface-800/80 border border-zinc-800 rounded-2xl px-3.5 py-2.5';
+          row.className = 'flex items-start justify-between gap-2.5 bg-surface-800/80 border border-zinc-800 rounded-2xl p-3.5';
           row.innerHTML = `
             <button type="button" data-detail-wod-hist="${h.id}" class="min-w-0 flex-1 text-left">
-              <p class="text-sm font-bold text-white truncate">${h.title} ${h.score ? `<span class="text-emerald-400 font-semibold">• ${h.score}</span>` : ''}</p>
-              <p class="text-[11px] text-zinc-400 truncate">${formatDateFR(h.date)}${h.notes ? ` • ${h.notes}` : ''} • Voir détails</p>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <p class="text-sm font-bold text-white break-words leading-snug">${h.title}</p>
+                ${h.score ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-[11px] text-emerald-400 font-semibold">${h.score}</span>` : ''}
+              </div>
+              ${movesSummary}
+              <p class="text-[11px] text-zinc-400 mt-1 break-words leading-snug">${formatDateFR(h.date)}${h.notes ? ` • ${h.notes}` : ''} • Voir détails</p>
             </button>
             <button type="button" data-delete-wod-hist="${h.id}" class="min-w-[36px] min-h-[36px] rounded-xl bg-surface-900 border border-zinc-700/70 text-zinc-400 hover:text-red-400 shrink-0">✕</button>
           `;
@@ -2065,12 +2265,25 @@
         });
       }
 
-      function openWodLogModal(prefillTitle = '') {
+      function openWodLogModal(prefillTitle = '', prefillExercises = null) {
         const modal = document.getElementById('wodLogModal');
         if (!modal) return;
         document.getElementById('wodLogTitle').value = prefillTitle || (currentWod ? `${currentWod.title} (${currentWod.badge})` : 'WOD');
         document.getElementById('wodLogDate').value = getTodayISO();
-        document.getElementById('wodLogScore').value = currentWod?.format === 'AMRAP' ? `${wodRounds} tours` : '';
+        let defaultScore = '';
+        if (currentWod?.format === 'AMRAP') {
+          defaultScore = `${wodRounds} tours`;
+        } else if (currentWod?.format === 'FOR_TIME' && wodSecondsElapsed > 0) {
+          defaultScore = formatMMSS(wodSecondsElapsed);
+        }
+        document.getElementById('wodLogScore').value = defaultScore;
+        const exSource = Array.isArray(prefillExercises)
+          ? prefillExercises
+          : (prefillTitle && currentWod && Array.isArray(currentWod.exercises) ? currentWod.exercises : []);
+        const exField = document.getElementById('wodLogExercises');
+        if (exField) {
+          exField.value = exSource.map(ex => `${ex.reps && ex.reps !== '—' ? `${ex.reps} ` : ''}${ex.name}`).join('\n');
+        }
         document.getElementById('wodLogNotes').value = '';
         modal.classList.remove('hidden');
       }
@@ -2095,40 +2308,109 @@
 
       function parseCustomExerciseLine(line) {
         const clean = line.trim();
-        const match = clean.match(/^(\d+(?:\s*(?:m|cal|reps?|x|tours?))?|\d+\/\d+)\s+(.+)$/i);
+        const match = clean.match(/^(\d+(?:-\d+)+|\d+(?:\s*(?:m|cal|reps?|x|tours?|mont[eé]es?))?|\d+\/\d+)\s+(.+)$/i);
         if (match) return { name: match[2].trim(), reps: match[1].trim(), note: 'Perso' };
         return { name: clean, reps: '—', note: 'Perso' };
       }
 
-      // --- WOD : Génération & Timer ---
-      function isExerciseUnmastered(exName) {
-        const normEx = normalizeLabel(exName);
-        if (!normEx) return false;
-        return getUnmasteredSkills().some(sk => {
-          const normSk = normalizeLabel(sk.name);
-          return Boolean(normSk && normEx === normSk);
+      // --- WOD : Calibration For Time ---
+      function formatForTimeExercise(ex, tpl) {
+        const n = normalizeLabel(ex.name);
+        const isDu = n.includes('double under');
+        const isErgo = Boolean(ex.isErgo);
+        const isCarry = n.includes('farmer carry');
+        const isRope = n.includes('rope climb');
+        const isWallWalk = n.includes('wall walk');
+        const isHsw = n.includes('handstand walk');
+        const isHeavyLift = Boolean(ex.lift) && !n.includes('thruster') && !n.includes('push press');
+        const isHighRepMove = n.includes('air squat') || n.includes('sit up') || n.includes('wall ball') || n.includes('hollow');
+
+        if (tpl.type === 'LADDER') {
+          if (isDu) {
+            return { ...ex, reps: tpl.id === 'ft-50-40-30' ? '50-40-30-20-10' : '60-45-30' };
+          }
+          if (isErgo) return { ...ex, reps: '21-15-9 cal' };
+          if (isCarry) return { ...ex, reps: '60m-40m-20m' };
+          if (isRope) return { ...ex, reps: '3-2-1 montées' };
+          if (isWallWalk) return { ...ex, reps: '6-4-2 reps' };
+          if (isHsw) return { ...ex, reps: '15m-10m-5m' };
+          if (tpl.id === 'ft-50-40-30' && isHeavyLift) {
+            return { ...ex, reps: '21-15-9' };
+          }
+          return { ...ex, reps: tpl.repsText };
+        }
+
+        if (tpl.type === 'CHIPPER') {
+          const c = tpl.chipReps || 50;
+          if (isDu) return { ...ex, reps: `${c * 2} reps` };
+          if (isErgo) return { ...ex, reps: `${Math.round(c * 0.8)} cal / ${c * 15} m` };
+          if (isCarry) return { ...ex, reps: `${c * 2} m` };
+          if (isRope) return { ...ex, reps: `${Math.max(3, Math.round(c / 10))} montées` };
+          if (isWallWalk) return { ...ex, reps: `${Math.max(6, Math.round(c / 5))} reps` };
+          if (isHsw) return { ...ex, reps: `${c} m` };
+          if (isHeavyLift) return { ...ex, reps: `${Math.round(c * 0.5)} reps` };
+          return { ...ex, reps: `${c} reps` };
+        }
+
+        const r = tpl.rounds || 5;
+        if (isDu) return { ...ex, reps: r >= 8 ? '35 reps' : '50 reps' };
+        if (isErgo) return { ...ex, reps: r >= 8 ? '12 cal / 200 m' : '18 cal / 300 m' };
+        if (isCarry) return { ...ex, reps: '40 m' };
+        if (isRope) return { ...ex, reps: r >= 6 ? '1 montée' : '2 montées' };
+        if (isWallWalk) return { ...ex, reps: '2-3 reps' };
+        if (isHsw) return { ...ex, reps: '10 m' };
+        if (isHeavyLift) return { ...ex, reps: r >= 8 ? '6 reps' : '9 reps' };
+        if (isHighRepMove) return { ...ex, reps: r >= 8 ? '15 reps' : '20 reps' };
+        return { ...ex, reps: r >= 8 ? '10 reps' : '12 reps' };
+      }
+
+      function pickForTimePlan(targetMin, minRequiredMoves = 2, avoidId = '') {
+        const clampedTarget = Math.min(30, Math.max(12, targetMin || 15));
+        const options = [];
+        FOR_TIME_TEMPLATES.forEach(t => {
+          const startM = Math.max(t.minMoves, Math.min(t.maxMoves, minRequiredMoves));
+          for (let m = startM; m <= t.maxMoves; m++) {
+            const rawEst = Math.round(t.baseMin + m * t.perMoveMin);
+            if (rawEst < 12) continue;
+            const estMin = Math.min(30, rawEst);
+            options.push({ tpl: t, moveCount: m, estMin, diff: Math.abs(estMin - clampedTarget) });
+          }
         });
+
+        const sorted = options.sort((a, b) => a.diff - b.diff);
+        const bestDiff = sorted[0].diff;
+        let candidates = sorted.filter(s => s.diff <= bestDiff + 1);
+        if (avoidId && candidates.some(c => c.tpl.id !== avoidId)) {
+          candidates = candidates.filter(c => c.tpl.id !== avoidId);
+        }
+        return shuffle(candidates)[0];
+      }
+
+      // --- WOD : Filtrage skills non maîtrisés & curseurs ---
+      function findMatchingUnmasteredSkill(exName) {
+        const normEx = normalizeLabel(exName);
+        if (!normEx) return null;
+        return getUnmasteredSkills().find(sk => {
+          const normSk = normalizeLabel(sk.name);
+          if (!normSk) return false;
+          if (normEx === normSk) return true;
+          if (normEx.startsWith('hrpu') || normEx === 'push up') return false;
+          return normEx.includes(normSk);
+        }) || null;
       }
 
       function isExerciseBanned(exName) {
         if (appSettings.unmasteredMode !== 'BAN') return false;
-        return isExerciseUnmastered(exName);
+        return Boolean(findMatchingUnmasteredSkill(exName));
       }
 
-      function getAdaptationForExercise(exName) {
-        if (appSettings.unmasteredMode !== 'ADAPT') return '';
-        if (!isExerciseUnmastered(exName)) return '';
-        const norm = normalizeLabel(exName);
-        return SKILL_ADAPTATIONS[norm] || 'Adaptation : version allégée / scaled';
-      }
-
-      function updateWodBanInfo() {
-        const unmastered = getUnmasteredSkills();
-        const el = document.getElementById('settingsUnmasteredInfo');
-        if (!el) return;
-        el.textContent = unmastered.length === 0
-          ? 'Tous tes skills sont maîtrisés (0 ciblé).'
-          : `${unmastered.length} skill(s) non maîtrisé(s) actuellement.`;
+      function applySkillAdaptationIfNeeded(ex) {
+        if (appSettings.unmasteredMode !== 'ADAPT') return ex;
+        const matched = findMatchingUnmasteredSkill(ex.name);
+        if (!matched) return ex;
+        const key = normalizeLabel(matched.name);
+        const adaptNote = SKILL_ADAPTATIONS[key] || `Adaptation conseillée (skill en cours)`;
+        return { ...ex, note: adaptNote, adapted: true };
       }
 
       function renderFocusSkillsChips() {
@@ -2138,7 +2420,11 @@
         const selected = Array.isArray(wodConfig.focusSkills) ? wodConfig.focusSkills : [];
         if (clearBtn) clearBtn.classList.toggle('hidden', selected.length === 0);
 
-        const allNames = Array.from(new Set([...appData.skills.map(s => s.name), ...LIFTS]));
+        const allNames = Array.from(new Set([
+          ...appData.skills.map(s => s.name),
+          ...LIFTS
+        ]));
+
         container.innerHTML = '';
         allNames.forEach(name => {
           const active = selected.includes(name);
@@ -2172,8 +2458,15 @@
         const isEmom = wodConfig.format === 'EMOM';
         const isForTime = wodConfig.format === 'FOR_TIME';
 
-        if (durBlock) durBlock.classList.toggle('hidden', isTabata);
-        if (moveBlock) moveBlock.classList.toggle('opacity-50', isTabata);
+        if (durBlock) {
+          durBlock.classList.toggle('hidden', isTabata);
+          durBlock.classList.toggle('grid-cols-1', isForTime);
+          durBlock.classList.toggle('grid-cols-2', !isForTime);
+        }
+        if (moveBlock) {
+          moveBlock.classList.toggle('hidden', isForTime);
+          moveBlock.classList.toggle('opacity-50', isTabata);
+        }
 
         const m = Math.min(6, Math.max(2, parseInt(wodConfig.moveCount, 10) || 4));
         wodConfig.moveCount = m;
@@ -2197,6 +2490,19 @@
             hintEl.textContent = `${d / m} tours complets × ${m} mouvements`;
             hintEl.classList.remove('hidden');
           }
+        } else if (isForTime) {
+          durEl.min = '12';
+          durEl.max = '30';
+          durEl.step = '1';
+          let d = Math.min(30, Math.max(12, parseInt(wodConfig.duration, 10) || 15));
+          wodConfig.duration = d;
+          durEl.value = String(d);
+          if (durMin) durMin.textContent = '12m';
+          if (durMax) durMax.textContent = '30m';
+          if (hintEl) {
+            hintEl.textContent = 'Format & nombre de mouvements adaptés automatiquement';
+            hintEl.classList.remove('hidden');
+          }
         } else {
           durEl.min = '4';
           durEl.max = '30';
@@ -2211,21 +2517,6 @@
 
         if (durLbl) durLbl.textContent = `${wodConfig.duration} min`;
         paintSliderTrack(durEl);
-        if (isForTime && moveBlock) moveBlock.classList.remove('opacity-50');
-      }
-
-      function shuffle(arr) {
-        const a = [...arr];
-        for (let i = a.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [a[i], a[j]] = [a[j], a[i]];
-        }
-        return a;
-      }
-
-      function formatMMSS(sec) {
-        const s = Math.max(0, Math.floor(sec));
-        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
       }
 
       function stopWodTimer() {
@@ -2243,13 +2534,30 @@
         }
       }
 
-      function generateWod(avoidPrevious = false) {
+      function loadClassicWod(key) {
+        const tpl = CLASSIC_WODS[key];
+        if (!tpl) return;
         stopWodTimer();
         wodRounds = 1;
+        currentWod = {
+          ...tpl,
+          warmupItems: WOD_WARMUPS.GYM,
+          exercises: tpl.exercises.map(ex => applySkillAdaptationIfNeeded({ ...ex }))
+        };
+        wodSecondsLeft = tpl.totalSeconds;
+        wodSecondsElapsed = 0;
+        document.getElementById('wodWarmupPanel').classList.add('hidden');
+        document.getElementById('btnToggleWarmup').textContent = "Voir l'échauffement recommandé";
+        renderCurrentWod();
+        openWodActivePage();
+        showToast(`WOD ${tpl.title} chargé !`, 'emerald');
+      }
+
+      function generateWod(avoidPrevious = false) {
+        stopWodTimer();
+        syncDurationWithMoves();
+        wodRounds = 1;
         const { format, focus, duration } = wodConfig;
-        const prevNames = avoidPrevious && currentWod && Array.isArray(currentWod.exercises)
-          ? currentWod.exercises.map(e => normalizeLabel(e.name))
-          : [];
 
         const basePool = focus === 'UPPER'
           ? [...WOD_POOL.UPPER]
@@ -2257,60 +2565,92 @@
             ? [...WOD_POOL.LOWER]
             : (focus === 'GYM'
               ? [...WOD_POOL.GYM]
-              : [...WOD_POOL.FULL, ...WOD_POOL.UPPER.slice(0, 3), ...WOD_POOL.LOWER.slice(0, 3)]));
+              : [...WOD_POOL.FULL, ...WOD_POOL.UPPER.slice(0, 4), ...WOD_POOL.LOWER.slice(0, 3)]));
 
-        const beforeCount = basePool.length;
-        let filteredPool = basePool.filter(ex => !isExerciseBanned(ex.name));
+        const uniqueBase = [];
+        const seen = new Set();
+        basePool.forEach(item => {
+          const k = normalizeLabel(item.name);
+          if (!seen.has(k)) { seen.add(k); uniqueBase.push(item); }
+        });
+
+        const beforeCount = uniqueBase.length;
+        let filteredPool = uniqueBase.filter(ex => !isExerciseBanned(ex.name));
         const excludedCount = Math.max(0, beforeCount - filteredPool.length);
 
         if (filteredPool.length < 2) {
-          filteredPool = basePool;
+          filteredPool = uniqueBase;
           showToast('Trop peu de mouvements restants : filtre assoupli', 'error');
         }
 
-        const count = format === 'TABATA' ? 2 : Math.min(6, Math.max(2, parseInt(wodConfig.moveCount, 10) || 4));
+        const prevTplId = avoidPrevious && currentWod ? currentWod.forTimeTplId : '';
+        const forTimePlan = format === 'FOR_TIME'
+          ? pickForTimePlan(duration, Math.min(6, Math.max(2, (wodConfig.focusSkills || []).length)), prevTplId)
+          : null;
+
+        const count = format === 'TABATA'
+          ? 2
+          : (format === 'FOR_TIME'
+            ? forTimePlan.moveCount
+            : Math.min(6, Math.max(2, parseInt(wodConfig.moveCount, 10) || 4)));
+
         const allAvailable = [...WOD_POOL.UPPER, ...WOD_POOL.LOWER, ...WOD_POOL.FULL, ...WOD_POOL.GYM, ...WOD_POOL.ERGO];
         const focusPicked = (wodConfig.focusSkills || []).slice(0, count).map(name => {
           const found = allAvailable.find(e => normalizeLabel(e.name) === normalizeLabel(name));
-          if (found) return { ...found };
+          if (found) return applySkillAdaptationIfNeeded({ ...found });
           const isLift = Boolean(normalizeLiftName(name));
-          return { name, reps: isLift ? '6-8 reps' : '8-10 reps', note: isLift ? 'Focus haltéro' : 'Focus skill', lift: isLift ? normalizeLiftName(name) : undefined, pct: isLift ? 65 : undefined };
+          return applySkillAdaptationIfNeeded({
+            name,
+            reps: isLift ? '6-8 reps' : '8-10 reps',
+            note: isLift ? 'Focus haltéro' : 'Focus skill',
+            lift: isLift ? normalizeLiftName(name) : undefined,
+            pct: isLift ? 65 : undefined
+          });
         });
 
-        const compatibleErgos = WOD_POOL.ERGO.filter(e => e.focus.includes(focus) && !focusPicked.some(fp => normalizeLabel(fp.name) === normalizeLabel(e.name)));
-        const remainingPool = filteredPool.filter(e => !focusPicked.some(fp => normalizeLabel(fp.name) === normalizeLabel(e.name)));
-        const freshPool = prevNames.length > 0
-          ? remainingPool.filter(e => !prevNames.includes(normalizeLabel(e.name)))
-          : remainingPool;
-        const prioritizedPool = [...shuffle(freshPool), ...shuffle(remainingPool.filter(e => prevNames.includes(normalizeLabel(e.name))))];
+        const prevNames = avoidPrevious && currentWod ? new Set(currentWod.exercises.map(e => normalizeLabel(e.name))) : new Set();
+        const compatibleErgos = focus === 'GYM'
+          ? []
+          : WOD_POOL.ERGO.filter(e => e.focus.includes(focus) && !focusPicked.some(fp => normalizeLabel(fp.name) === normalizeLabel(e.name)));
 
+        let remainingPool = filteredPool.filter(e => !focusPicked.some(fp => normalizeLabel(fp.name) === normalizeLabel(e.name)));
+        const freshPool = remainingPool.filter(e => !prevNames.has(normalizeLabel(e.name)));
         const slotsLeft = Math.max(0, count - focusPicked.length);
-        const includeErgo = format !== 'TABATA' && focus !== 'GYM' && slotsLeft > 0 && compatibleErgos.length > 0 && Math.random() < 0.55;
+        if (freshPool.length >= slotsLeft) remainingPool = freshPool;
 
+        const includeErgo = format !== 'TABATA' && slotsLeft > 0 && compatibleErgos.length > 0 && Math.random() < 0.45;
         let extraExercises = [];
         if (includeErgo) {
           const pickedErgo = shuffle(compatibleErgos)[0];
-          extraExercises = [pickedErgo, ...prioritizedPool.slice(0, Math.max(0, slotsLeft - 1))];
+          extraExercises = [pickedErgo, ...shuffle(remainingPool).slice(0, Math.max(0, slotsLeft - 1))];
         } else {
-          extraExercises = prioritizedPool.slice(0, slotsLeft);
+          extraExercises = shuffle(remainingPool).slice(0, slotsLeft);
         }
 
-        const exercises = [...focusPicked, ...extraExercises].slice(0, count).map(ex => ({
-          ...ex,
-          adaptation: getAdaptationForExercise(ex.name)
-        }));
+        const exercises = [...focusPicked, ...extraExercises]
+          .slice(0, count)
+          .map(ex => applySkillAdaptationIfNeeded({ ...ex }));
 
         const focusLabel = focus === 'UPPER' ? 'Haut du corps' : (focus === 'LOWER' ? 'Bas du corps' : (focus === 'GYM' ? 'Gym' : 'Full Body'));
         let badge = `AMRAP ${duration}'`;
         let subtitle = `Maximum de tours en ${duration} minutes.`;
         let totalSeconds = duration * 60;
+        let finalExercises = exercises;
+        let forTimeTplId = '';
 
         if (format === 'EMOM') {
           badge = `EMOM ${duration}'`;
-          subtitle = `1 mouvement par minute pendant ${duration} min.`;
-        } else if (format === 'FOR_TIME') {
-          badge = `FOR TIME • TC ${duration}'`;
-          subtitle = `Time cap ${duration} min.`;
+          subtitle = `${duration / count} tours complets • 1 mouvement par minute.`;
+        } else if (format === 'FOR_TIME' && forTimePlan) {
+          const adjustedMin = forTimePlan.estMin;
+          forTimeTplId = forTimePlan.tpl.id;
+          finalExercises = exercises.map(ex => formatForTimeExercise(ex, forTimePlan.tpl));
+          badge = `FOR TIME • ${forTimePlan.tpl.label} • TC ${adjustedMin}'`;
+          totalSeconds = adjustedMin * 60;
+          const timeNote = adjustedMin !== duration
+            ? `Time cap ajusté à ${adjustedMin} min (cible ${duration} min).`
+            : `Time cap ${adjustedMin} min.`;
+          subtitle = `${forTimePlan.tpl.desc} — ${timeNote}`;
         } else if (format === 'TABATA') {
           badge = 'TABATA • 8×20"/10"';
           subtitle = '20s effort / 10s récup (4 min).';
@@ -2324,7 +2664,17 @@
         }
 
         const warmupItems = WOD_WARMUPS[focus] || WOD_WARMUPS.FULL;
-        currentWod = { format, focusLabel, warmupItems, exercises, totalSeconds, badge, title: `${focusLabel} WOD`, subtitle };
+        currentWod = {
+          format,
+          focusLabel,
+          warmupItems,
+          exercises: finalExercises,
+          totalSeconds,
+          badge,
+          title: `${focusLabel} WOD`,
+          subtitle,
+          forTimeTplId
+        };
         wodSecondsLeft = totalSeconds;
         wodSecondsElapsed = 0;
 
@@ -2333,33 +2683,14 @@
 
         renderCurrentWod();
         openWodActivePage();
-        showToast(avoidPrevious ? 'Nouveau WOD régénéré !' : 'WOD généré !');
-      }
-
-      function loadClassicWod(key) {
-        const preset = CLASSIC_WODS[key];
-        if (!preset) return;
-        stopWodTimer();
-        wodRounds = 1;
-        currentWod = {
-          ...preset,
-          warmupItems: WOD_WARMUPS.GYM,
-          exercises: preset.exercises.map(x => ({ ...x, adaptation: getAdaptationForExercise(x.name) }))
-        };
-        wodSecondsLeft = preset.totalSeconds;
-        wodSecondsElapsed = 0;
-        document.getElementById('wodWarmupPanel').classList.add('hidden');
-        document.getElementById('btnToggleWarmup').textContent = "Voir l'échauffement recommandé";
-        renderCurrentWod();
-        openWodActivePage();
-        showToast(`WOD ${preset.title} chargé !`, 'emerald');
+        showToast(avoidPrevious ? 'Nouveaux exercices générés !' : 'WOD généré !');
       }
 
       function renderCurrentWod() {
         if (!currentWod) return;
         document.getElementById('wodBadgeFormat').textContent = currentWod.badge;
         document.getElementById('wodTitle').textContent = currentWod.title;
-        document.getElementById('wodSubtitle').textContent = currentWod.subtitle || '';
+        document.getElementById('wodSubtitle').textContent = currentWod.subtitle;
         document.getElementById('wodTimerDisplay').textContent = formatMMSS(wodSecondsLeft);
         document.getElementById('wodTimerState').textContent = wodRunning ? 'En cours' : 'Prêt';
         document.getElementById('wodTimerHint').textContent = '';
@@ -2384,21 +2715,20 @@
         currentWod.exercises.forEach((ex, idx) => {
           const row = document.createElement('div');
           row.id = `wod-ex-${idx}`;
-          row.className = 'flex items-center justify-between gap-3 bg-surface-900 border border-zinc-800 rounded-2xl px-4 py-3 transition';
+          row.className = 'flex items-center justify-between gap-3 bg-surface-800/90 border border-zinc-700/70 rounded-2xl px-4 py-3';
           const prefix = currentWod.format === 'EMOM' ? `Min ${idx + 1}` : `${idx + 1}`;
           const loadLabel = getRecommendedLoadLabel(ex);
           const isPrLinked = Boolean(getBest1RMForLift(ex.lift || ex.name) > 0);
-          const adaptHtml = ex.adaptation ? `<p class="text-[11px] text-amber-400 font-semibold mt-0.5 truncate">${ex.adaptation}</p>` : '';
+          const noteColor = ex.adapted ? 'text-amber-300 font-semibold' : (isPrLinked ? 'text-emerald-400 font-semibold' : 'text-zinc-400');
           row.innerHTML = `
             <div class="flex items-center gap-3 min-w-0">
               <span class="min-w-[40px] h-9 px-2 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-400 text-xs font-bold flex items-center justify-center shrink-0">${prefix}</span>
               <div class="min-w-0">
-                <p class="text-base font-bold text-white leading-tight truncate">${ex.name}</p>
-                <p class="text-[11px] ${isPrLinked ? 'text-emerald-400 font-semibold' : 'text-zinc-400'} truncate">${loadLabel}</p>
-                ${adaptHtml}
+                <p class="text-base font-bold text-white leading-tight break-words">${ex.name}</p>
+                <p class="text-[11px] ${noteColor} break-words leading-snug mt-0.5">${loadLabel}</p>
               </div>
             </div>
-            <span class="text-sm font-display text-orange-300 shrink-0">${currentWod.format === 'TABATA' ? 'MAX REPS' : ex.reps}</span>
+            <span class="text-sm font-display text-orange-300 shrink-0 text-right">${currentWod.format === 'TABATA' ? 'MAX REPS' : ex.reps}</span>
           `;
           list.appendChild(row);
         });
@@ -2449,8 +2779,9 @@
 
           if (wodSecondsElapsed === 0) {
             if (currentWod.format === 'EMOM') {
-              highlightActiveExercise(0);
-              hintEl.textContent = `Minute 1 : ${currentWod.exercises[0].name}`;
+              const idx = Math.floor(wodSecondsElapsed / 60) % currentWod.exercises.length;
+              highlightActiveExercise(idx);
+              hintEl.textContent = `Minute ${Math.floor(wodSecondsElapsed / 60) + 1} : ${currentWod.exercises[idx].name}`;
             } else if (currentWod.format === 'TABATA') {
               highlightActiveExercise(0);
               hintEl.textContent = `EFFORT (20s) : ${currentWod.exercises[0].name}`;
@@ -2464,24 +2795,24 @@
 
             if (currentWod.format === 'EMOM') {
               const idx = Math.floor(wodSecondsElapsed / 60) % currentWod.exercises.length;
-              if (wodSecondsElapsed > 0 && wodSecondsElapsed % 60 === 0 && wodSecondsLeft > 0) playBeep(988, 240);
+              if (wodSecondsElapsed > 0 && wodSecondsElapsed % 60 === 0 && wodSecondsLeft > 0) playBeep(920, 260);
               highlightActiveExercise(idx);
               hintEl.textContent = `Minute ${Math.floor(wodSecondsElapsed / 60) + 1} : ${currentWod.exercises[idx].name}`;
             } else if (currentWod.format === 'TABATA') {
               const cycle = (wodSecondsElapsed - 1) % 30;
               const isWork = cycle < 20;
               const idx = Math.floor((wodSecondsElapsed - 1) / 30) % currentWod.exercises.length;
-              if (cycle === 0 || cycle === 20) playBeep(isWork ? 1046 : 523, 200);
+              if (cycle === 0 || cycle === 20) playBeep(isWork ? 1020 : 540, 240);
               highlightActiveExercise(isWork ? idx : -1);
               hintEl.textContent = isWork ? `EFFORT (${20 - cycle}s) : ${currentWod.exercises[idx].name}` : `RÉCUP (${30 - cycle}s)`;
             }
 
             if (wodSecondsLeft <= 0) {
               stopWodTimer();
-              playBeep(1174, 420);
+              playBeep(1100, 480);
               highlightActiveExercise(-1);
               stateEl.textContent = 'Terminé !';
-              hintEl.textContent = 'Bravo !';
+              hintEl.textContent = 'Bravo';
               btn.textContent = 'Relancer';
               showToast('WOD terminé !', 'emerald');
             }
@@ -2499,18 +2830,18 @@
           dispEl.classList.remove('text-white', 'text-emerald-400');
           dispEl.classList.add('text-orange-400');
           dispEl.textContent = String(count);
-          playBeep(660, 150);
+          playBeep(700, 180);
 
           wodCountdownInterval = setInterval(() => {
             count -= 1;
             if (count > 0) {
               dispEl.textContent = String(count);
-              playBeep(660, 150);
+              playBeep(700, 180);
             } else if (count === 0) {
               dispEl.textContent = 'GO !';
               dispEl.classList.remove('text-orange-400');
               dispEl.classList.add('text-emerald-400');
-              playBeep(1046, 320);
+              playBeep(1120, 380);
             } else {
               clearInterval(wodCountdownInterval);
               wodCountdownInterval = null;
@@ -2525,7 +2856,7 @@
         startActualTimer();
       }
 
-      // --- FORCE (10–20 min, sauvegarde, historique, page dédiée) ---
+      // --- FORCE (10 à 20 min) ---
       function renderStrengthLiftsChips() {
         const container = document.getElementById('strengthLiftsChips');
         const clearBtn = document.getElementById('btnClearStrengthLifts');
@@ -2557,44 +2888,59 @@
         if (btn) btn.textContent = 'Lancer';
       }
 
-      function generateStrengthSession(isRegen = false) {
+      function buildStrengthBlock(lift, durationMin, style, count) {
+        const best1RM = getBest1RMForLift(lift);
+        const mins = Math.max(5, Math.round(durationMin / count));
+        let scheme = '5 × 3 reps';
+        let pct = 82;
+        let rest = 'Repos 2:00 – 2:30';
+
+        if (style === 'HEAVY') {
+          if (mins <= 10) { scheme = '4 × 3 reps'; pct = 82; rest = 'Repos 2:00'; }
+          else if (mins <= 15) { scheme = '5 × 3 reps'; pct = 85; rest = 'Repos 2:00 – 2:30'; }
+          else { scheme = '6 × 2 reps (montée progressive)'; pct = 88; rest = 'Repos 2:30 – 3:00'; }
+        } else if (style === 'VOLUME') {
+          if (mins <= 12) { scheme = '4 × 6 reps'; pct = 72; rest = 'Repos 1:30'; }
+          else { scheme = '5 × 5 reps'; pct = 75; rest = 'Repos 2:00'; }
+        } else {
+          scheme = `EMOM ${mins}' • 2 reps / min`;
+          pct = 75;
+          rest = 'Départ chaque minute';
+        }
+
+        const loadText = best1RM > 0
+          ? `${pct} % ≈ ${Math.round((best1RM * pct) / 100)} kg (1RM ${formatKg(best1RM)} kg)`
+          : `Cible ~${pct} % 1RM (RPE 8)`;
+
+        return { lift, mins, scheme, pct, rest, loadText };
+      }
+
+      function generateStrengthSession(avoidPrevious = false) {
         stopStrengthTimer();
         const duration = Math.min(20, Math.max(10, parseInt(strengthConfig.duration, 10) || 15));
         const style = strengthConfig.style || 'HEAVY';
-        const pickedLifts = strengthConfig.lifts.length > 0
-          ? [...strengthConfig.lifts].slice(0, 3)
-          : [shuffle(LIFTS)[0]];
+        let lifts = [...(strengthConfig.lifts || [])].slice(0, 3);
+        if (lifts.length === 0) {
+          const prevLift = avoidPrevious && currentStrength && currentStrength.blocks[0] ? currentStrength.blocks[0].lift : '';
+          const pool = LIFTS.filter(l => l !== prevLift);
+          lifts = [shuffle(pool.length ? pool : LIFTS)[0]];
+        }
 
-        const styleMeta = {
-          HEAVY: { label: 'Force Lourde', pctRange: [80, 88], repsOpts: ['3 reps', '2 reps', '3-2-2-1-1'], rest: '2:00 – 2:30' },
-          VOLUME: { label: 'Volume / Hypertrophie', pctRange: [70, 78], repsOpts: ['6 reps', '8 reps', '5 reps'], rest: '1:30' },
-          EMOM: { label: 'EMOM Technique', pctRange: [68, 76], repsOpts: ['2 reps / min', '3 reps / min', '1 rep lourde / min'], rest: 'Départ chaque min' }
-        }[style] || { label: 'Force', pctRange: [75, 85], repsOpts: ['5 reps'], rest: '2:00' };
-
-        const setsPerLift = pickedLifts.length === 1
-          ? (duration >= 16 ? 6 : 5)
-          : (pickedLifts.length === 2 ? (duration >= 16 ? 4 : 3) : 3);
-
-        const blocks = pickedLifts.map(lift => {
-          const pct = styleMeta.pctRange[0] + Math.floor(Math.random() * (styleMeta.pctRange[1] - styleMeta.pctRange[0] + 1));
-          const reps = shuffle(styleMeta.repsOpts)[0];
-          const best1RM = getBest1RMForLift(lift);
-          const targetKg = best1RM > 0 ? Math.round((best1RM * pct) / 100 / 2.5) * 2.5 : null;
-          return { lift, sets: setsPerLift, reps, pct, targetKg, best1RM, rest: styleMeta.rest };
-        });
-
+        const blocks = lifts.map(l => buildStrengthBlock(l, duration, style, lifts.length));
+        const styleLabel = style === 'HEAVY' ? 'Force lourde' : (style === 'VOLUME' ? 'Volume' : 'EMOM Technique');
         currentStrength = {
           duration,
-          styleLabel: styleMeta.label,
-          badge: `${styleMeta.label.toUpperCase()} • ${duration}'`,
-          title: pickedLifts.join(' + '),
-          subtitle: `${duration} min • ${pickedLifts.length} mouvement${pickedLifts.length > 1 ? 's' : ''} • Repos ${styleMeta.rest}`,
+          style,
+          badge: `FORCE • ${duration}' • ${styleLabel.toUpperCase()}`,
+          title: lifts.join(' + '),
+          subtitle: `${blocks.length} bloc${blocks.length > 1 ? 's' : ''} • Charges calculées sur tes 1RM enregistrés.`,
+          totalSeconds: duration * 60,
           blocks
         };
-        strengthSecondsLeft = duration * 60;
+        strengthSecondsLeft = currentStrength.totalSeconds;
         renderCurrentStrength();
         openStrengthActivePage();
-        showToast(isRegen ? 'Variante Force régénérée !' : 'Séance Force générée !', 'emerald');
+        showToast(avoidPrevious ? 'Nouvelle séance Force !' : 'Séance Force générée !', 'emerald');
       }
 
       function renderCurrentStrength() {
@@ -2609,20 +2955,17 @@
         list.innerHTML = '';
         currentStrength.blocks.forEach((b, idx) => {
           const card = document.createElement('div');
-          card.className = 'rounded-2xl bg-surface-900 border border-zinc-800 p-4';
-          const loadText = b.targetKg
-            ? `<span class="text-emerald-400 font-bold">${b.pct}% ≈ ${formatKg(b.targetKg)} kg</span> <span class="text-zinc-500">(1RM ${formatKg(b.best1RM)} kg)</span>`
-            : `<span class="text-orange-300 font-semibold">${b.pct}% 1RM</span> <span class="text-zinc-500">(encode ton PR pour le poids exact)</span>`;
+          card.className = 'rounded-2xl bg-surface-800/90 border border-zinc-700/80 p-3.5';
           card.innerHTML = `
             <div class="flex items-start justify-between gap-2 mb-1.5">
               <div>
-                <p class="text-[10px] font-bold uppercase tracking-wider text-orange-400">Bloc ${idx + 1}</p>
-                <h4 class="font-display text-lg uppercase text-white leading-tight">${b.lift}</h4>
+                <p class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">Bloc ${idx + 1} • ~${b.mins} min</p>
+                <h4 class="font-display text-lg uppercase text-white leading-tight break-words">${b.lift}</h4>
               </div>
-              <span class="px-2.5 py-1 rounded-xl bg-orange-500/15 border border-orange-500/30 font-display text-sm text-orange-300 shrink-0">${b.sets} × ${b.reps}</span>
+              <span class="px-2.5 py-1 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-300 font-display text-sm shrink-0">${b.scheme}</span>
             </div>
-            <p class="text-xs mt-1">${loadText}</p>
-            <p class="text-[11px] text-zinc-400 mt-1">Repos : ${b.rest}</p>
+            <p class="text-xs text-emerald-400 font-semibold break-words">${b.loadText}</p>
+            <p class="text-[11px] text-zinc-400 mt-1">${b.rest}</p>
           `;
           list.appendChild(card);
         });
@@ -2631,28 +2974,33 @@
       function toggleStrengthTimer() {
         if (!currentStrength) return;
         const btn = document.getElementById('btnStrengthStart');
-        const stateEl = document.getElementById('strengthTimerState');
-        const dispEl = document.getElementById('strengthTimerDisplay');
+        const disp = document.getElementById('strengthTimerDisplay');
+        const state = document.getElementById('strengthTimerState');
         if (strengthRunning) {
           stopStrengthTimer();
-          stateEl.textContent = 'En pause';
-          btn.textContent = 'Reprendre';
+          if (state) state.textContent = 'En pause';
+          if (btn) btn.textContent = 'Reprendre';
           return;
         }
-        if (strengthSecondsLeft <= 0) strengthSecondsLeft = currentStrength.duration * 60;
+        if (strengthSecondsLeft <= 0) strengthSecondsLeft = currentStrength.totalSeconds;
         getAudioContext();
-        strengthRunning = true;
         acquireWakeLock();
-        stateEl.textContent = 'En cours';
-        btn.textContent = 'Pause';
+        strengthRunning = true;
+        if (state) state.textContent = 'En cours';
+        if (btn) btn.textContent = 'Pause';
+        if (disp) disp.textContent = formatMMSS(strengthSecondsLeft);
+
         strengthTimerInterval = setInterval(() => {
           strengthSecondsLeft -= 1;
-          dispEl.textContent = formatMMSS(strengthSecondsLeft);
+          if (disp) disp.textContent = formatMMSS(strengthSecondsLeft);
+          if (currentStrength.style === 'EMOM' && strengthSecondsLeft > 0 && strengthSecondsLeft % 60 === 0) {
+            playBeep(920, 260);
+          }
           if (strengthSecondsLeft <= 0) {
             stopStrengthTimer();
-            playBeep(1046, 380);
-            stateEl.textContent = 'Terminé !';
-            btn.textContent = 'Relancer';
+            playBeep(1100, 480);
+            if (state) state.textContent = 'Terminé !';
+            if (btn) btn.textContent = 'Relancer';
             showToast('Séance Force terminée !', 'emerald');
           }
         }, 1000);
@@ -2660,17 +3008,13 @@
 
       function saveCurrentStrength() {
         if (!currentStrength) return;
-        const newSession = {
+        const item = {
           id: `str-${Date.now()}`,
           savedAt: getTodayISO(),
-          duration: currentStrength.duration,
-          styleLabel: currentStrength.styleLabel,
-          badge: currentStrength.badge,
-          title: currentStrength.title,
-          subtitle: currentStrength.subtitle,
+          ...currentStrength,
           blocks: currentStrength.blocks.map(b => ({ ...b }))
         };
-        appData.savedStrength.unshift(newSession);
+        appData.savedStrength.unshift(item);
         saveData();
         renderSavedStrength();
         showToast('Séance Force sauvegardée !', 'emerald');
@@ -2689,14 +3033,17 @@
         }
         items.forEach(s => {
           const row = document.createElement('div');
-          row.className = 'flex items-center justify-between gap-2 bg-surface-800/80 border border-zinc-800 rounded-2xl px-3.5 py-2.5';
+          row.className = 'bg-surface-800/80 border border-zinc-800 rounded-2xl p-3.5 space-y-2.5';
           row.innerHTML = `
-            <button type="button" data-detail-str="${s.id}" class="min-w-0 flex-1 text-left">
-              <p class="text-sm font-bold text-white truncate">${s.title} <span class="text-[11px] text-orange-400 font-semibold">${s.badge}</span></p>
-              <p class="text-[11px] text-zinc-400 truncate">${s.blocks.length} bloc${s.blocks.length > 1 ? 's' : ''} • ${formatDateFR(s.savedAt)} • Voir détails</p>
+            <button type="button" data-detail-str="${s.id}" class="w-full text-left block">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <p class="text-sm font-bold text-white break-words leading-snug">${s.title}</p>
+                <span class="px-2 py-0.5 rounded-md bg-orange-500/15 border border-orange-500/30 text-[10px] text-orange-400 font-bold uppercase tracking-wide">${s.badge}</span>
+              </div>
+              <p class="text-[11px] text-zinc-400 mt-1 break-words leading-snug">${s.blocks.length} bloc(s) • ${formatDateFR(s.savedAt)} • Toucher pour les détails</p>
             </button>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-replay-str="${s.id}" class="min-h-[36px] px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs font-bold text-emerald-300">Lancer</button>
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-zinc-700/50">
+              <button type="button" data-replay-str="${s.id}" class="flex-1 min-h-[36px] px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-bold text-emerald-300">Lancer</button>
               <button type="button" data-delete-str="${s.id}" class="min-w-[36px] min-h-[36px] rounded-xl bg-surface-900 border border-zinc-700/70 text-zinc-400 hover:text-red-400">✕</button>
             </div>
           `;
@@ -2715,11 +3062,14 @@
         }
         items.forEach(h => {
           const row = document.createElement('div');
-          row.className = 'flex items-center justify-between gap-2 bg-surface-800/80 border border-zinc-800 rounded-2xl px-3.5 py-2.5';
+          row.className = 'flex items-start justify-between gap-2.5 bg-surface-800/80 border border-zinc-800 rounded-2xl p-3.5';
           row.innerHTML = `
             <button type="button" data-detail-str-hist="${h.id}" class="min-w-0 flex-1 text-left">
-              <p class="text-sm font-bold text-white truncate">${h.title} ${h.score ? `<span class="text-emerald-400 font-semibold">• ${h.score}</span>` : ''}</p>
-              <p class="text-[11px] text-zinc-400 truncate">${formatDateFR(h.date)}${h.notes ? ` • ${h.notes}` : ''} • Voir détails</p>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <p class="text-sm font-bold text-white break-words leading-snug">${h.title}</p>
+                ${h.score ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-[11px] text-emerald-400 font-semibold">${h.score}</span>` : ''}
+              </div>
+              <p class="text-[11px] text-zinc-400 mt-1 break-words leading-snug">${formatDateFR(h.date)}${h.notes ? ` • ${h.notes}` : ''} • Voir détails</p>
             </button>
             <button type="button" data-delete-str-hist="${h.id}" class="min-w-[36px] min-h-[36px] rounded-xl bg-surface-900 border border-zinc-700/70 text-zinc-400 hover:text-red-400 shrink-0">✕</button>
           `;
@@ -2745,15 +3095,17 @@
       function safeRenderTab(tabId) {
         try {
           if (tabId === 'prs') renderPRs();
+          else if (tabId === 'skills') renderSkills();
+          else if (tabId === 'add') updateSheetSyncUI();
           else if (tabId === 'strength') {
             renderStrengthLiftsChips();
             renderSavedStrength();
             renderStrengthHistory();
-          } else if (tabId === 'skills') renderSkills();
-          else if (tabId === 'add') updateSheetSyncUI();
-          else if (tabId === 'wod') {
-            updateWodBanInfo();
+            paintSliderTrack(document.getElementById('strengthDuration'));
+          } else if (tabId === 'wod') {
+            updateSettingsUI();
             renderFocusSkillsChips();
+            syncDurationWithMoves();
             renderSavedWods();
             renderWodHistory();
           }
@@ -2777,7 +3129,7 @@
       }
 
       function triggerReset() {
-        openConfirm('Réinitialiser les données ?', 'Toutes vos modifications locales seront remplacées par les valeurs par défaut (vierges).', () => {
+        openConfirm('Réinitialiser les données ?', 'Toutes vos données locales (PR, Skills, WODs, Force) seront effacées.', () => {
           appData = getDefaultData();
           saveData();
           renderPRs();
@@ -2786,7 +3138,6 @@
           renderWodHistory();
           renderSavedStrength();
           renderStrengthHistory();
-          if (!document.getElementById('chartModal')?.classList.contains('hidden')) renderChartView();
           showToast('Données réinitialisées', 'emerald');
         });
       }
@@ -2795,21 +3146,31 @@
       function init() {
         try {
           loadSettings();
+          applyTheme(appSettings.theme);
           appData = loadData();
-          updateSheetSyncUI();
           updateSettingsUI();
+          updateSheetSyncUI();
 
           const inputLift = document.getElementById('inputLift');
           const chartLift = document.getElementById('chartLiftSelect');
           if (inputLift) inputLift.innerHTML = LIFTS.map(l => `<option value="${l}">${l}</option>`).join('');
           if (chartLift) chartLift.innerHTML = LIFTS.map(l => `<option value="${l}">${l}</option>`).join('');
+
           const inputDate = document.getElementById('inputDate');
           if (inputDate) inputDate.value = getTodayISO();
 
           // Navigation principale
-          document.getElementById('bottomNav')?.addEventListener('click', e => {
+          document.querySelector('.nav-bar')?.addEventListener('click', e => {
             const btn = e.target.closest('.nav-btn');
             if (btn && btn.dataset.tab) switchTab(btn.dataset.tab);
+          });
+
+          // Sous-onglets WOD & Force
+          document.querySelectorAll('.wod-sub-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchWodSubTab(btn.dataset.wodSub));
+          });
+          document.querySelectorAll('.str-sub-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchStrengthSubTab(btn.dataset.strSub));
           });
 
           // Paramètres (Rouage ⚙️)
@@ -2817,16 +3178,22 @@
             updateSettingsUI();
             document.getElementById('settingsModal')?.classList.remove('hidden');
           };
-          const closeSettings = () => document.getElementById('settingsModal')?.classList.add('hidden');
           document.getElementById('btnOpenSettings')?.addEventListener('click', openSettings);
           document.getElementById('wodModePill')?.addEventListener('click', openSettings);
-          document.getElementById('btnCloseSettings')?.addEventListener('click', closeSettings);
-          document.getElementById('settingsModal')?.addEventListener('click', e => {
-            if (e.target.id === 'settingsModal') closeSettings();
+          document.getElementById('btnCloseSettings')?.addEventListener('click', () => {
+            document.getElementById('settingsModal')?.classList.add('hidden');
+          });
+          document.querySelectorAll('.theme-swatch-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const key = btn.dataset.theme;
+              applyTheme(key);
+              saveSettings();
+              showToast(`Thème ${getCurrentTheme().label} activé`, 'emerald');
+            });
           });
           document.querySelectorAll('.unmastered-mode-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-              appSettings.unmasteredMode = btn.dataset.unmasteredMode || 'BAN';
+              appSettings.unmasteredMode = btn.dataset.unmasteredMode;
               saveSettings();
               showToast('Préférence enregistrée', 'emerald');
             });
@@ -2837,22 +3204,25 @@
           });
           document.getElementById('btnTestBeep')?.addEventListener('click', () => {
             getAudioContext();
-            const prev = appSettings.soundEnabled;
-            appSettings.soundEnabled = true;
-            playBeep(988, 260);
-            appSettings.soundEnabled = prev;
+            playBeep(960, 260);
           });
           document.getElementById('btnSettingsReset')?.addEventListener('click', () => {
-            closeSettings();
+            document.getElementById('settingsModal')?.classList.add('hidden');
             triggerReset();
           });
 
-          // Modale Graphiques depuis PRs
+          // Modale Détails
+          document.getElementById('btnCloseDetail')?.addEventListener('click', closeDetailModal);
+          document.getElementById('btnDetailOk')?.addEventListener('click', closeDetailModal);
+          document.getElementById('btnDetailLaunch')?.addEventListener('click', () => {
+            const fn = detailLaunchCallback;
+            closeDetailModal();
+            if (typeof fn === 'function') fn();
+          });
+
+          // PRs & Graphiques
           document.getElementById('btnOpenChartsFromPr')?.addEventListener('click', () => openChartModal(LIFTS[0]));
           document.getElementById('btnCloseChartModal')?.addEventListener('click', closeChartModal);
-          document.getElementById('chartModal')?.addEventListener('click', e => {
-            if (e.target.id === 'chartModal') closeChartModal();
-          });
           chartLift?.addEventListener('change', renderChartView);
           document.getElementById('btnGoAddFromChart')?.addEventListener('click', () => {
             if (inputLift && chartLift) inputLift.value = chartLift.value;
@@ -2860,7 +3230,6 @@
             switchTab('add');
           });
 
-          // Cartes PRs
           document.getElementById('prCardsContainer')?.addEventListener('click', e => {
             const btn = e.target.closest('button[data-action]');
             if (!btn) return;
@@ -2874,7 +3243,6 @@
             }
           });
 
-          // Historique PR (suppression)
           document.getElementById('historyList')?.addEventListener('click', e => {
             const btn = e.target.closest('button[data-delete-id]');
             if (!btn) return;
@@ -2888,7 +3256,7 @@
             });
           });
 
-          // Formulaire Ajouter PR + Aperçu 1RM
+          // Ajouter PR & Sync Google Sheets
           document.getElementById('inputWeight')?.addEventListener('input', updatePreview1RM);
           document.getElementById('inputReps')?.addEventListener('input', updatePreview1RM);
           document.querySelectorAll('.quick-rep').forEach(btn => {
@@ -2919,14 +3287,13 @@
             switchTab('prs');
           });
 
-          // Sync Google Sheets Globale
           document.getElementById('btnSaveSheetUrl')?.addEventListener('click', () => {
             const val = (document.getElementById('inputSheetUrl')?.value || '').trim();
             try {
               if (val) window.localStorage.setItem(SHEET_URL_KEY, val);
               else window.localStorage.removeItem(SHEET_URL_KEY);
               updateSheetSyncUI();
-              showToast(val ? 'URL Google Sheets enregistrée !' : 'Sync désactivée', val ? 'emerald' : 'orange');
+              showToast(val ? 'URL enregistrée !' : 'Sync désactivée', val ? 'emerald' : 'orange');
             } catch (_) {
               showToast('Impossible de sauvegarder l’URL', 'error');
             }
@@ -2934,33 +3301,7 @@
           document.getElementById('btnTestSheetUrl')?.addEventListener('click', testSheetConnection);
           document.getElementById('btnSyncAllSheet')?.addEventListener('click', sendAllPrsToSheet);
 
-          // Sous-onglets WOD & Force
-          document.getElementById('wodSubTabs')?.addEventListener('click', e => {
-            const btn = e.target.closest('button[data-wod-sub]');
-            if (btn) switchWodSubTab(btn.dataset.wodSub);
-          });
-          document.getElementById('strengthSubTabs')?.addEventListener('click', e => {
-            const btn = e.target.closest('button[data-str-sub]');
-            if (btn) switchStrengthSubTab(btn.dataset.strSub);
-          });
-
-          // Pages dédiées WOD & Force
-          document.getElementById('btnCloseWodPage')?.addEventListener('click', closeWodActivePage);
-          document.getElementById('btnCloseStrengthPage')?.addEventListener('click', closeStrengthActivePage);
-
-          // Modale Détails
-          document.getElementById('btnCloseDetail')?.addEventListener('click', closeDetailModal);
-          document.getElementById('btnDetailOk')?.addEventListener('click', closeDetailModal);
-          document.getElementById('detailModal')?.addEventListener('click', e => {
-            if (e.target.id === 'detailModal') closeDetailModal();
-          });
-          document.getElementById('btnDetailLaunch')?.addEventListener('click', () => {
-            const fn = detailLaunchCallback;
-            closeDetailModal();
-            if (typeof fn === 'function') fn();
-          });
-
-          // Options générateur WOD
+          // WOD : Générateur, Classiques & Page active
           document.querySelectorAll('.wod-opt-btn').forEach(btn => {
             btn.addEventListener('click', () => {
               wodConfig.format = btn.dataset.format;
@@ -3007,21 +3348,20 @@
             renderFocusSkillsChips();
           });
 
-          document.getElementById('btnGenerateWod')?.addEventListener('click', () => generateWod(false));
-          document.getElementById('btnRegenerateWod')?.addEventListener('click', () => generateWod(true));
-          document.getElementById('classicWodsRow')?.addEventListener('click', e => {
-            const btn = e.target.closest('button[data-classic-wod]');
-            if (btn) loadClassicWod(btn.dataset.classicWod);
+          document.querySelectorAll('button[data-classic-wod]').forEach(btn => {
+            btn.addEventListener('click', () => loadClassicWod(btn.dataset.classicWod));
           });
 
+          document.getElementById('btnGenerateWod')?.addEventListener('click', () => generateWod(false));
+          document.getElementById('btnRegenerateWod')?.addEventListener('click', () => generateWod(true));
+          document.getElementById('btnCloseWodPage')?.addEventListener('click', closeWodActivePage);
+          document.getElementById('btnWodSave')?.addEventListener('click', saveCurrentWod);
           document.getElementById('btnToggleWarmup')?.addEventListener('click', () => {
             const panel = document.getElementById('wodWarmupPanel');
             if (!panel) return;
             const isHidden = panel.classList.toggle('hidden');
-            const btn = document.getElementById('btnToggleWarmup');
-            if (btn) btn.textContent = isHidden ? "Voir l'échauffement recommandé" : "Masquer l'échauffement";
+            document.getElementById('btnToggleWarmup').textContent = isHidden ? "Voir l'échauffement recommandé" : "Masquer l'échauffement";
           });
-
           document.getElementById('btnWodStart')?.addEventListener('click', toggleWodTimer);
           document.getElementById('btnWodReset')?.addEventListener('click', () => {
             if (!currentWod) return;
@@ -3034,18 +3374,16 @@
           });
           document.getElementById('btnWodAddRound')?.addEventListener('click', () => {
             wodRounds += 1;
-            const el = document.getElementById('wodRoundCounter');
-            if (el) el.textContent = `Tour : ${wodRounds}`;
+            document.getElementById('wodRoundCounter').textContent = `Tour : ${wodRounds}`;
           });
-          document.getElementById('btnWodSave')?.addEventListener('click', saveCurrentWod);
           document.getElementById('btnWodFinish')?.addEventListener('click', () => {
             stopWodTimer();
             highlightActiveExercise(-1);
             const label = currentWod ? `${currentWod.title} (${currentWod.badge})` : 'WOD';
-            openWodLogModal(label);
+            openWodLogModal(label, currentWod ? currentWod.exercises : []);
           });
 
-          // Création manuelle WOD + Log WOD
+          // WOD : Mes WODs & Historique
           document.getElementById('btnOpenCustomWod')?.addEventListener('click', openCustomWodModal);
           document.getElementById('customWodCancel')?.addEventListener('click', closeCustomWodModal);
           document.getElementById('customWodForm')?.addEventListener('submit', e => {
@@ -3079,74 +3417,44 @@
             showToast('WOD personnalisé créé !', 'emerald');
           });
 
-          document.getElementById('btnOpenManualWodLog')?.addEventListener('click', () => openWodLogModal(''));
-          document.getElementById('wodLogCancel')?.addEventListener('click', closeWodLogModal);
-          document.getElementById('wodLogForm')?.addEventListener('submit', e => {
-            e.preventDefault();
-            const title = document.getElementById('wodLogTitle').value.trim();
-            const date = document.getElementById('wodLogDate').value || getTodayISO();
-            const score = document.getElementById('wodLogScore').value.trim();
-            const notes = document.getElementById('wodLogNotes').value.trim();
-            if (!title) return;
-            const exercises = currentWod && Array.isArray(currentWod.exercises)
-              ? currentWod.exercises.map(ex => ({ name: ex.name, reps: ex.reps, note: getRecommendedLoadLabel(ex) }))
-              : [];
-            appData.wodHistory.unshift({
-              id: `wh-${Date.now()}`,
-              title,
-              badge: currentWod?.badge || 'WOD',
-              date,
-              score,
-              notes,
-              exercises
-            });
-            saveData();
-            renderSavedWods();
-            renderWodHistory();
-            closeWodLogModal();
-            closeWodActivePage();
-            showToast('Séance WOD enregistrée !', 'emerald');
-          });
-
-          // Clics Mes WODs & Historique WOD
           document.getElementById('savedWodsList')?.addEventListener('click', e => {
+            const launchWod = w => {
+              stopWodTimer();
+              wodRounds = 1;
+              currentWod = { ...w, exercises: w.exercises.map(x => ({ ...x })) };
+              wodSecondsLeft = w.totalSeconds || 720;
+              wodSecondsElapsed = 0;
+              renderCurrentWod();
+              openWodActivePage();
+            };
+
             const detailBtn = e.target.closest('button[data-detail-wod]');
             if (detailBtn) {
               const found = appData.savedWods.find(w => w.id === detailBtn.dataset.detailWod);
               if (!found) return;
               const best = getBestScoreForWod(found);
               openDetailModal({
-                badge: found.badge || 'WOD',
+                badge: found.badge,
                 title: found.title,
                 meta: `Sauvegardé le ${formatDateFR(found.savedAt)}${found.subtitle ? ` • ${found.subtitle}` : ''}`,
                 extra: best && best.score ? `Meilleur / dernier score : ${best.score} (${formatDateFR(best.date)})` : '',
-                items: (found.exercises || []).map(ex => ({ title: ex.name, sub: getRecommendedLoadLabel(ex), right: ex.reps })),
-                onLaunch: () => {
-                  stopWodTimer();
-                  wodRounds = 1;
-                  currentWod = { ...found, exercises: found.exercises.map(x => ({ ...x })) };
-                  wodSecondsLeft = found.totalSeconds || 720;
-                  wodSecondsElapsed = 0;
-                  renderCurrentWod();
-                  openWodActivePage();
-                }
+                items: found.exercises.map(ex => ({
+                  title: ex.name,
+                  sub: getRecommendedLoadLabel(ex),
+                  right: found.format === 'TABATA' ? 'MAX' : ex.reps
+                })),
+                onLaunch: () => launchWod(found)
               });
               return;
             }
+
             const replayBtn = e.target.closest('button[data-replay-wod]');
             if (replayBtn) {
               const found = appData.savedWods.find(w => w.id === replayBtn.dataset.replayWod);
-              if (!found) return;
-              stopWodTimer();
-              wodRounds = 1;
-              currentWod = { ...found, exercises: found.exercises.map(x => ({ ...x })) };
-              wodSecondsLeft = found.totalSeconds || 720;
-              wodSecondsElapsed = 0;
-              renderCurrentWod();
-              openWodActivePage();
-              showToast('WOD chargé !');
+              if (found) launchWod(found);
               return;
             }
+
             const delBtn = e.target.closest('button[data-delete-wod]');
             if (delBtn) {
               appData.savedWods = appData.savedWods.filter(w => w.id !== delBtn.dataset.deleteWod);
@@ -3156,17 +3464,79 @@
             }
           });
 
+          document.getElementById('btnOpenManualWodLog')?.addEventListener('click', () => openWodLogModal('', []));
+          document.getElementById('wodLogCancel')?.addEventListener('click', closeWodLogModal);
+          document.getElementById('wodLogForm')?.addEventListener('submit', e => {
+            e.preventDefault();
+            const title = document.getElementById('wodLogTitle').value.trim();
+            const date = document.getElementById('wodLogDate').value || getTodayISO();
+            const score = document.getElementById('wodLogScore').value.trim();
+            const notes = document.getElementById('wodLogNotes').value.trim();
+            const rawExLines = (document.getElementById('wodLogExercises')?.value || '')
+              .split('\n')
+              .map(l => l.trim())
+              .filter(Boolean);
+            if (!title) return;
+
+            let exercises = [];
+            if (rawExLines.length > 0) {
+              exercises = rawExLines.map(parseCustomExerciseLine);
+            } else if (currentWod && Array.isArray(currentWod.exercises) && title.includes(currentWod.title)) {
+              exercises = currentWod.exercises.map(ex => ({ ...ex }));
+            }
+
+            appData.wodHistory.unshift({
+              id: `wh-${Date.now()}`,
+              title,
+              date,
+              score,
+              notes,
+              format: currentWod?.format || 'AMRAP',
+              totalSeconds: currentWod?.totalSeconds || 720,
+              badge: currentWod?.badge || '',
+              exercises
+            });
+            saveData();
+            renderSavedWods();
+            renderWodHistory();
+            closeWodLogModal();
+            showToast('Séance WOD enregistrée', 'emerald');
+          });
+
           document.getElementById('wodHistoryList')?.addEventListener('click', e => {
             const detailBtn = e.target.closest('button[data-detail-wod-hist]');
             if (detailBtn) {
               const h = appData.wodHistory.find(item => item.id === detailBtn.dataset.detailWodHist);
               if (!h) return;
+              const exList = resolveHistoryExercises(h);
               openDetailModal({
                 badge: h.badge || 'HISTORIQUE WOD',
                 title: h.title,
-                meta: `Réalisé le ${formatDateFR(h.date)}${h.notes ? ` • ${h.notes}` : ''}`,
-                extra: h.score ? `Score enregistré : ${h.score}` : '',
-                items: (h.exercises || []).map(ex => ({ title: ex.name, sub: ex.note || '', right: ex.reps || '' }))
+                meta: `Réalisé le ${formatDateFR(h.date)}`,
+                extra: [h.score ? `Score : ${h.score}` : '', h.notes ? `Notes : ${h.notes}` : ''].filter(Boolean).join(' • '),
+                items: exList.map(ex => ({
+                  title: ex.name,
+                  sub: getRecommendedLoadLabel(ex),
+                  right: ex.reps
+                })),
+                onLaunch: exList.length > 0 ? () => {
+                  stopWodTimer();
+                  wodRounds = 1;
+                  currentWod = {
+                    format: h.format || 'AMRAP',
+                    focusLabel: 'Historique',
+                    badge: h.badge || 'WOD',
+                    title: h.title,
+                    subtitle: `Relancé depuis l'historique (${formatDateFR(h.date)})`,
+                    totalSeconds: h.totalSeconds || 720,
+                    warmupItems: WOD_WARMUPS.FULL,
+                    exercises: exList.map(x => ({ ...x }))
+                  };
+                  wodSecondsLeft = currentWod.totalSeconds;
+                  wodSecondsElapsed = 0;
+                  renderCurrentWod();
+                  openWodActivePage();
+                } : null
               });
               return;
             }
@@ -3179,21 +3549,16 @@
             showToast('Entrée WOD supprimée');
           });
 
-          // Force : générateur, chrono, sauvegarde, historique
-          const strDur = document.getElementById('strengthDuration');
-          if (strDur) {
-            paintSliderTrack(strDur);
-            strDur.addEventListener('input', e => {
-              strengthConfig.duration = parseInt(e.target.value, 10) || 15;
-              const lbl = document.getElementById('strengthDurationLabel');
-              if (lbl) lbl.textContent = `${strengthConfig.duration} min`;
-              paintSliderTrack(strDur);
-            });
-          }
+          // FORCE : Générateur, Page active, Mes séances & Historique
+          document.getElementById('strengthDuration')?.addEventListener('input', e => {
+            strengthConfig.duration = parseInt(e.target.value, 10) || 15;
+            document.getElementById('strengthDurationLabel').textContent = `${strengthConfig.duration} min`;
+            paintSliderTrack(e.target);
+          });
 
           document.querySelectorAll('.strength-style-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-              strengthConfig.style = btn.dataset.strengthStyle || 'HEAVY';
+              strengthConfig.style = btn.dataset.strengthStyle;
               document.querySelectorAll('.strength-style-btn').forEach(b => {
                 const active = b === btn;
                 b.className = `strength-style-btn min-h-[42px] px-2 rounded-2xl border text-xs font-bold transition ${active ? 'bg-orange-500/15 border-orange-500 text-orange-300' : 'bg-surface-800 border-zinc-700/80 text-zinc-300'}`;
@@ -3206,9 +3571,15 @@
             if (!btn) return;
             const lift = btn.dataset.strengthLift;
             const idx = strengthConfig.lifts.indexOf(lift);
-            if (idx >= 0) strengthConfig.lifts.splice(idx, 1);
-            else if (strengthConfig.lifts.length < 3) strengthConfig.lifts.push(lift);
-            else showToast('Maximum 3 mouvements par séance Force', 'error');
+            if (idx >= 0) {
+              strengthConfig.lifts.splice(idx, 1);
+            } else {
+              if (strengthConfig.lifts.length >= 3) {
+                showToast('3 mouvements maximum par séance Force', 'error');
+                return;
+              }
+              strengthConfig.lifts.push(lift);
+            }
             renderStrengthLiftsChips();
           });
 
@@ -3219,30 +3590,72 @@
 
           document.getElementById('btnGenerateStrength')?.addEventListener('click', () => generateStrengthSession(false));
           document.getElementById('btnRegenerateStrength')?.addEventListener('click', () => generateStrengthSession(true));
+          document.getElementById('btnCloseStrengthPage')?.addEventListener('click', closeStrengthActivePage);
+          document.getElementById('btnStrengthSave')?.addEventListener('click', saveCurrentStrength);
           document.getElementById('btnStrengthStart')?.addEventListener('click', toggleStrengthTimer);
           document.getElementById('btnStrengthReset')?.addEventListener('click', () => {
             if (!currentStrength) return;
             stopStrengthTimer();
-            strengthSecondsLeft = currentStrength.duration * 60;
+            strengthSecondsLeft = currentStrength.totalSeconds;
             renderCurrentStrength();
           });
           document.querySelectorAll('.strength-rest-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-              const sec = parseInt(btn.dataset.strengthRest, 10) || 120;
               stopStrengthTimer();
-              strengthSecondsLeft = sec;
-              document.getElementById('strengthTimerDisplay').textContent = formatMMSS(sec);
+              strengthSecondsLeft = parseInt(btn.dataset.strengthRest, 10) || 120;
+              document.getElementById('strengthTimerDisplay').textContent = formatMMSS(strengthSecondsLeft);
               document.getElementById('strengthTimerState').textContent = 'Repos';
               toggleStrengthTimer();
             });
           });
-
-          document.getElementById('btnStrengthSave')?.addEventListener('click', saveCurrentStrength);
           document.getElementById('btnStrengthFinish')?.addEventListener('click', () => {
             stopStrengthTimer();
             const label = currentStrength ? `${currentStrength.title} (${currentStrength.badge})` : 'Séance Force';
             openStrengthLogModal(label);
           });
+
+          document.getElementById('savedStrengthList')?.addEventListener('click', e => {
+            const launchStr = s => {
+              stopStrengthTimer();
+              currentStrength = { ...s, blocks: s.blocks.map(b => ({ ...b })) };
+              strengthSecondsLeft = s.totalSeconds || 900;
+              renderCurrentStrength();
+              openStrengthActivePage();
+            };
+
+            const detailBtn = e.target.closest('button[data-detail-str]');
+            if (detailBtn) {
+              const found = appData.savedStrength.find(s => s.id === detailBtn.dataset.detailStr);
+              if (!found) return;
+              openDetailModal({
+                badge: found.badge,
+                title: found.title,
+                meta: `Sauvegardée le ${formatDateFR(found.savedAt)}`,
+                extra: found.subtitle || '',
+                items: found.blocks.map(b => ({
+                  title: b.lift,
+                  sub: `${b.loadText} • ${b.rest}`,
+                  right: b.scheme
+                })),
+                onLaunch: () => launchStr(found)
+              });
+              return;
+            }
+            const replayBtn = e.target.closest('button[data-replay-str]');
+            if (replayBtn) {
+              const found = appData.savedStrength.find(s => s.id === replayBtn.dataset.replayStr);
+              if (found) launchStr(found);
+              return;
+            }
+            const delBtn = e.target.closest('button[data-delete-str]');
+            if (delBtn) {
+              appData.savedStrength = appData.savedStrength.filter(s => s.id !== delBtn.dataset.deleteStr);
+              saveData();
+              renderSavedStrength();
+              showToast('Séance Force supprimée');
+            }
+          });
+
           document.getElementById('btnOpenManualStrengthLog')?.addEventListener('click', () => openStrengthLogModal(''));
           document.getElementById('strengthLogCancel')?.addEventListener('click', closeStrengthLogModal);
           document.getElementById('strengthLogForm')?.addEventListener('submit', e => {
@@ -3252,68 +3665,18 @@
             const score = document.getElementById('strengthLogScore').value.trim();
             const notes = document.getElementById('strengthLogNotes').value.trim();
             if (!title) return;
-            const blocks = currentStrength && Array.isArray(currentStrength.blocks)
-              ? currentStrength.blocks.map(b => ({ ...b }))
-              : [];
             appData.strengthHistory.unshift({
               id: `sh-${Date.now()}`,
               title,
-              badge: currentStrength?.badge || 'FORCE',
               date,
               score,
               notes,
-              blocks
+              blocks: currentStrength ? currentStrength.blocks.map(b => ({ ...b })) : []
             });
             saveData();
             renderStrengthHistory();
             closeStrengthLogModal();
-            closeStrengthActivePage();
-            showToast('Séance Force enregistrée !', 'emerald');
-          });
-
-          document.getElementById('savedStrengthList')?.addEventListener('click', e => {
-            const detailBtn = e.target.closest('button[data-detail-str]');
-            if (detailBtn) {
-              const found = appData.savedStrength.find(s => s.id === detailBtn.dataset.detailStr);
-              if (!found) return;
-              openDetailModal({
-                badge: found.badge || 'FORCE',
-                title: found.title,
-                meta: `Sauvegardée le ${formatDateFR(found.savedAt)} • ${found.duration} min`,
-                items: (found.blocks || []).map(b => ({
-                  title: b.lift,
-                  sub: `${b.targetKg ? `${b.pct}% ≈ ${formatKg(b.targetKg)} kg` : `${b.pct}% 1RM`} • Repos ${b.rest}`,
-                  right: `${b.sets}×${b.reps}`
-                })),
-                onLaunch: () => {
-                  stopStrengthTimer();
-                  currentStrength = { ...found, blocks: found.blocks.map(b => ({ ...b })) };
-                  strengthSecondsLeft = (found.duration || 15) * 60;
-                  renderCurrentStrength();
-                  openStrengthActivePage();
-                }
-              });
-              return;
-            }
-            const replayBtn = e.target.closest('button[data-replay-str]');
-            if (replayBtn) {
-              const found = appData.savedStrength.find(s => s.id === replayBtn.dataset.replayStr);
-              if (!found) return;
-              stopStrengthTimer();
-              currentStrength = { ...found, blocks: found.blocks.map(b => ({ ...b })) };
-              strengthSecondsLeft = (found.duration || 15) * 60;
-              renderCurrentStrength();
-              openStrengthActivePage();
-              showToast('Séance Force chargée !');
-              return;
-            }
-            const delBtn = e.target.closest('button[data-delete-str]');
-            if (delBtn) {
-              appData.savedStrength = appData.savedStrength.filter(s => s.id !== delBtn.dataset.deleteStr);
-              saveData();
-              renderSavedStrength();
-              showToast('Séance supprimée');
-            }
+            showToast('Séance Force enregistrée', 'emerald');
           });
 
           document.getElementById('strengthHistoryList')?.addEventListener('click', e => {
@@ -3322,14 +3685,14 @@
               const h = appData.strengthHistory.find(item => item.id === detailBtn.dataset.detailStrHist);
               if (!h) return;
               openDetailModal({
-                badge: h.badge || 'HISTORIQUE FORCE',
+                badge: 'HISTORIQUE FORCE',
                 title: h.title,
-                meta: `Réalisée le ${formatDateFR(h.date)}${h.notes ? ` • ${h.notes}` : ''}`,
-                extra: h.score ? `Résultat : ${h.score}` : '',
+                meta: `Réalisée le ${formatDateFR(h.date)}`,
+                extra: [h.score ? `Résultat : ${h.score}` : '', h.notes ? `Notes : ${h.notes}` : ''].filter(Boolean).join(' • '),
                 items: (h.blocks || []).map(b => ({
                   title: b.lift,
-                  sub: `${b.targetKg ? `${b.pct}% ≈ ${formatKg(b.targetKg)} kg` : `${b.pct}% 1RM`} • Repos ${b.rest}`,
-                  right: `${b.sets}×${b.reps}`
+                  sub: `${b.loadText} • ${b.rest}`,
+                  right: b.scheme
                 }))
               });
               return;
@@ -3342,16 +3705,16 @@
             showToast('Entrée Force supprimée');
           });
 
-          // Skills : 2 onglets + animation case
+          // SKILLS : 2 onglets + animation
           document.querySelectorAll('.skill-filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
               skillFilter = btn.dataset.skillFilter || 'TODO';
               document.querySelectorAll('.skill-filter-btn').forEach(b => {
                 const active = b === btn;
-                const isDoneTab = b.dataset.skillFilter === 'DONE';
+                const isTodo = b.dataset.skillFilter === 'TODO';
                 b.className = `skill-filter-btn min-h-[44px] rounded-2xl border text-xs font-bold uppercase tracking-wide transition flex items-center justify-center gap-1.5 ${
                   active
-                    ? (isDoneTab ? 'bg-emerald-500/15 border-emerald-500 text-emerald-300' : 'bg-orange-500/15 border-orange-500 text-orange-300')
+                    ? (isTodo ? 'bg-orange-500/15 border-orange-500 text-orange-300' : 'bg-emerald-500/15 border-emerald-500 text-emerald-300')
                     : 'bg-surface-900 border-zinc-800 text-zinc-400'
                 }`;
               });
@@ -3365,28 +3728,31 @@
             const sk = appData.skills.find(s => s.id === toggleBtn.dataset.toggleSkill);
             if (!sk) return;
 
-            const box = toggleBtn.querySelector('.skill-box');
             const row = toggleBtn.closest('div');
+            const box = toggleBtn.querySelector('.skill-box');
             const nextState = !sk.mastered;
             if (box) {
               box.classList.add('skill-check-pop');
               if (nextState) {
-                box.className = 'skill-box skill-check-pop w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 bg-emerald-500 border-emerald-400 text-zinc-950 font-bold text-xs';
+                box.classList.remove('bg-surface-800', 'border-zinc-700', 'text-transparent');
+                box.classList.add('bg-emerald-500', 'border-emerald-400', 'text-zinc-950', 'font-bold', 'text-xs');
               } else {
-                box.className = 'skill-box skill-check-pop w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 bg-surface-800 border-zinc-700 text-transparent';
+                box.classList.remove('bg-emerald-500', 'border-emerald-400', 'text-zinc-950');
+                box.classList.add('bg-surface-800', 'border-zinc-700', 'text-transparent');
               }
             }
-            setTimeout(() => { if (row) row.classList.add('skill-row-exit'); }, 120);
+            if (row) setTimeout(() => row.classList.add('skill-row-exit'), 140);
+
             setTimeout(() => {
               sk.mastered = nextState;
               saveData();
               renderSkills();
               renderPRs();
-              if (sk.mastered) showToast(`${sk.name} maîtrisé !`, 'emerald');
-            }, 340);
+              showToast(sk.mastered ? `${sk.name} → Maîtrisés` : `${sk.name} → Non maîtrisés`, sk.mastered ? 'emerald' : 'orange');
+            }, 360);
           });
 
-          // Confirmation modale
+          // Modale confirmation
           document.getElementById('confirmCancel')?.addEventListener('click', closeConfirm);
           document.getElementById('confirmOk')?.addEventListener('click', () => {
             const fn = confirmCallback;
@@ -3395,16 +3761,15 @@
           });
 
           setupPwa();
-          syncDurationWithMoves();
           safeRenderTab('prs');
-          renderSkills();
-          renderStrengthLiftsChips();
-          renderSavedStrength();
-          renderStrengthHistory();
-          updateWodBanInfo();
+          syncDurationWithMoves();
           renderFocusSkillsChips();
+          renderStrengthLiftsChips();
+          paintSliderTrack(document.getElementById('strengthDuration'));
           renderSavedWods();
           renderWodHistory();
+          renderSavedStrength();
+          renderStrengthHistory();
         } catch (err) {
           console.error('Erreur init CrossFit PR Tracker:', err);
         }
