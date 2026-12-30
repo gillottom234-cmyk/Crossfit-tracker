@@ -217,10 +217,11 @@
     <!-- ONGLET 2 : WOD -->
     <section id="view-wod" class="tab-view">
       <!-- Sous-onglets WOD -->
-      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-surface-900 border border-zinc-800/90 mb-4" id="wodSubTabs">
-        <button type="button" data-wod-sub="gen" class="wod-sub-btn min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide transition bg-orange-500/20 text-orange-300 border border-orange-500/40">Générer</button>
-        <button type="button" data-wod-sub="saved" class="wod-sub-btn min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide transition text-zinc-400 border border-transparent">Mes WODs</button>
-        <button type="button" data-wod-sub="history" class="wod-sub-btn min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide transition text-zinc-400 border border-transparent">Historique</button>
+      <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-surface-900 border border-zinc-800/90 mb-4" id="wodSubTabs">
+        <button type="button" data-wod-sub="gen" class="wod-sub-btn min-h-[38px] px-1 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wide transition bg-orange-500/20 text-orange-300 border border-orange-500/40">Générer</button>
+        <button type="button" data-wod-sub="hyrox" class="wod-sub-btn min-h-[38px] px-1 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wide transition text-zinc-400 border border-transparent">Hyrox</button>
+        <button type="button" data-wod-sub="saved" class="wod-sub-btn min-h-[38px] px-1 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wide transition text-zinc-400 border border-transparent">Mes WODs</button>
+        <button type="button" data-wod-sub="history" class="wod-sub-btn min-h-[38px] px-1 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wide transition text-zinc-400 border border-transparent">Historique</button>
       </div>
 
       <!-- Sous-vue 1 : Générateur WOD -->
@@ -321,6 +322,86 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Sous-vue Hyrox : Programme Prépa Hyrox -->
+      <div id="wod-sub-hyrox" class="wod-sub-view hidden">
+        <!-- Sélecteur de programme existant + bouton nouveau -->
+        <div id="hyroxProgramHeaderBar" class="hidden flex items-center justify-between gap-2 mb-3">
+          <select id="hyroxProgramSelect" class="flex-1 min-h-[42px] px-3.5 rounded-2xl bg-surface-900 border border-zinc-800 text-white text-xs font-bold focus:outline-none focus:border-orange-500"></select>
+          <button id="btnToggleNewHyroxForm" type="button" class="shrink-0 min-h-[42px] px-3.5 rounded-2xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/40 text-xs font-bold text-orange-300 active:scale-95 transition">+ Nouveau</button>
+        </div>
+
+        <!-- Formulaire création programme Hyrox -->
+        <div id="hyroxCreatorCard" class="bg-surface-900 border border-zinc-800/80 rounded-3xl p-5 mb-4">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h2 class="font-display text-xl uppercase tracking-wide text-white">Prépa Hyrox</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-400 text-[10px] font-bold uppercase tracking-wider">8 Stations • 8×1 km</span>
+          </div>
+          <p class="text-xs text-zinc-400 mb-4">Crée un bloc structuré (aérobie, compromised running, stations officielles et affûtage).</p>
+
+          <div class="mb-4">
+            <label for="hyroxProgramName" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Nom du programme <span class="text-zinc-500 normal-case font-normal">(optionnel)</span></label>
+            <input id="hyroxProgramName" type="text" placeholder="ex: Prépa Hyrox Paris" class="w-full min-h-[44px] px-3.5 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-orange-500" />
+          </div>
+
+          <div class="mb-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Catégorie (charges officielles)</p>
+            <div class="grid grid-cols-2 gap-2" id="hyroxDivisionGroup">
+              <button type="button" data-hyrox-div="OPEN_M" class="hyrox-div-btn min-h-[42px] px-2 rounded-2xl border text-xs font-bold transition bg-orange-500/15 border-orange-500 text-orange-300">Open Homme</button>
+              <button type="button" data-hyrox-div="OPEN_W" class="hyrox-div-btn min-h-[42px] px-2 rounded-2xl border text-xs font-bold transition bg-surface-800 border-zinc-700/80 text-zinc-300">Open Femme</button>
+              <button type="button" data-hyrox-div="PRO_M" class="hyrox-div-btn min-h-[42px] px-2 rounded-2xl border text-xs font-bold transition bg-surface-800 border-zinc-700/80 text-zinc-300">Pro Homme</button>
+              <button type="button" data-hyrox-div="PRO_W" class="hyrox-div-btn min-h-[42px] px-2 rounded-2xl border text-xs font-bold transition bg-surface-800 border-zinc-700/80 text-zinc-300">Pro Femme</button>
+              <button type="button" data-hyrox-div="DOUBLES" class="hyrox-div-btn col-span-2 min-h-[40px] px-2 rounded-2xl border text-xs font-bold transition bg-surface-800 border-zinc-700/80 text-zinc-300">Doubles (Relais stations • Open)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Durée</p>
+              <div class="grid grid-cols-3 gap-1.5" id="hyroxWeeksGroup">
+                <button type="button" data-hyrox-weeks="4" class="hyrox-weeks-btn min-h-[40px] rounded-xl border text-xs font-bold transition bg-surface-800 border-zinc-700/80 text-zinc-300">4s</button>
+                <button type="button" data-hyrox-weeks="8" class="hyrox-weeks-btn min-h-[40px] rounded-xl border text-xs font-bold transition bg-orange-500/15 border-orange-500 text-orange-300">8s</button>
+                <button type="button" data-hyrox-weeks="12" class="hyrox-weeks-btn min-h-[40px] rounded-xl border text-xs font-bold transition bg-surface-800 border-zinc-700/80 text-zinc-300">12s</button>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Fréquence / sem.</p>
+              <div class="grid grid-cols-3 gap-1.5" id="hyroxFreqGroup">
+                <button type="button" data-hyrox-freq="3" class="hyrox-freq-btn min-h-[40px] rounded-xl border text-xs font-bold transition bg-surface-800 border-zinc-700/80 text-zinc-300">3×</button>
+                <button type="button" data-hyrox-freq="4" class="hyrox-freq-btn min-h-[40px] rounded-xl border text-xs font-bold transition bg-orange-500/15 border-orange-500 text-orange-300">4×</button>
+                <button type="button" data-hyrox-freq="5" class="hyrox-freq-btn min-h-[40px] rounded-xl border text-xs font-bold transition bg-surface-800 border-zinc-700/80 text-zinc-300">5×</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Niveau</p>
+            <div class="grid grid-cols-3 gap-2" id="hyroxLevelGroup">
+              <button type="button" data-hyrox-level="BEGINNER" class="hyrox-level-btn min-h-[40px] px-1.5 rounded-2xl border text-[11px] font-bold transition bg-surface-800 border-zinc-700/80 text-zinc-300">Découverte</button>
+              <button type="button" data-hyrox-level="INTERMEDIATE" class="hyrox-level-btn min-h-[40px] px-1.5 rounded-2xl border text-[11px] font-bold transition bg-orange-500/15 border-orange-500 text-orange-300">Intermédiaire</button>
+              <button type="button" data-hyrox-level="COMPETITION" class="hyrox-level-btn min-h-[40px] px-1.5 rounded-2xl border text-[11px] font-bold transition bg-surface-800 border-zinc-700/80 text-zinc-300">Compétition</button>
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Stations à prioriser <span class="text-zinc-500 normal-case font-normal">(optionnel)</span></span>
+              <button id="btnClearHyroxFocus" type="button" class="hidden text-[11px] font-semibold text-orange-400 hover:text-orange-300">Effacer</button>
+            </div>
+            <div id="hyroxFocusChips" class="flex flex-wrap gap-1.5 p-2 rounded-2xl bg-surface-800/60 border border-zinc-800"></div>
+          </div>
+
+          <div class="flex gap-2">
+            <button id="btnCancelNewHyrox" type="button" class="hidden min-h-[50px] px-4 rounded-2xl bg-surface-800 border border-zinc-700 text-zinc-200 font-semibold text-xs uppercase active:scale-95 transition">Annuler</button>
+            <button id="btnGenerateHyroxProgram" type="button" class="flex-1 min-h-[50px] rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 font-bold text-sm uppercase tracking-wide shadow-lg shadow-orange-500/25 active:scale-[0.98] transition">
+              Générer le programme Hyrox
+            </button>
+          </div>
+        </div>
+
+        <!-- Vue suivi programme Hyrox actif -->
+        <div id="hyroxActiveProgramView" class="hidden space-y-3"></div>
       </div>
 
       <!-- Sous-vue 2 : Mes WODs sauvegardés -->
@@ -425,10 +506,11 @@
 
     <!-- ONGLET 4 : FORCE (10 à 20 min) -->
     <section id="view-strength" class="tab-view">
-      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-surface-900 border border-zinc-800/90 mb-4" id="strengthSubTabs">
-        <button type="button" data-str-sub="gen" class="str-sub-btn min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide transition bg-orange-500/20 text-orange-300 border border-orange-500/40">Générer</button>
-        <button type="button" data-str-sub="saved" class="str-sub-btn min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide transition text-zinc-400 border border-transparent">Mes séances</button>
-        <button type="button" data-str-sub="history" class="str-sub-btn min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide transition text-zinc-400 border border-transparent">Historique</button>
+      <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-surface-900 border border-zinc-800/90 mb-4" id="strengthSubTabs">
+        <button type="button" data-str-sub="gen" class="str-sub-btn min-h-[38px] px-1 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wide transition bg-orange-500/20 text-orange-300 border border-orange-500/40">Générer</button>
+        <button type="button" data-str-sub="program" class="str-sub-btn min-h-[38px] px-1 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wide transition text-zinc-400 border border-transparent">Programme</button>
+        <button type="button" data-str-sub="saved" class="str-sub-btn min-h-[38px] px-1 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wide transition text-zinc-400 border border-transparent">Séances</button>
+        <button type="button" data-str-sub="history" class="str-sub-btn min-h-[38px] px-1 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wide transition text-zinc-400 border border-transparent">Historique</button>
       </div>
 
       <!-- Sous-vue 1 : Générateur Force -->
@@ -475,6 +557,80 @@
             Générer la séance Force
           </button>
         </div>
+      </div>
+
+      <!-- Sous-vue Programme Force -->
+      <div id="str-sub-program" class="str-sub-view hidden">
+        <div id="strProgramHeaderBar" class="hidden flex items-center justify-between gap-2 mb-3">
+          <select id="strProgramSelect" class="flex-1 min-h-[42px] px-3.5 rounded-2xl bg-surface-900 border border-zinc-800 text-white text-xs font-bold focus:outline-none focus:border-orange-500"></select>
+          <button id="btnToggleNewStrProgram" type="button" class="shrink-0 min-h-[42px] px-3.5 rounded-2xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/40 text-xs font-bold text-orange-300 active:scale-95 transition">+ Nouveau</button>
+        </div>
+
+        <!-- Formulaire création programme Force -->
+        <div id="strProgramCreatorCard" class="bg-surface-900 border border-zinc-800/80 rounded-3xl p-5 mb-4">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h2 class="font-display text-xl uppercase tracking-wide text-white">Programme Force</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-400 text-[10px] font-bold uppercase tracking-wider">Prilepin • % 1RM</span>
+          </div>
+          <p class="text-xs text-zinc-400 mb-4">Choisis ton mouvement, ta fréquence et ta méthode. Les charges sont calculées automatiquement et adaptables à chaque séance.</p>
+
+          <div class="mb-4">
+            <label for="strProgLift" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Exercice principal</label>
+            <select id="strProgLift" class="w-full min-h-[46px] px-4 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm font-semibold focus:outline-none focus:border-orange-500"></select>
+            <p id="strProgLiftHint" class="text-[11px] text-emerald-400 mt-1.5"></p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div>
+              <label for="strProg1RM" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">1RM de référence (kg)</label>
+              <input id="strProg1RM" type="number" inputmode="decimal" step="0.5" min="10" max="500" placeholder="ex: 100" class="w-full min-h-[44px] px-3.5 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-base font-bold focus:outline-none focus:border-orange-500" />
+            </div>
+            <div>
+              <label for="strProgName" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Nom <span class="text-zinc-500 normal-case font-normal">(opt.)</span></label>
+              <input id="strProgName" type="text" placeholder="Cycle Squat..." class="w-full min-h-[44px] px-3.5 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-orange-500" />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Fréquence par semaine</p>
+            <div class="grid grid-cols-4 gap-2" id="strProgFreqGroup">
+              <button type="button" data-sp-freq="1" class="sp-freq-btn min-h-[42px] rounded-2xl border text-xs font-bold transition bg-surface-800 border-zinc-700/80 text-zinc-300">1×/sem</button>
+              <button type="button" data-sp-freq="2" class="sp-freq-btn min-h-[42px] rounded-2xl border text-xs font-bold transition bg-orange-500/15 border-orange-500 text-orange-300">2×/sem</button>
+              <button type="button" data-sp-freq="3" class="sp-freq-btn min-h-[42px] rounded-2xl border text-xs font-bold transition bg-surface-800 border-zinc-700/80 text-zinc-300">3×/sem</button>
+              <button type="button" data-sp-freq="4" class="sp-freq-btn min-h-[42px] rounded-2xl border text-xs font-bold transition bg-surface-800 border-zinc-700/80 text-zinc-300">4×/sem</button>
+            </div>
+            <p id="strProgFreqHint" class="text-[10px] text-zinc-400 mt-1.5"></p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-5">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Méthode</p>
+              <div class="grid grid-cols-1 gap-1.5" id="strProgModelGroup">
+                <button type="button" data-sp-model="PEAKING" class="sp-model-btn min-h-[38px] px-2.5 rounded-xl border text-[11px] font-bold text-left transition bg-orange-500/15 border-orange-500 text-orange-300">Force Max (Prilepin)</button>
+                <button type="button" data-sp-model="HYPERTROPHY" class="sp-model-btn min-h-[38px] px-2.5 rounded-xl border text-[11px] font-bold text-left transition bg-surface-800 border-zinc-700/80 text-zinc-300">Base &amp; Volume</button>
+                <button type="button" data-sp-model="WENDLER" class="sp-model-btn min-h-[38px] px-2.5 rounded-xl border text-[11px] font-bold text-left transition bg-surface-800 border-zinc-700/80 text-zinc-300">5/3/1 Progressif (TM 90%)</button>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Durée du cycle</p>
+              <div class="grid grid-cols-1 gap-1.5" id="strProgWeeksGroup">
+                <button type="button" data-sp-weeks="4" class="sp-weeks-btn min-h-[38px] px-2.5 rounded-xl border text-[11px] font-bold transition bg-surface-800 border-zinc-700/80 text-zinc-300">4 semaines (Flash)</button>
+                <button type="button" data-sp-weeks="6" class="sp-weeks-btn min-h-[38px] px-2.5 rounded-xl border text-[11px] font-bold transition bg-orange-500/15 border-orange-500 text-orange-300">6 semaines (Standard)</button>
+                <button type="button" data-sp-weeks="8" class="sp-weeks-btn min-h-[38px] px-2.5 rounded-xl border text-[11px] font-bold transition bg-surface-800 border-zinc-700/80 text-zinc-300">8 semaines (Complet)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button id="btnCancelNewStrProgram" type="button" class="hidden min-h-[50px] px-4 rounded-2xl bg-surface-800 border border-zinc-700 text-zinc-200 font-semibold text-xs uppercase active:scale-95 transition">Annuler</button>
+            <button id="btnGenerateStrProgram" type="button" class="flex-1 min-h-[50px] rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-zinc-950 font-bold text-sm uppercase tracking-wide shadow-lg shadow-orange-500/25 active:scale-[0.98] transition">
+              Générer le programme Force
+            </button>
+          </div>
+        </div>
+
+        <!-- Vue suivi programme Force actif -->
+        <div id="strActiveProgramView" class="hidden space-y-3"></div>
       </div>
 
       <!-- Sous-vue 2 : Mes séances Force -->
@@ -558,7 +714,12 @@
 
       <div class="mb-3">
         <span id="wodBadgeFormat" class="inline-block px-2.5 py-0.5 rounded-lg bg-orange-500/20 text-orange-300 text-[10px] font-bold uppercase tracking-wider mb-1">AMRAP 12'</span>
-        <h3 id="wodTitle" class="font-display text-2xl uppercase tracking-wide text-white leading-tight break-words">Full Body WOD</h3>
+        <div class="flex items-start justify-between gap-2">
+          <h3 id="wodTitle" class="font-display text-2xl uppercase tracking-wide text-white leading-tight break-words min-w-0 flex-1">Full Body WOD</h3>
+          <button id="btnRenameActiveWod" type="button" title="Renommer ce WOD" aria-label="Renommer ce WOD" class="w-8 h-8 rounded-xl bg-surface-900 hover:bg-orange-500/15 border border-zinc-700/80 text-zinc-400 hover:text-orange-300 flex items-center justify-center shrink-0 active:scale-95 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </button>
+        </div>
         <p id="wodSubtitle" class="text-xs text-zinc-400 mt-1 break-words leading-snug"></p>
       </div>
 
@@ -623,7 +784,12 @@
 
       <div class="mb-3">
         <span id="strengthBadge" class="inline-block px-2.5 py-0.5 rounded-lg bg-orange-500/20 text-orange-300 text-[10px] font-bold uppercase tracking-wider mb-1">FORCE • 15'</span>
-        <h3 id="strengthTitle" class="font-display text-2xl uppercase tracking-wide text-white leading-tight break-words">Séance Force</h3>
+        <div class="flex items-start justify-between gap-2">
+          <h3 id="strengthTitle" class="font-display text-2xl uppercase tracking-wide text-white leading-tight break-words min-w-0 flex-1">Séance Force</h3>
+          <button id="btnRenameActiveStrength" type="button" title="Renommer cette séance" aria-label="Renommer cette séance" class="w-8 h-8 rounded-xl bg-surface-900 hover:bg-orange-500/15 border border-zinc-700/80 text-zinc-400 hover:text-orange-300 flex items-center justify-center shrink-0 active:scale-95 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </button>
+        </div>
         <p id="strengthSubtitle" class="text-xs text-zinc-400 mt-1 break-words leading-snug"></p>
       </div>
 
@@ -644,6 +810,18 @@
 
       <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Blocs de la séance</h4>
       <div id="strengthBlocksList" class="space-y-3 mb-5"></div>
+
+      <!-- Validation rapide si lancée depuis un Programme Force -->
+      <div id="strengthProgActionBar" class="hidden mb-4 p-3.5 rounded-2xl bg-surface-900 border border-orange-500/35 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-orange-300">Suivi Programme</span>
+          <span id="strengthProgProposedLabel" class="text-xs font-bold text-emerald-400"></span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnStrengthProgValidateActive" type="button" class="min-h-[44px] px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs uppercase active:scale-95 transition">Valider charge</button>
+          <button id="btnStrengthProgAltActive" type="button" class="min-h-[44px] px-3 rounded-xl bg-surface-800 hover:bg-orange-500/15 border border-orange-500/40 text-orange-300 font-bold text-xs uppercase active:scale-95 transition">Autre charge</button>
+        </div>
+      </div>
 
       <button id="btnStrengthFinish" type="button" class="w-full min-h-[48px] rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs uppercase tracking-wide active:scale-95 transition">Terminer &amp; logger la séance</button>
     </div>
@@ -882,6 +1060,89 @@
     </div>
   </div>
 
+  <!-- Modale Renommer -->
+  <div id="renameModal" class="hidden fixed inset-0 z-[55] bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-surface-900 border border-zinc-700 rounded-3xl p-5 shadow-2xl">
+      <h3 id="renameModalTitle" class="font-display text-lg uppercase text-white mb-1">Renommer</h3>
+      <p id="renameModalSub" class="text-xs text-zinc-400 mb-4">Choisis un nouveau nom.</p>
+      <form id="renameForm" class="space-y-3">
+        <input id="renameInput" type="text" required maxlength="80" placeholder="Nouveau nom..." class="w-full min-h-[46px] px-3.5 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm font-medium focus:outline-none focus:border-orange-500" />
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button id="renameCancel" type="button" class="min-h-[46px] rounded-2xl bg-surface-800 border border-zinc-700 text-zinc-200 font-semibold text-sm active:scale-95 transition">Annuler</button>
+          <button type="submit" class="min-h-[46px] rounded-2xl bg-orange-500 hover:bg-orange-400 text-zinc-950 font-bold text-sm active:scale-95 transition">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale Charge Alternative (Programme Force) -->
+  <div id="strengthAltLoadModal" class="hidden fixed inset-0 z-[55] bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-sm max-h-[90vh] overflow-y-auto no-scrollbar bg-surface-900 border border-zinc-700 rounded-3xl p-5 shadow-2xl">
+      <h3 class="font-display text-lg uppercase text-white mb-0.5">Encoder la charge réalisée</h3>
+      <p id="altLoadMeta" class="text-xs text-zinc-400 mb-4"></p>
+      <form id="strengthAltLoadForm" class="space-y-3">
+        <div class="p-3 rounded-2xl bg-surface-950/80 border border-zinc-800 flex items-center justify-between">
+          <span class="text-[11px] uppercase tracking-wider font-semibold text-zinc-400">Charge proposée</span>
+          <span id="altLoadProposedBadge" class="font-display text-lg text-orange-400">-- kg</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="altLoadKg" class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1">Charge réelle (kg)</label>
+            <input id="altLoadKg" type="number" inputmode="decimal" step="0.5" min="1" max="500" required class="w-full min-h-[46px] px-3.5 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-base font-bold focus:outline-none focus:border-orange-500" />
+          </div>
+          <div>
+            <label for="altLoadReps" class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1">Reps / Séries</label>
+            <input id="altLoadReps" type="text" placeholder="ex: 5×3 ou 8 reps" class="w-full min-h-[46px] px-3 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm focus:outline-none focus:border-orange-500" />
+          </div>
+        </div>
+        <div>
+          <label for="altLoadNotes" class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1">Ressenti / Notes</label>
+          <input id="altLoadNotes" type="text" placeholder="ex: RPE 8, jambes lourdes..." class="w-full min-h-[44px] px-3.5 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm focus:outline-none focus:border-orange-500" />
+        </div>
+        <label id="altLoadRecalcWrap" class="flex items-start gap-2.5 p-3 rounded-2xl bg-surface-800/70 border border-zinc-800 cursor-pointer select-none">
+          <input id="altLoadRecalc" type="checkbox" class="w-4 h-4 mt-0.5 accent-orange-500 rounded shrink-0" />
+          <div class="text-xs leading-snug">
+            <p class="font-semibold text-zinc-200">Recalculer les prochaines séances</p>
+            <p id="altLoadRecalcPreview" class="text-[11px] text-zinc-400 mt-0.5">Ajuste le 1RM de travail selon cette séance.</p>
+          </div>
+        </label>
+        <label id="altLoadSavePrWrap" class="hidden flex items-start gap-2.5 p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 cursor-pointer select-none">
+          <input id="altLoadSavePr" type="checkbox" checked class="w-4 h-4 mt-0.5 accent-emerald-500 rounded shrink-0" />
+          <div class="text-xs leading-snug">
+            <p class="font-semibold text-emerald-300">Nouveau PR détecté !</p>
+            <p id="altLoadSavePrPreview" class="text-[11px] text-emerald-200/80 mt-0.5">Ajouter automatiquement dans mes PRs.</p>
+          </div>
+        </label>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button id="altLoadCancel" type="button" class="min-h-[46px] rounded-2xl bg-surface-800 border border-zinc-700 text-zinc-200 font-semibold text-sm active:scale-95 transition">Annuler</button>
+          <button type="submit" class="min-h-[46px] rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm active:scale-95 transition">Valider</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale Validation Séance Hyrox -->
+  <div id="hyroxSessionLogModal" class="hidden fixed inset-0 z-[55] bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-surface-900 border border-zinc-700 rounded-3xl p-5 shadow-2xl">
+      <h3 class="font-display text-lg uppercase text-white mb-0.5">Valider la séance Hyrox</h3>
+      <p id="hyroxLogMeta" class="text-xs text-zinc-400 mb-4"></p>
+      <form id="hyroxSessionLogForm" class="space-y-3">
+        <div>
+          <label for="hyroxLogScore" class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1">Chrono / Allure (optionnel)</label>
+          <input id="hyroxLogScore" type="text" placeholder="ex: 42:15 ou 4:45/km" class="w-full min-h-[44px] px-3.5 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm focus:outline-none focus:border-orange-500" />
+        </div>
+        <div>
+          <label for="hyroxLogNotes" class="block text-[11px] font-semibold uppercase text-zinc-400 mb-1">Sensations / Notes</label>
+          <input id="hyroxLogNotes" type="text" placeholder="ex: Transitions fluides, Sled lourd..." class="w-full min-h-[44px] px-3.5 rounded-2xl bg-surface-800 border border-zinc-700 text-white text-sm focus:outline-none focus:border-orange-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button id="hyroxLogCancel" type="button" class="min-h-[46px] rounded-2xl bg-surface-800 border border-zinc-700 text-zinc-200 font-semibold text-sm active:scale-95 transition">Annuler</button>
+          <button type="submit" class="min-h-[46px] rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm active:scale-95 transition">Marquer faite</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Navigation fixe -->
   <nav id="bottomNav" class="nav-bar fixed bottom-0 inset-x-0 z-30 bg-surface-950/95 backdrop-blur-lg border-t border-zinc-800/90 nav-safe">
     <div class="max-w-lg mx-auto grid grid-cols-5 gap-1 px-1.5 py-1.5">
@@ -1033,7 +1294,9 @@
           savedWods: [],
           wodHistory: [],
           savedStrength: [],
-          strengthHistory: []
+          strengthHistory: [],
+          hyroxPrograms: [],
+          strengthPrograms: []
         };
       }
 
@@ -1236,6 +1499,35 @@
       let strengthTimerInterval = null;
       let strengthSecondsLeft = 900;
       let strengthRunning = false;
+      let renameCallback = null;
+      let hyroxConfig = { division: 'OPEN_M', weeks: 8, freq: 4, level: 'INTERMEDIATE', focusStations: [] };
+      let activeHyroxProgramId = null;
+      let activeHyroxWeek = 1;
+      let showHyroxCreator = false;
+      let pendingHyroxLogCtx = null;
+      let strProgConfig = { lift: LIFTS[0], freq: 2, weeks: 6, model: 'PEAKING' };
+      let activeStrProgramId = null;
+      let activeStrWeek = 1;
+      let showStrProgCreator = false;
+      let pendingAltLoadCtx = null;
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function roundWeightKg(val) {
+        const n = Number(val) || 0;
+        if (n <= 0) return 0;
+        if (n < 20) return Math.max(2, Math.round(n * 2) / 2);
+        return Math.round(n / 2.5) * 2.5;
+      }
+
+      const RENAME_ICON_SVG = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
 
       function normalizeLabel(str) {
         return String(str || '')
@@ -1688,7 +1980,15 @@
           ? rawObj.strengthHistory.filter(h => h && typeof h.title === 'string')
           : [];
 
-        return { version: 5, prs, skills, savedWods, wodHistory, savedStrength, strengthHistory };
+        const hyroxPrograms = Array.isArray(rawObj.hyroxPrograms)
+          ? rawObj.hyroxPrograms.filter(p => p && typeof p.id === 'string' && typeof p.name === 'string' && Array.isArray(p.sessions))
+          : [];
+
+        const strengthPrograms = Array.isArray(rawObj.strengthPrograms)
+          ? rawObj.strengthPrograms.filter(p => p && typeof p.id === 'string' && typeof p.name === 'string' && Array.isArray(p.sessions))
+          : [];
+
+        return { version: 5, prs, skills, savedWods, wodHistory, savedStrength, strengthHistory, hyroxPrograms, strengthPrograms };
       }
 
       function loadData() {
@@ -1784,12 +2084,13 @@
         });
         document.querySelectorAll('.wod-sub-btn').forEach(btn => {
           const active = btn.dataset.wodSub === subId;
-          btn.className = `wod-sub-btn min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide transition ${
+          btn.className = `wod-sub-btn min-h-[38px] px-1 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wide transition ${
             active
               ? 'bg-orange-500/20 text-orange-300 border border-orange-500/40'
               : 'text-zinc-400 border border-transparent'
           }`;
         });
+        if (subId === 'hyrox') renderHyroxSection();
         if (subId === 'saved') renderSavedWods();
         if (subId === 'history') renderWodHistory();
       }
@@ -1800,12 +2101,13 @@
         });
         document.querySelectorAll('.str-sub-btn').forEach(btn => {
           const active = btn.dataset.strSub === subId;
-          btn.className = `str-sub-btn min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide transition ${
+          btn.className = `str-sub-btn min-h-[38px] px-1 rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-wide transition ${
             active
               ? 'bg-orange-500/20 text-orange-300 border border-orange-500/40'
               : 'text-zinc-400 border border-transparent'
           }`;
         });
+        if (subId === 'program') renderStrengthProgramSection();
         if (subId === 'saved') renderSavedStrength();
         if (subId === 'history') renderStrengthHistory();
       }
@@ -1870,6 +2172,24 @@
       function closeConfirm() {
         document.getElementById('confirmModal')?.classList.add('hidden');
         confirmCallback = null;
+      }
+
+      // --- Modale Renommer ---
+      function openRenameModal({ title = 'Renommer', sub = 'Choisis un nouveau nom.', currentValue = '', onSave }) {
+        const modal = document.getElementById('renameModal');
+        const input = document.getElementById('renameInput');
+        if (!modal || !input) return;
+        document.getElementById('renameModalTitle').textContent = title;
+        document.getElementById('renameModalSub').textContent = sub;
+        input.value = currentValue || '';
+        renameCallback = typeof onSave === 'function' ? onSave : null;
+        modal.classList.remove('hidden');
+        setTimeout(() => { input.focus(); input.select(); }, 40);
+      }
+
+      function closeRenameModal() {
+        document.getElementById('renameModal')?.classList.add('hidden');
+        renameCallback = null;
       }
 
       // --- PRs & Graphiques ---
@@ -2153,6 +2473,7 @@
           warmupItems: Array.isArray(currentWod.warmupItems) ? [...currentWod.warmupItems] : WOD_WARMUPS.FULL,
           exercises: currentWod.exercises.map(ex => ({ ...ex }))
         };
+        currentWod.savedId = newWod.id;
         appData.savedWods.unshift(newWod);
         saveData();
         renderSavedWods();
@@ -2198,14 +2519,15 @@
           row.innerHTML = `
             <button type="button" data-detail-wod="${w.id}" class="w-full text-left block">
               <div class="flex flex-wrap items-center gap-1.5">
-                <p class="text-sm font-bold text-white break-words leading-snug">${w.title}</p>
-                <span class="px-2 py-0.5 rounded-md bg-orange-500/15 border border-orange-500/30 text-[10px] text-orange-400 font-bold uppercase tracking-wide">${w.badge}</span>
+                <p class="text-sm font-bold text-white break-words leading-snug">${escapeHtml(w.title)}</p>
+                <span class="px-2 py-0.5 rounded-md bg-orange-500/15 border border-orange-500/30 text-[10px] text-orange-400 font-bold uppercase tracking-wide">${escapeHtml(w.badge)}</span>
               </div>
               <p class="text-[11px] text-zinc-400 mt-1 break-words leading-snug">${w.exercises.length} exercices • ${formatDateFR(w.savedAt)} • Toucher pour les détails</p>
               ${bestHtml}
             </button>
             <div class="flex items-center justify-end gap-2 pt-2 border-t border-zinc-700/50">
               <button type="button" data-replay-wod="${w.id}" class="flex-1 min-h-[36px] px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-bold text-emerald-300">Lancer</button>
+              <button type="button" data-rename-wod="${w.id}" title="Renommer ce WOD" aria-label="Renommer ce WOD" class="min-w-[36px] min-h-[36px] rounded-xl bg-surface-900 border border-zinc-700/70 text-zinc-300 hover:text-orange-400 flex items-center justify-center active:scale-95 transition">${RENAME_ICON_SVG}</button>
               <button type="button" data-delete-wod="${w.id}" class="min-w-[36px] min-h-[36px] rounded-xl bg-surface-900 border border-zinc-700/70 text-zinc-400 hover:text-red-400">✕</button>
             </div>
           `;
@@ -2253,13 +2575,16 @@
           row.innerHTML = `
             <button type="button" data-detail-wod-hist="${h.id}" class="min-w-0 flex-1 text-left">
               <div class="flex flex-wrap items-center gap-1.5">
-                <p class="text-sm font-bold text-white break-words leading-snug">${h.title}</p>
-                ${h.score ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-[11px] text-emerald-400 font-semibold">${h.score}</span>` : ''}
+                <p class="text-sm font-bold text-white break-words leading-snug">${escapeHtml(h.title)}</p>
+                ${h.score ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-[11px] text-emerald-400 font-semibold">${escapeHtml(h.score)}</span>` : ''}
               </div>
               ${movesSummary}
-              <p class="text-[11px] text-zinc-400 mt-1 break-words leading-snug">${formatDateFR(h.date)}${h.notes ? ` • ${h.notes}` : ''} • Voir détails</p>
+              <p class="text-[11px] text-zinc-400 mt-1 break-words leading-snug">${formatDateFR(h.date)}${h.notes ? ` • ${escapeHtml(h.notes)}` : ''} • Voir détails</p>
             </button>
-            <button type="button" data-delete-wod-hist="${h.id}" class="min-w-[36px] min-h-[36px] rounded-xl bg-surface-900 border border-zinc-700/70 text-zinc-400 hover:text-red-400 shrink-0">✕</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-rename-wod-hist="${h.id}" title="Renommer" aria-label="Renommer" class="min-w-[36px] min-h-[36px] rounded-xl bg-surface-900 border border-zinc-700/70 text-zinc-300 hover:text-orange-400 flex items-center justify-center active:scale-95 transition">${RENAME_ICON_SVG}</button>
+              <button type="button" data-delete-wod-hist="${h.id}" class="min-w-[36px] min-h-[36px] rounded-xl bg-surface-900 border border-zinc-700/70 text-zinc-400 hover:text-red-400 shrink-0">✕</button>
+            </div>
           `;
           list.appendChild(row);
         });
@@ -2960,15 +3285,41 @@
             <div class="flex items-start justify-between gap-2 mb-1.5">
               <div>
                 <p class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">Bloc ${idx + 1} • ~${b.mins} min</p>
-                <h4 class="font-display text-lg uppercase text-white leading-tight break-words">${b.lift}</h4>
+                <h4 class="font-display text-lg uppercase text-white leading-tight break-words">${escapeHtml(b.lift)}</h4>
               </div>
-              <span class="px-2.5 py-1 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-300 font-display text-sm shrink-0">${b.scheme}</span>
+              <span class="px-2.5 py-1 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-300 font-display text-sm shrink-0">${escapeHtml(b.scheme)}</span>
             </div>
-            <p class="text-xs text-emerald-400 font-semibold break-words">${b.loadText}</p>
-            <p class="text-[11px] text-zinc-400 mt-1">${b.rest}</p>
+            <p class="text-xs text-emerald-400 font-semibold break-words">${escapeHtml(b.loadText)}</p>
+            <p class="text-[11px] text-zinc-400 mt-1">${escapeHtml(b.rest)}</p>
           `;
           list.appendChild(card);
         });
+
+        const progBar = document.getElementById('strengthProgActionBar');
+        const progLbl = document.getElementById('strengthProgProposedLabel');
+        const progValBtn = document.getElementById('btnStrengthProgValidateActive');
+        document.getElementById('btnRegenerateStrength')?.classList.toggle('hidden', Boolean(currentStrength.programContext));
+        if (progBar) {
+          const ctx = currentStrength.programContext;
+          const prog = ctx ? (appData.strengthPrograms || []).find(p => p.id === ctx.programId) : null;
+          const sess = prog ? prog.sessions.find(s => s.id === ctx.sessionId) : null;
+          if (prog && sess) {
+            const propKg = getSessionProposedKg(prog, sess);
+            progBar.classList.remove('hidden');
+            if (sess.status === 'validated') {
+              if (progLbl) progLbl.textContent = `Validée : ${formatKg(sess.actualKg)} kg`;
+              if (progValBtn) progValBtn.textContent = `✓ Validée (${formatKg(sess.actualKg)} kg)`;
+            } else if (sess.status === 'alternative') {
+              if (progLbl) progLbl.textContent = `Alt. : ${formatKg(sess.actualKg)} kg (proposé ${formatKg(propKg)} kg)`;
+              if (progValBtn) progValBtn.textContent = `Valider ${formatKg(propKg)} kg`;
+            } else {
+              if (progLbl) progLbl.textContent = `Proposé : ${formatKg(propKg)} kg`;
+              if (progValBtn) progValBtn.textContent = `✓ Valider ${formatKg(propKg)} kg`;
+            }
+          } else {
+            progBar.classList.add('hidden');
+          }
+        }
       }
 
       function toggleStrengthTimer() {
@@ -3014,6 +3365,7 @@
           ...currentStrength,
           blocks: currentStrength.blocks.map(b => ({ ...b }))
         };
+        currentStrength.savedId = item.id;
         appData.savedStrength.unshift(item);
         saveData();
         renderSavedStrength();
@@ -3037,13 +3389,14 @@
           row.innerHTML = `
             <button type="button" data-detail-str="${s.id}" class="w-full text-left block">
               <div class="flex flex-wrap items-center gap-1.5">
-                <p class="text-sm font-bold text-white break-words leading-snug">${s.title}</p>
-                <span class="px-2 py-0.5 rounded-md bg-orange-500/15 border border-orange-500/30 text-[10px] text-orange-400 font-bold uppercase tracking-wide">${s.badge}</span>
+                <p class="text-sm font-bold text-white break-words leading-snug">${escapeHtml(s.title)}</p>
+                <span class="px-2 py-0.5 rounded-md bg-orange-500/15 border border-orange-500/30 text-[10px] text-orange-400 font-bold uppercase tracking-wide">${escapeHtml(s.badge)}</span>
               </div>
               <p class="text-[11px] text-zinc-400 mt-1 break-words leading-snug">${s.blocks.length} bloc(s) • ${formatDateFR(s.savedAt)} • Toucher pour les détails</p>
             </button>
             <div class="flex items-center justify-end gap-2 pt-2 border-t border-zinc-700/50">
               <button type="button" data-replay-str="${s.id}" class="flex-1 min-h-[36px] px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-bold text-emerald-300">Lancer</button>
+              <button type="button" data-rename-str="${s.id}" title="Renommer cette séance" aria-label="Renommer cette séance" class="min-w-[36px] min-h-[36px] rounded-xl bg-surface-900 border border-zinc-700/70 text-zinc-300 hover:text-orange-400 flex items-center justify-center active:scale-95 transition">${RENAME_ICON_SVG}</button>
               <button type="button" data-delete-str="${s.id}" class="min-w-[36px] min-h-[36px] rounded-xl bg-surface-900 border border-zinc-700/70 text-zinc-400 hover:text-red-400">✕</button>
             </div>
           `;
@@ -3066,12 +3419,15 @@
           row.innerHTML = `
             <button type="button" data-detail-str-hist="${h.id}" class="min-w-0 flex-1 text-left">
               <div class="flex flex-wrap items-center gap-1.5">
-                <p class="text-sm font-bold text-white break-words leading-snug">${h.title}</p>
-                ${h.score ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-[11px] text-emerald-400 font-semibold">${h.score}</span>` : ''}
+                <p class="text-sm font-bold text-white break-words leading-snug">${escapeHtml(h.title)}</p>
+                ${h.score ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-[11px] text-emerald-400 font-semibold">${escapeHtml(h.score)}</span>` : ''}
               </div>
-              <p class="text-[11px] text-zinc-400 mt-1 break-words leading-snug">${formatDateFR(h.date)}${h.notes ? ` • ${h.notes}` : ''} • Voir détails</p>
+              <p class="text-[11px] text-zinc-400 mt-1 break-words leading-snug">${formatDateFR(h.date)}${h.notes ? ` • ${escapeHtml(h.notes)}` : ''} • Voir détails</p>
             </button>
-            <button type="button" data-delete-str-hist="${h.id}" class="min-w-[36px] min-h-[36px] rounded-xl bg-surface-900 border border-zinc-700/70 text-zinc-400 hover:text-red-400 shrink-0">✕</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-rename-str-hist="${h.id}" title="Renommer" aria-label="Renommer" class="min-w-[36px] min-h-[36px] rounded-xl bg-surface-900 border border-zinc-700/70 text-zinc-300 hover:text-orange-400 flex items-center justify-center active:scale-95 transition">${RENAME_ICON_SVG}</button>
+              <button type="button" data-delete-str-hist="${h.id}" class="min-w-[36px] min-h-[36px] rounded-xl bg-surface-900 border border-zinc-700/70 text-zinc-400 hover:text-red-400 shrink-0">✕</button>
+            </div>
           `;
           list.appendChild(row);
         });
@@ -3091,6 +3447,1580 @@
         document.getElementById('strengthLogModal')?.classList.add('hidden');
       }
 
+      // ============================================================
+      // PROGRAMME PRÉPA HYROX
+      // ============================================================
+      const HYROX_DIVISIONS = {
+        OPEN_M: {
+          label: 'Open Homme',
+          short: 'Open H',
+          sledPushKg: 152,
+          sledPullKg: 103,
+          farmerKg: '2×24 kg',
+          sandbagKg: 20,
+          wbKg: '6 kg (3.00 m)',
+          standards: [
+            '1. SkiErg : 1000 m',
+            '2. Sled Push : 50 m @ 152 kg (traîneau inclus)',
+            '3. Sled Pull : 50 m @ 103 kg (traîneau inclus)',
+            '4. Burpee Broad Jumps : 80 m',
+            '5. RowErg : 1000 m',
+            '6. Farmers Carry : 200 m @ 2×24 kg',
+            '7. Sandbag Lunges : 100 m @ 20 kg',
+            '8. Wall Balls : 100 reps @ 6 kg (cible 3.00 m)'
+          ]
+        },
+        OPEN_W: {
+          label: 'Open Femme',
+          short: 'Open F',
+          sledPushKg: 102,
+          sledPullKg: 78,
+          farmerKg: '2×16 kg',
+          sandbagKg: 10,
+          wbKg: '4 kg (2.70 m)',
+          standards: [
+            '1. SkiErg : 1000 m',
+            '2. Sled Push : 50 m @ 102 kg (traîneau inclus)',
+            '3. Sled Pull : 50 m @ 78 kg (traîneau inclus)',
+            '4. Burpee Broad Jumps : 80 m',
+            '5. RowErg : 1000 m',
+            '6. Farmers Carry : 200 m @ 2×16 kg',
+            '7. Sandbag Lunges : 100 m @ 10 kg',
+            '8. Wall Balls : 100 reps @ 4 kg (cible 2.70 m)'
+          ]
+        },
+        PRO_M: {
+          label: 'Pro Homme',
+          short: 'Pro H',
+          sledPushKg: 202,
+          sledPullKg: 153,
+          farmerKg: '2×32 kg',
+          sandbagKg: 30,
+          wbKg: '9 kg (3.00 m)',
+          standards: [
+            '1. SkiErg : 1000 m',
+            '2. Sled Push : 50 m @ 202 kg (traîneau inclus)',
+            '3. Sled Pull : 50 m @ 153 kg (traîneau inclus)',
+            '4. Burpee Broad Jumps : 80 m',
+            '5. RowErg : 1000 m',
+            '6. Farmers Carry : 200 m @ 2×32 kg',
+            '7. Sandbag Lunges : 100 m @ 30 kg',
+            '8. Wall Balls : 100 reps @ 9 kg (cible 3.00 m)'
+          ]
+        },
+        PRO_W: {
+          label: 'Pro Femme',
+          short: 'Pro F',
+          sledPushKg: 152,
+          sledPullKg: 103,
+          farmerKg: '2×24 kg',
+          sandbagKg: 20,
+          wbKg: '6 kg (2.70 m)',
+          standards: [
+            '1. SkiErg : 1000 m',
+            '2. Sled Push : 50 m @ 152 kg (traîneau inclus)',
+            '3. Sled Pull : 50 m @ 103 kg (traîneau inclus)',
+            '4. Burpee Broad Jumps : 80 m',
+            '5. RowErg : 1000 m',
+            '6. Farmers Carry : 200 m @ 2×24 kg',
+            '7. Sandbag Lunges : 100 m @ 20 kg',
+            '8. Wall Balls : 100 reps @ 6 kg (cible 2.70 m)'
+          ]
+        },
+        DOUBLES: {
+          label: 'Doubles (Open)',
+          short: 'Doubles',
+          sledPushKg: 152,
+          sledPullKg: 103,
+          farmerKg: '2×24 / 16 kg',
+          sandbagKg: 20,
+          wbKg: '6 / 4 kg',
+          standards: [
+            'Course : 8×1 km courus ensemble',
+            'Stations partagées en relais libre à 2 :',
+            '1. SkiErg 1000 m • 2. Sled Push 50 m (152/102 kg)',
+            '3. Sled Pull 50 m (103/78 kg) • 4. BBJ 80 m',
+            '5. RowErg 1000 m • 6. Farmers 200 m (2×24/16 kg)',
+            '7. Sandbag Lunges 100 m (20/10 kg) • 8. Wall Balls 100 reps'
+          ]
+        }
+      };
+
+      const HYROX_STATIONS_LIST = [
+        'SkiErg',
+        'Sled Push',
+        'Sled Pull',
+        'Burpee Broad Jumps',
+        'Row',
+        'Farmers Carry',
+        'Sandbag Lunges',
+        'Wall Balls',
+        'Course (Running)'
+      ];
+
+      function renderHyroxFocusChips() {
+        const container = document.getElementById('hyroxFocusChips');
+        const clearBtn = document.getElementById('btnClearHyroxFocus');
+        if (!container) return;
+        const selected = hyroxConfig.focusStations || [];
+        if (clearBtn) clearBtn.classList.toggle('hidden', selected.length === 0);
+        container.innerHTML = '';
+        HYROX_STATIONS_LIST.forEach(st => {
+          const active = selected.includes(st);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.hyroxStation = st;
+          btn.className = `px-2.5 py-1 rounded-xl border text-[11px] font-semibold transition active:scale-95 ${
+            active
+              ? 'bg-orange-500/20 border-orange-500 text-orange-300'
+              : 'bg-surface-900 border-zinc-700/80 text-zinc-400 hover:text-zinc-200'
+          }`;
+          btn.textContent = active ? `★ ${st}` : st;
+          container.appendChild(btn);
+        });
+      }
+
+      function buildHyroxFocusDrill(station, div, phaseScale) {
+        const pushKg = Math.round((div.sledPushKg * phaseScale) / 5) * 5;
+        const pullKg = Math.round((div.sledPullKg * phaseScale) / 5) * 5;
+        switch (station) {
+          case 'SkiErg':
+            return { name: 'SkiErg Intervalles', reps: '4 × 500 m', note: 'Allure course -3s/500m • récup 90s' };
+          case 'Sled Push':
+            return { name: 'Sled Push Spécifique', reps: '6 × 25 m', note: `~${pushKg} kg • bras verrouillés, pas courts` };
+          case 'Sled Pull':
+            return { name: 'Sled Pull Spécifique', reps: '6 × 25 m', note: `~${pullKg} kg • recule dynamique + tirage dos` };
+          case 'Burpee Broad Jumps':
+            return { name: 'Burpee Broad Jumps', reps: '4 × 20 m', note: 'Step-up efficace, rythme régulier sans pause' };
+          case 'Row':
+            return { name: 'RowErg Pacing', reps: '4 × 500 m', note: 'Cadence 24-26 spm • récup 75s' };
+          case 'Farmers Carry':
+            return { name: 'Farmers Carry Grip', reps: '4 × 50 m', note: `${div.farmerKg} • épaules basses, pas rapides` };
+          case 'Sandbag Lunges':
+            return { name: 'Sandbag Lunges', reps: '4 × 25 m', note: `${div.sandbagKg} kg • genou contrôlé, respiration calée` };
+          case 'Wall Balls':
+            return { name: 'Wall Balls Séries', reps: '5 × 20 reps', note: `${div.wbKg} • récup 45s, viser unbroken` };
+          default:
+            return { name: 'Course Seuil (Tempo)', reps: '4 × 800 m', note: 'Allure 10 km • récup 90s trot' };
+        }
+      }
+
+      function generateHyroxProgramData({ name, division, weeks, freq, level, focusStations }) {
+        const div = HYROX_DIVISIONS[division] || HYROX_DIVISIONS.OPEN_M;
+        const levelMult = level === 'BEGINNER' ? 0.8 : (level === 'COMPETITION' ? 1.05 : 0.92);
+        const levelLabel = level === 'BEGINNER' ? 'Découverte' : (level === 'COMPETITION' ? 'Compétition' : 'Intermédiaire');
+        const sessions = [];
+        const focusList = Array.isArray(focusStations) ? focusStations : [];
+
+        for (let w = 1; w <= weeks; w++) {
+          let phase = 'BUILD';
+          let phaseLabel = 'Compromised Run & Force';
+          let phaseScale = 0.95;
+          if (w === weeks) {
+            phase = 'TAPER';
+            phaseLabel = 'Affûtage & Race Readiness';
+            phaseScale = 0.85;
+          } else if ((weeks >= 8 && w >= weeks - 2) || (weeks === 4 && w === 3)) {
+            phase = 'RACE_SIM';
+            phaseLabel = 'Spécifique & Simulations';
+            phaseScale = 1.0;
+          } else if (w <= Math.ceil(weeks * 0.35)) {
+            phase = 'BASE';
+            phaseLabel = 'Fondation Aérobie & Technique';
+            phaseScale = 0.82;
+          }
+
+          const pushKg = Math.max(40, Math.round((div.sledPushKg * phaseScale * Math.min(1, levelMult + 0.08)) / 5) * 5);
+          const pullKg = Math.max(30, Math.round((div.sledPullKg * phaseScale * Math.min(1, levelMult + 0.08)) / 5) * 5);
+          const runDist = phase === 'BASE' ? 600 : (phase === 'BUILD' ? 800 : (phase === 'RACE_SIM' ? 1000 : 500));
+          const rounds = phase === 'TAPER' ? 3 : (level === 'BEGINNER' ? 4 : (level === 'COMPETITION' ? 5 : 4));
+          const focusStation = focusList.length > 0 ? focusList[(w - 1) % focusList.length] : null;
+
+          // Jour 1 : Compromised Running (signature Hyrox)
+          const d1Exercises = phase === 'TAPER'
+            ? [
+                { name: 'Run (Allure Course)', reps: '3 × 500 m', note: 'Fluide, sans forcer' },
+                { name: 'Sled Push (Activation)', reps: '3 × 15 m', note: `~${pushKg} kg • jambes toniques` },
+                { name: 'Wall Balls (Rythme)', reps: '3 × 15 reps', note: `${div.wbKg} • propres et rapides` }
+              ]
+            : [
+                { name: 'Format Compromised Run', reps: `${rounds} tours`, note: 'Enchaîne station puis run immédiatement (transition < 15s)' },
+                w % 2 === 1
+                  ? { name: 'Sled Push', reps: phase === 'BASE' ? '25 m' : '50 m', note: `~${pushKg} kg • sortie contrôlée` }
+                  : { name: 'Sandbag Lunges', reps: phase === 'BASE' ? '30 m' : '50 m', note: `${div.sandbagKg} kg • buste droit` },
+                { name: 'Run (Compromised)', reps: `${runDist} m`, note: 'Premiers 200 m relâchés puis allure Hyrox cible' },
+                w % 2 === 1
+                  ? { name: 'Wall Balls', reps: phase === 'BASE' ? '20 reps' : '30 reps', note: `${div.wbKg} • respiration régulière` }
+                  : { name: 'Sled Pull', reps: phase === 'BASE' ? '25 m' : '50 m', note: `~${pullKg} kg • tirage hanches + bras` }
+              ];
+
+          sessions.push({
+            id: `hx-${w}-1`,
+            week: w,
+            day: 1,
+            phase,
+            phaseLabel,
+            typeBadge: phase === 'TAPER' ? 'TAPER' : 'COMPROMISED RUN',
+            title: phase === 'TAPER' ? 'Rappel Allure & Transitions' : (w % 2 === 1 ? 'Compromised : Sled Push + Run + WB' : 'Compromised : Lunges + Run + Sled Pull'),
+            durationMin: phase === 'TAPER' ? 25 : (level === 'COMPETITION' ? 45 : 38),
+            coachCue: phase === 'TAPER'
+              ? 'Garde de la fraîcheur : intensité modérée, zéro échec musculaire.'
+              : 'Gère tes 200 premiers mètres de course après la station pour éviter d’exploser le cardio.',
+            exercises: d1Exercises,
+            completed: false,
+            completedAt: null,
+            score: '',
+            notes: ''
+          });
+
+          // Jour 2 : Seuil Running + Ergos (Ski / Row)
+          const intervalCount = phase === 'TAPER' ? 4 : (level === 'BEGINNER' ? 5 : (level === 'COMPETITION' ? 8 : 6));
+          const intervalDist = phase === 'BASE' ? '600 m' : (phase === 'TAPER' ? '400 m' : '800 m');
+          const d2Exercises = [
+            { name: 'Run Intervalles Seuil', reps: `${intervalCount} × ${intervalDist}`, note: 'Allure seuil (RPE 8) • récup 90s trot/marche' },
+            { name: 'SkiErg', reps: phase === 'TAPER' ? '2 × 500 m' : (phase === 'RACE_SIM' ? '2 × 1000 m' : '3 × 500 m'), note: 'Allure course régulière • récup 90s' },
+            { name: 'RowErg', reps: phase === 'TAPER' ? '2 × 500 m' : (phase === 'RACE_SIM' ? '2 × 1000 m' : '3 × 500 m'), note: 'Relâchement au retour, poussée jambes' }
+          ];
+          if (focusStation && (focusStation === 'SkiErg' || focusStation === 'Row' || focusStation === 'Course (Running)')) {
+            d2Exercises.push(buildHyroxFocusDrill(focusStation, div, phaseScale));
+          }
+
+          sessions.push({
+            id: `hx-${w}-2`,
+            week: w,
+            day: 2,
+            phase,
+            phaseLabel,
+            typeBadge: 'SEUIL & ERGOS',
+            title: phase === 'TAPER' ? 'Rappel Vitesse & Ergos courts' : 'Intervalles Seuil + Ski & Row',
+            durationMin: phase === 'TAPER' ? 25 : 42,
+            coachCue: 'La course représente ~50 % du temps total en Hyrox : soigne la régularité de tes splits.',
+            exercises: d2Exercises,
+            completed: false,
+            completedAt: null,
+            score: '',
+            notes: ''
+          });
+
+          // Jour 3 : Stations Force-Endurance (ou Simulation en RACE_SIM / Race Day en TAPER si freq 3)
+          if (phase === 'TAPER' && freq === 3) {
+            sessions.push({
+              id: `hx-${w}-3`,
+              week: w,
+              day: 3,
+              phase,
+              phaseLabel,
+              typeBadge: 'RACE DAY / TEST',
+              title: 'Course Officielle ou Simulation Hyrox',
+              durationMin: 60,
+              coachCue: 'Départ maîtrisé sur les 2 premiers km, transitions Roxzone propres, tout donner sur les 100 Wall Balls !',
+              exercises: [
+                { name: '8 × 1 km Run', reps: '8 km total', note: 'Allure cible régulière' },
+                { name: '1. SkiErg & 2. Sled Push', reps: '1000 m / 50 m', note: `Push @ ${div.sledPushKg} kg` },
+                { name: '3. Sled Pull & 4. BBJ', reps: '50 m / 80 m', note: `Pull @ ${div.sledPullKg} kg` },
+                { name: '5. Row & 6. Farmers Carry', reps: '1000 m / 200 m', note: `Farmers @ ${div.farmerKg}` },
+                { name: '7. Sandbag Lunges & 8. Wall Balls', reps: '100 m / 100 reps', note: `SB ${div.sandbagKg} kg • WB ${div.wbKg}` }
+              ],
+              completed: false,
+              completedAt: null,
+              score: '',
+              notes: ''
+            });
+          } else if (phase === 'RACE_SIM' && freq === 3) {
+            const isHalf = w === weeks - 2 || weeks === 4;
+            sessions.push({
+              id: `hx-${w}-3`,
+              week: w,
+              day: 3,
+              phase,
+              phaseLabel,
+              typeBadge: 'SIMULATION',
+              title: isHalf ? 'Half-Hyrox Simulation (4 Stations)' : 'Simulation 3/4 Hyrox (6 Stations)',
+              durationMin: isHalf ? 40 : 55,
+              coachCue: 'Simule les vraies transitions Roxzone et applique tes charges officielles.',
+              exercises: isHalf
+                ? [
+                    { name: '1 km Run + SkiErg', reps: '1 km / 1000 m', note: 'Départ calme' },
+                    { name: '1 km Run + Sled Push', reps: '1 km / 50 m', note: `${div.sledPushKg} kg` },
+                    { name: '1 km Run + Burpee Broad Jumps', reps: '1 km / 40-80 m', note: 'Rythme continu' },
+                    { name: '1 km Run + Wall Balls', reps: '1 km / 60-100 reps', note: `${div.wbKg}` }
+                  ]
+                : [
+                    { name: '1 km Run + SkiErg', reps: '1 km / 1000 m', note: 'Pacing contrôlé' },
+                    { name: '1 km Run + Sled Push & Pull', reps: '1 km / 50+50 m', note: `${div.sledPushKg} / ${div.sledPullKg} kg` },
+                    { name: '1 km Run + RowErg', reps: '1 km / 1000 m', note: 'Récup active sur les bras' },
+                    { name: '1 km Run + Farmers Carry', reps: '1 km / 200 m', note: `${div.farmerKg}` },
+                    { name: '1 km Run + Sandbag Lunges', reps: '1 km / 100 m', note: `${div.sandbagKg} kg` },
+                    { name: '1 km Run + Wall Balls', reps: '1 km / 100 reps', note: `${div.wbKg}` }
+                  ],
+              completed: false,
+              completedAt: null,
+              score: '',
+              notes: ''
+            });
+          } else {
+            const d3Exercises = [
+              { name: 'Farmers Carry', reps: phase === 'BASE' ? '4 × 50 m' : '4 × 100 m', note: `${div.farmerKg} • grip solide` },
+              { name: 'Burpee Broad Jumps', reps: phase === 'BASE' ? '4 × 15 m' : '4 × 25 m', note: 'Déploiement économique, step-up' },
+              { name: 'Sandbag Lunges', reps: phase === 'BASE' ? '3 × 25 m' : '4 × 30 m', note: `${div.sandbagKg} kg • genou au sol` },
+              { name: 'Wall Balls', reps: phase === 'BASE' ? '60 reps' : '100 reps', note: `${div.wbKg} • découpe stratégique (ex: 25-25-25-25)` }
+            ];
+            if (focusStation) {
+              d3Exercises.unshift(buildHyroxFocusDrill(focusStation, div, phaseScale));
+            }
+            sessions.push({
+              id: `hx-${w}-3`,
+              week: w,
+              day: 3,
+              phase,
+              phaseLabel,
+              typeBadge: focusStation ? `STATIONS • ★ ${focusStation.toUpperCase()}` : 'STATIONS FORCE',
+              title: focusStation ? `Stations Hyrox (Focus ${focusStation})` : 'Force-Endurance Stations Hyrox',
+              durationMin: phase === 'TAPER' ? 22 : 40,
+              coachCue: 'Travaille la qualité technique et ton découpage de reps sous fatigue musculaire.',
+              exercises: phase === 'TAPER' ? d3Exercises.slice(0, 3) : d3Exercises,
+              completed: false,
+              completedAt: null,
+              score: '',
+              notes: ''
+            });
+          }
+
+          // Jour 4 (si freq >= 4) : Zone 2 en BASE/BUILD, Simulation en RACE_SIM, Race Day en TAPER
+          if (freq >= 4) {
+            if (phase === 'TAPER') {
+              sessions.push({
+                id: `hx-${w}-4`,
+                week: w,
+                day: 4,
+                phase,
+                phaseLabel,
+                typeBadge: 'RACE DAY / TEST',
+                title: 'Course Officielle ou Simulation Hyrox',
+                durationMin: 60,
+                coachCue: 'Ton bloc est prêt ! Départ maîtrisé, hydratation, transitions rapides et finition solide.',
+                exercises: [
+                  { name: '8 × 1 km Run', reps: '8 km total', note: 'Allure course cible' },
+                  { name: '1. SkiErg & 2. Sled Push', reps: '1000 m / 50 m', note: `Push @ ${div.sledPushKg} kg` },
+                  { name: '3. Sled Pull & 4. BBJ', reps: '50 m / 80 m', note: `Pull @ ${div.sledPullKg} kg` },
+                  { name: '5. Row & 6. Farmers Carry', reps: '1000 m / 200 m', note: `Farmers @ ${div.farmerKg}` },
+                  { name: '7. Sandbag Lunges & 8. Wall Balls', reps: '100 m / 100 reps', note: `SB ${div.sandbagKg} kg • WB ${div.wbKg}` }
+                ],
+                completed: false,
+                completedAt: null,
+                score: '',
+                notes: ''
+              });
+            } else if (phase === 'RACE_SIM') {
+              const isFullSim = w === weeks - 1 && weeks >= 8;
+              sessions.push({
+                id: `hx-${w}-4`,
+                week: w,
+                day: 4,
+                phase,
+                phaseLabel,
+                typeBadge: 'SIMULATION',
+                title: isFullSim ? 'Simulation 3/4 Hyrox (6 Stations)' : 'Half-Hyrox Simulation (4 Stations)',
+                durationMin: isFullSim ? 55 : 42,
+                coachCue: 'Chronomètre tes transitions Roxzone et teste ta stratégie de pacing course.',
+                exercises: isFullSim
+                  ? [
+                      { name: '1 km Run + SkiErg', reps: '1 km / 1000 m', note: 'Allure maîtrisée' },
+                      { name: '1 km Run + Sled Push', reps: '1 km / 50 m', note: `${div.sledPushKg} kg` },
+                      { name: '1 km Run + Sled Pull', reps: '1 km / 50 m', note: `${div.sledPullKg} kg` },
+                      { name: '1 km Run + RowErg', reps: '1 km / 1000 m', note: 'Respiration calée' },
+                      { name: '1 km Run + Sandbag Lunges', reps: '1 km / 100 m', note: `${div.sandbagKg} kg` },
+                      { name: '1 km Run + Wall Balls', reps: '1 km / 100 reps', note: `${div.wbKg}` }
+                    ]
+                  : [
+                      { name: '1 km Run + SkiErg', reps: '1 km / 1000 m', note: 'Allure cible' },
+                      { name: '1 km Run + Sled Push', reps: '1 km / 50 m', note: `${div.sledPushKg} kg` },
+                      { name: '1 km Run + Farmers Carry', reps: '1 km / 200 m', note: `${div.farmerKg}` },
+                      { name: '1 km Run + Wall Balls', reps: '1 km / 75-100 reps', note: `${div.wbKg}` }
+                    ],
+                completed: false,
+                completedAt: null,
+                score: '',
+                notes: ''
+              });
+            } else {
+              const z2Min = level === 'BEGINNER' ? 35 : (level === 'COMPETITION' ? 55 : 45);
+              sessions.push({
+                id: `hx-${w}-4`,
+                week: w,
+                day: 4,
+                phase,
+                phaseLabel,
+                typeBadge: 'ZONE 2 AÉROBIE',
+                title: `Sortie Longue Zone 2 (${z2Min} min)`,
+                durationMin: z2Min,
+                coachCue: 'Allure conversationnelle (65-75% FCmax). Construis ton moteur aérobie sans accumuler de fatigue.',
+                exercises: [
+                  { name: 'Course continue Zone 2', reps: `${z2Min} min`, note: 'Aisance respiratoire complète (tu peux parler)' },
+                  { name: 'Gainage & Mobilité Hanches/Chevilles', reps: '10 min', note: 'Planche, hollow hold, étirements psoas & mollets' }
+                ],
+                completed: false,
+                completedAt: null,
+                score: '',
+                notes: ''
+              });
+            }
+          }
+
+          // Jour 5 (si freq === 5) : Brick Engine / Roxzone Transitions
+          if (freq >= 5) {
+            sessions.push({
+              id: `hx-${w}-5`,
+              week: w,
+              day: 5,
+              phase,
+              phaseLabel,
+              typeBadge: phase === 'TAPER' ? 'RÉCUP ACTIVE' : 'ENGINE & ROXZONE',
+              title: phase === 'TAPER' ? 'Footing Léger & Mobilité' : 'Brick Hyrox : Ergos + Transitions',
+              durationMin: phase === 'TAPER' ? 25 : 36,
+              coachCue: phase === 'TAPER'
+                ? '20 min très faciles pour oxygéner les jambes avant l’objectif.'
+                : 'Enchaîne les stations cardio-métaboliques avec un rythme propre et sans pic de lactate.',
+              exercises: phase === 'TAPER'
+                ? [
+                    { name: 'Footing très souple (Zone 1-2)', reps: '20 min', note: 'Aucune fatigue, relâchement total' },
+                    { name: 'Mobilité complète', reps: '10 min', note: 'Épaules, dos, hanches, mollets' }
+                  ]
+                : [
+                    { name: 'EMOM 24–30 min (Alterné)', reps: '6 tours', note: 'Qualité et gestion du souffle' },
+                    { name: 'Min 1 : SkiErg', reps: '15–18 cal', note: 'Puissant et fluide' },
+                    { name: 'Min 2 : Burpee Broad Jumps', reps: '10–12 m', note: 'Step-up régulier' },
+                    { name: 'Min 3 : RowErg', reps: '15–18 cal', note: 'Cadence stable' },
+                    { name: 'Min 4 : Wall Balls ou Farmers', reps: '15 reps / 40 m', note: `${div.wbKg} ou ${div.farmerKg}` }
+                  ],
+              completed: false,
+              completedAt: null,
+              score: '',
+              notes: ''
+            });
+          }
+        }
+
+        const defaultName = `Prépa Hyrox ${div.short} • ${weeks} sem.`;
+        return {
+          id: `hyrox-${Date.now()}`,
+          createdAt: getTodayISO(),
+          name: (name || '').trim() || defaultName,
+          division,
+          divisionLabel: div.label,
+          weeks,
+          freq,
+          level,
+          levelLabel,
+          focusStations: focusList,
+          sessions
+        };
+      }
+
+      function renderHyroxSection() {
+        renderHyroxFocusChips();
+        const programs = appData.hyroxPrograms || [];
+        const headerBar = document.getElementById('hyroxProgramHeaderBar');
+        const selectEl = document.getElementById('hyroxProgramSelect');
+        const creatorCard = document.getElementById('hyroxCreatorCard');
+        const cancelBtn = document.getElementById('btnCancelNewHyrox');
+        const activeView = document.getElementById('hyroxActiveProgramView');
+
+        if (programs.length === 0) {
+          activeHyroxProgramId = null;
+          showHyroxCreator = true;
+          headerBar?.classList.add('hidden');
+          creatorCard?.classList.remove('hidden');
+          cancelBtn?.classList.add('hidden');
+          activeView?.classList.add('hidden');
+          return;
+        }
+
+        if (!activeHyroxProgramId || !programs.some(p => p.id === activeHyroxProgramId)) {
+          activeHyroxProgramId = programs[0].id;
+          const firstPendingHx = programs[0].sessions.find(s => !s.completed);
+          activeHyroxWeek = firstPendingHx ? firstPendingHx.week : 1;
+        }
+        const prog = programs.find(p => p.id === activeHyroxProgramId) || programs[0];
+
+        headerBar?.classList.remove('hidden');
+        if (selectEl) {
+          selectEl.innerHTML = programs.map(p => `<option value="${p.id}" ${p.id === prog.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
+        }
+
+        if (showHyroxCreator) {
+          creatorCard?.classList.remove('hidden');
+          cancelBtn?.classList.remove('hidden');
+          activeView?.classList.add('hidden');
+          return;
+        }
+
+        creatorCard?.classList.add('hidden');
+        cancelBtn?.classList.add('hidden');
+        activeView?.classList.remove('hidden');
+
+        const total = prog.sessions.length;
+        const done = prog.sessions.filter(s => s.completed).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const nextPending = prog.sessions.find(s => !s.completed);
+        if (activeHyroxWeek < 1 || activeHyroxWeek > prog.weeks) {
+          activeHyroxWeek = nextPending ? nextPending.week : 1;
+        }
+
+        const divInfo = HYROX_DIVISIONS[prog.division] || HYROX_DIVISIONS.OPEN_M;
+        const weekSessions = prog.sessions.filter(s => s.week === activeHyroxWeek);
+        const weekPhase = weekSessions[0] ? weekSessions[0].phaseLabel : '';
+
+        const weekPillsHtml = Array.from({ length: prog.weeks }, (_, i) => i + 1).map(w => {
+          const wSess = prog.sessions.filter(s => s.week === w);
+          const allDone = wSess.length > 0 && wSess.every(s => s.completed);
+          const isAct = w === activeHyroxWeek;
+          return `<button type="button" data-hx-week="${w}" class="shrink-0 min-h-[36px] px-3 rounded-xl border text-xs font-bold transition active:scale-95 ${
+            isAct
+              ? 'bg-orange-500/20 border-orange-500 text-orange-300'
+              : (allDone ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-surface-800 border-zinc-700/80 text-zinc-400')
+          }">S${w}${allDone ? ' ✓' : ''}</button>`;
+        }).join('');
+
+        const sessionsHtml = weekSessions.map(s => {
+          const exHtml = s.exercises.map(ex => `
+            <div class="flex items-start justify-between gap-2 text-xs py-1 border-b border-zinc-800/70 last:border-b-0">
+              <div class="min-w-0 flex-1">
+                <p class="font-semibold text-zinc-100 break-words">${escapeHtml(ex.name)}</p>
+                ${ex.note ? `<p class="text-[10px] text-zinc-400 break-words">${escapeHtml(ex.note)}</p>` : ''}
+              </div>
+              <span class="font-display text-xs text-orange-300 shrink-0 text-right">${escapeHtml(ex.reps)}</span>
+            </div>
+          `).join('');
+
+          const doneBadge = s.completed
+            ? `<div class="mt-2.5 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[11px] font-bold text-emerald-300">✓ Séance validée${s.score ? ` • ${escapeHtml(s.score)}` : ''}</p>
+                  <p class="text-[10px] text-zinc-400 break-words">${formatDateFR(s.completedAt)}${s.notes ? ` • ${escapeHtml(s.notes)}` : ''}</p>
+                </div>
+                <button type="button" data-hx-undo="${s.id}" class="shrink-0 px-2.5 py-1 rounded-lg bg-surface-900 border border-zinc-700 text-[10px] font-semibold text-zinc-300">Annuler</button>
+              </div>`
+            : `<div class="grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-zinc-800/80">
+                <button type="button" data-hx-launch="${s.id}" class="min-h-[38px] px-3 rounded-xl bg-surface-900 hover:bg-orange-500/15 border border-zinc-700 hover:border-orange-500/40 text-xs font-bold text-zinc-200 active:scale-95 transition">Lancer chrono</button>
+                <button type="button" data-hx-complete="${s.id}" class="min-h-[38px] px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-bold text-emerald-300 active:scale-95 transition">✓ Valider</button>
+              </div>`;
+
+          return `
+            <div class="bg-surface-900 border ${s.completed ? 'border-emerald-500/35' : 'border-zinc-800/80'} rounded-3xl p-4">
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="px-2 py-0.5 rounded-md bg-orange-500/15 border border-orange-500/30 text-[10px] text-orange-400 font-bold uppercase tracking-wide">S${s.week} • J${s.day}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-surface-800 border border-zinc-700/80 text-[10px] text-zinc-300 font-bold uppercase">${escapeHtml(s.typeBadge)}</span>
+                    <span class="text-[10px] text-zinc-500 font-semibold">~${s.durationMin} min</span>
+                  </div>
+                  <h4 class="font-display text-lg uppercase text-white leading-tight break-words">${escapeHtml(s.title)}</h4>
+                </div>
+              </div>
+              <p class="text-[11px] text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2 mb-2.5 leading-snug">${escapeHtml(s.coachCue)}</p>
+              <div class="bg-surface-950/60 border border-zinc-800/80 rounded-2xl px-3 py-2">${exHtml}</div>
+              ${doneBadge}
+            </div>
+          `;
+        }).join('');
+
+        activeView.innerHTML = `
+          <div class="bg-surface-900 border border-zinc-800/80 rounded-3xl p-4">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="min-w-0 flex-1">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-orange-500/15 border border-orange-500/30 text-[10px] text-orange-400 font-bold uppercase tracking-wider mb-1">${escapeHtml(prog.divisionLabel)} • ${prog.freq}×/sem • ${escapeHtml(prog.levelLabel)}</span>
+                <h3 class="font-display text-xl uppercase text-white leading-tight break-words">${escapeHtml(prog.name)}</h3>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-hx-rename="${prog.id}" title="Renommer ce programme" class="w-9 h-9 rounded-xl bg-surface-800 border border-zinc-700 text-zinc-300 hover:text-orange-400 flex items-center justify-center active:scale-95 transition">${RENAME_ICON_SVG}</button>
+                <button type="button" data-hx-delete="${prog.id}" title="Supprimer ce programme" class="w-9 h-9 rounded-xl bg-surface-800 border border-zinc-700 text-zinc-400 hover:text-red-400 flex items-center justify-center active:scale-95 transition">✕</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="text-zinc-400">Progression : <strong class="text-white">${done}/${total}</strong> séances</span>
+              <span class="font-display text-base text-emerald-400">${pct}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-surface-800 rounded-full overflow-hidden border border-zinc-700/50 mb-3">
+              <div class="h-full bg-gradient-to-r from-orange-500 to-emerald-400 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+
+            <details class="rounded-2xl bg-surface-950/70 border border-zinc-800 px-3 py-2">
+              <summary class="text-[11px] font-bold uppercase tracking-wider text-zinc-300 cursor-pointer select-none">Standards officiels (${escapeHtml(divInfo.label)})</summary>
+              <ul class="mt-2 space-y-1 text-[11px] text-zinc-400">
+                ${divInfo.standards.map(st => `<li>• ${escapeHtml(st)}</li>`).join('')}
+              </ul>
+            </details>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">${weekPillsHtml}</div>
+
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Semaine ${activeHyroxWeek} / ${prog.weeks}</span>
+            <span class="text-[11px] font-semibold text-orange-400">${escapeHtml(weekPhase)}</span>
+          </div>
+
+          <div class="space-y-3">${sessionsHtml}</div>
+        `;
+      }
+
+      function openHyroxSessionLogModal(programId, sessionId) {
+        const prog = (appData.hyroxPrograms || []).find(p => p.id === programId);
+        const sess = prog ? prog.sessions.find(s => s.id === sessionId) : null;
+        if (!prog || !sess) return;
+        pendingHyroxLogCtx = { programId, sessionId };
+        document.getElementById('hyroxLogMeta').textContent = `S${sess.week} J${sess.day} • ${sess.title}`;
+        document.getElementById('hyroxLogScore').value = sess.score || '';
+        document.getElementById('hyroxLogNotes').value = sess.notes || '';
+        document.getElementById('hyroxSessionLogModal')?.classList.remove('hidden');
+      }
+
+      function closeHyroxSessionLogModal() {
+        document.getElementById('hyroxSessionLogModal')?.classList.add('hidden');
+        pendingHyroxLogCtx = null;
+      }
+
+      // ============================================================
+      // PROGRAMME FORCE (Prilepin / 5-3-1 / Hatch / HLM / Haltéro)
+      // ============================================================
+      const OLY_LIFTS = new Set([
+        'Snatch', 'Hang Power Snatch', 'Hang Squat Snatch',
+        'Clean & Jerk', 'Squat Clean', 'Power Clean',
+        'Hang Power Clean', 'Hang Squat Clean',
+        'Overhead Squat', 'Split Jerk', 'Push Jerk'
+      ]);
+
+      function classifyLift(lift) {
+        if (OLY_LIFTS.has(lift)) return 'OLY';
+        if (lift === 'Deadlift') return 'DEADLIFT';
+        if (lift === 'Back Squat' || lift === 'Front Squat') return 'SQUAT';
+        return 'PRESS';
+      }
+
+      function getStrengthWarmupRamp(targetKg) {
+        if (!(targetKg > 20)) return '2×5 barre légère + mobilité spécifique';
+        const s1 = roundWeightKg(targetKg * 0.45);
+        const s2 = roundWeightKg(targetKg * 0.65);
+        const s3 = roundWeightKg(targetKg * 0.80);
+        const steps = [];
+        if (s1 >= 20 && s1 < targetKg) steps.push(`${formatKg(s1)} kg × 5`);
+        if (s2 > s1 && s2 < targetKg) steps.push(`${formatKg(s2)} kg × 3`);
+        if (s3 > s2 && s3 < targetKg) steps.push(`${formatKg(s3)} kg × 2`);
+        return steps.length > 0 ? `Gamme : ${steps.join(' → ')}` : 'Gamme progressive barre à vide puis charge';
+      }
+
+      function getSessionProposedKg(prog, sess) {
+        if (!prog || !sess) return 0;
+        if (sess.status && sess.status !== 'pending' && Number(sess.proposedKgSnapshot) > 0) {
+          return Number(sess.proposedKgSnapshot);
+        }
+        const ref1RM = Number(prog.working1RM) || Number(prog.initial1RM) || 0;
+        if (!(ref1RM > 0)) return 0;
+        if (prog.model === 'WENDLER') {
+          const baseTM = roundWeightKg(ref1RM * 0.90) + (Number(sess.tmBumpKg) || 0);
+          return roundWeightKg(baseTM * (sess.pct / 100));
+        }
+        return roundWeightKg(ref1RM * (sess.pct / 100));
+      }
+
+      function getSessionEffectiveRatio(prog, sess) {
+        if (!prog || !sess) return 0.8;
+        if (prog.model === 'WENDLER') {
+          return 0.90 * (sess.pct / 100);
+        }
+        return sess.pct / 100;
+      }
+
+      function buildStrengthProgramData({ name, lift, ref1RM, freq, weeks, model }) {
+        const cat = classifyLift(lift);
+        const isOly = cat === 'OLY';
+        const isDL = cat === 'DEADLIFT';
+        const sessions = [];
+        const tmStepKg = (cat === 'SQUAT' || cat === 'DEADLIFT') ? 5 : 2.5;
+
+        // Pour chaque semaine 1..weeks, calcul des pourcentages scientifiques (Prilepin / 5-3-1 / HLM)
+        for (let w = 1; w <= weeks; w++) {
+          const isDeloadWeek = (weeks === 6 && w === 4 && model === 'WENDLER')
+            || (weeks === 8 && w === 4)
+            || (weeks === 6 && w === 4 && freq >= 3 && model !== 'WENDLER');
+          const isFinalWeek = w === weeks;
+          const progress = weeks > 1 ? (w - 1) / (weeks - 1) : 1;
+
+          // --- MODÈLE WENDLER 5/3/1 (Training Max = 90% 1RM) ---
+          if (model === 'WENDLER') {
+            const wavePos = ((w - 1) % 4) + 1; // 1: 5s, 2: 3s, 3: 5/3/1, 4: Deload
+            const cycleIdx = Math.floor((w - 1) / 4);
+            const tmBumpKg = cycleIdx * tmStepKg;
+            const isWDeload = wavePos === 4 && !isFinalWeek;
+            const isWTest = isFinalWeek && wavePos === 4;
+
+            // Jour 1 : Séance principale 5/3/1
+            let d1Pct = 85;
+            let d1Scheme = '65%×5 • 75%×5 • 85%×5+';
+            let d1Reps = 5;
+            let d1Phase = 'Vague 5+ (AMRAP)';
+            let d1Cue = 'Base TM = 90% 1RM. Garde 1-2 reps en réserve sur la série AMRAP (+) avec une technique irréprochable.';
+            let d1Rest = 'Repos 2:30 – 3:00';
+
+            if (isWTest) {
+              d1Pct = 100;
+              d1Scheme = '75%×3 • 85%×2 • 95%×1 • 100%×1+ (TM Test)';
+              d1Reps = 1;
+              d1Phase = 'Test Training Max / PR';
+              d1Cue = 'Montée progressive jusqu’à ton Training Max (ou nouveau PR si la barre monte vite).';
+            } else if (isWDeload) {
+              d1Pct = 60;
+              d1Scheme = '40%×5 • 50%×5 • 60%×5';
+              d1Reps = 5;
+              d1Phase = 'Deload (Récupération)';
+              d1Cue = 'Semaine de décharge SNC : barres rapides, zéro fatigue, tu prépares la vague suivante.';
+              d1Rest = 'Repos 1:30 – 2:00';
+            } else if (wavePos === 2) {
+              d1Pct = 90;
+              d1Scheme = isOly ? '70%×2 • 80%×2 • 90%×2' : '70%×3 • 80%×3 • 90%×3+';
+              d1Reps = isOly ? 2 : 3;
+              d1Phase = 'Vague 3+ (Force)';
+              d1Cue = isOly ? 'Doublés propres et explosifs sur le top set.' : 'Série finale à 90% du TM : vise 3+ reps propres (sans dégrader le dos).';
+            } else if (wavePos === 3) {
+              d1Pct = 95;
+              d1Scheme = isOly ? '75%×2 • 85%×1 • 95%×1' : '75%×5 • 85%×3 • 95%×1+';
+              d1Reps = 1;
+              d1Phase = 'Vague 5/3/1 (Pic)';
+              d1Cue = 'Top set à 95% du TM : privilégie la vitesse de barre et un verrouillage propre.';
+            } else if (isOly) {
+              d1Scheme = '65%×3 • 75%×3 • 85%×3';
+              d1Reps = 3;
+            }
+
+            sessions.push({
+              id: `sp-${w}-1`,
+              week: w,
+              day: 1,
+              phase: d1Phase,
+              isDeload: isWDeload,
+              isTest: isWTest,
+              pct: d1Pct,
+              tmBumpKg,
+              scheme: d1Scheme,
+              repTarget: d1Reps,
+              rpe: isWDeload ? 'RPE 6' : (wavePos === 3 || isWTest ? 'RPE 8.5–9' : 'RPE 8'),
+              rest: d1Rest,
+              coachCue: d1Cue,
+              durationMin: 20,
+              status: 'pending',
+              proposedKgSnapshot: null,
+              actualKg: null,
+              actualReps: '',
+              notes: '',
+              completedAt: null
+            });
+
+            // Jours additionnels en 5/3/1 (FSL Volume, Vitesse/Technique, Back-off)
+            if (freq >= 2) {
+              const fslPct = isWDeload ? 55 : (wavePos === 1 ? 65 : (wavePos === 2 ? 70 : 75));
+              sessions.push({
+                id: `sp-${w}-2`,
+                week: w,
+                day: 2,
+                phase: isWDeload ? 'Deload Technique' : 'Volume FSL (First Set Last)',
+                isDeload: isWDeload,
+                isTest: false,
+                pct: fslPct,
+                tmBumpKg,
+                scheme: isOly ? '5 × 2 reps' : (isDL ? '4 × 5 reps' : '5 × 5 reps'),
+                repTarget: isOly ? 2 : 5,
+                rpe: isWDeload ? 'RPE 5.5' : 'RPE 7',
+                rest: 'Repos 1:30 – 2:00',
+                coachCue: 'Complément FSL classique de Wendler : accumule du volume technique parfait sans fatigue excessive.',
+                durationMin: 18,
+                status: 'pending',
+                proposedKgSnapshot: null,
+                actualKg: null,
+                actualReps: '',
+                notes: '',
+                completedAt: null
+              });
+            }
+            if (freq >= 3) {
+              const spdPct = isWDeload ? 55 : 70;
+              sessions.push({
+                id: `sp-${w}-3`,
+                week: w,
+                day: 3,
+                phase: 'Vitesse & Explosivité (EMOM)',
+                isDeload: isWDeload,
+                isTest: false,
+                pct: spdPct,
+                tmBumpKg,
+                scheme: isOly ? 'EMOM 10\' • 1 rep/min' : '6 × 2 reps (explosif)',
+                repTarget: isOly ? 1 : 2,
+                rpe: 'RPE 6.5',
+                rest: 'Repos 1:00 – 1:30',
+                coachCue: 'Vitesse maximale sur la phase concentrique : renforce le recrutement neuromusculaire sans cramer le SNC.',
+                durationMin: 15,
+                status: 'pending',
+                proposedKgSnapshot: null,
+                actualKg: null,
+                actualReps: '',
+                notes: '',
+                completedAt: null
+              });
+            }
+            if (freq >= 4) {
+              const j4Pct = isWDeload ? 60 : Math.min(85, d1Pct - 5);
+              sessions.push({
+                id: `sp-${w}-4`,
+                week: w,
+                day: 4,
+                phase: isWDeload ? 'Mobilité & Technique' : 'Rappel Force / Pause',
+                isDeload: isWDeload,
+                isTest: false,
+                pct: j4Pct,
+                tmBumpKg,
+                scheme: isOly ? '4 × 2 reps (pause)' : '4 × 3 reps (pause 2s)',
+                repTarget: isOly ? 2 : 3,
+                rpe: isWDeload ? 'RPE 6' : 'RPE 7.5–8',
+                rest: 'Repos 2:00',
+                coachCue: 'Marque une courte pause en position basse/clé pour gommer tes points faibles mécaniques.',
+                durationMin: 18,
+                status: 'pending',
+                proposedKgSnapshot: null,
+                actualKg: null,
+                actualReps: '',
+                notes: '',
+                completedAt: null
+              });
+            }
+            continue;
+          }
+
+          // --- MODÈLES PEAKING (Force Max Prilepin/Hatch/HLM) & HYPERTROPHY (Base & Volume) ---
+          const isHyp = model === 'HYPERTROPHY';
+
+          // Profil d'intensité hebdomadaire pour le jour principal (Force)
+          let heavyPct;
+          if (isDeloadWeek) {
+            heavyPct = 70;
+          } else if (isFinalWeek) {
+            heavyPct = isHyp ? (isOly ? 92.5 : 95) : 100;
+          } else {
+            const startP = isHyp ? (isOly ? 72.5 : 70) : (isOly ? 77.5 : 77.5);
+            const endP = isHyp ? (isOly ? 87.5 : 85) : (isOly ? 92.5 : 92.5);
+            heavyPct = Math.round((startP + (endP - startP) * Math.min(1, progress * 1.08)) / 2.5) * 2.5;
+          }
+
+          // Déterminer séries/reps conformes à la table de Prilepin
+          function makeMainScheme(pctVal, focusType) {
+            if (isFinalWeek && focusType === 'TEST') {
+              return {
+                scheme: isHyp ? 'Montée 3RM / 1RM (90%→95%→Test)' : 'Test 1RM (85%×1 → 92.5%×1 → 100–102.5%×1)',
+                repTarget: 1,
+                rpe: 'RPE 9.5–10',
+                rest: 'Repos 3:00 – 4:00',
+                cue: 'Prends 3 à 4 min de repos entre les essais lourds. Si 100 % passe vite, tente +2.5 kg pour un nouveau PR !'
+              };
+            }
+            if (isDeloadWeek) {
+              return {
+                scheme: isOly ? '4 × 2 reps' : '3 × 3 reps',
+                repTarget: isOly ? 2 : 3,
+                rpe: 'RPE 6',
+                rest: 'Repos 1:30 – 2:00',
+                cue: 'Semaine Deload : volume réduit de 40% pour surcompenser et arriver frais sur la phase d’intensification.'
+              };
+            }
+            if (isOly) {
+              if (pctVal <= 75) return { scheme: '5 × 3 reps', repTarget: 3, rpe: 'RPE 7', rest: 'Repos 1:30 – 2:00', cue: 'Prilepin zone 70-75% (15 reps) : trajectoire verticale, réception stable.' };
+              if (pctVal <= 82.5) return { scheme: '5 × 2 reps', repTarget: 2, rpe: 'RPE 7.5–8', rest: 'Repos 2:00', cue: 'Prilepin zone 80% (10 reps) : extension complète, passage rapide sous la barre.' };
+              if (pctVal <= 87.5) return { scheme: '6 × 1–2 reps', repTarget: 2, rpe: 'RPE 8.5', rest: 'Repos 2:00 – 2:30', cue: 'Zone force haltéro : qualité maximale sur chaque répétition, zéro échec.' };
+              return { scheme: '5 × 1 rep', repTarget: 1, rpe: 'RPE 9', rest: 'Repos 2:30 – 3:00', cue: 'Singles lourds (Prilepin >90%) : concentration totale, 1 rep parfaite à la fois.' };
+            }
+            if (isDL) {
+              if (pctVal <= 72.5) return { scheme: '4 × 5 reps', repTarget: 5, rpe: 'RPE 7', rest: 'Repos 2:00', cue: 'Deadlift volume contrôlé (reset complet au sol à chaque rep, pas de touch-and-go).' };
+              if (pctVal <= 80) return { scheme: '4 × 4 reps', repTarget: 4, rpe: 'RPE 7.5–8', rest: 'Repos 2:30', cue: 'Gainage abdominal strict, barre collée aux tibias.' };
+              if (pctVal <= 87.5) return { scheme: '4 × 3 reps', repTarget: 3, rpe: 'RPE 8.5', rest: 'Repos 2:30 – 3:00', cue: 'Intensification Deadlift : volume maîtrisé pour préserver le système nerveux.' };
+              return { scheme: '4 × 2 reps', repTarget: 2, rpe: 'RPE 9', rest: 'Repos 3:00', cue: 'Doublés lourds : prends le temps de mettre la tension dans la barre avant de tirer.' };
+            }
+            // Squat / Bench / Press / Thruster
+            if (isHyp && pctVal <= 72.5) return { scheme: '4 × 8 reps', repTarget: 8, rpe: 'RPE 7.5', rest: 'Repos 1:30 – 2:00', cue: 'Phase Hypertrophie & Base : tempo contrôlé à la descente, amplitude complète.' };
+            if (pctVal <= 75) return { scheme: '4 × 6 reps', repTarget: 6, rpe: 'RPE 7.5', rest: 'Repos 2:00', cue: 'Prilepin zone 70-75% (24 reps) : construis ta capacité de travail et ta stabilité.' };
+            if (pctVal <= 80) return { scheme: '5 × 5 reps', repTarget: 5, rpe: 'RPE 8', rest: 'Repos 2:00 – 2:30', cue: 'Volume Force classique (25 reps) : rythme régulier, reste solide sur la dernière rep.' };
+            if (pctVal <= 85) return { scheme: '5 × 3 reps', repTarget: 3, rpe: 'RPE 8.5', rest: 'Repos 2:30', cue: 'Prilepin zone 80-85% (15 reps optimales) : force maximale avec vitesse contrôlée.' };
+            if (pctVal <= 90) return { scheme: '5 × 2 reps', repTarget: 2, rpe: 'RPE 8.5–9', rest: 'Repos 2:30 – 3:00', cue: 'Intensification (10 reps) : gainage maximal avant chaque descente.' };
+            return { scheme: '4 × 1–2 reps', repTarget: 1, rpe: 'RPE 9', rest: 'Repos 3:00', cue: 'Peaking >90% : intensité élevée, récupère pleinement entre les séries.' };
+          }
+
+          if (freq === 1) {
+            const spec = makeMainScheme(heavyPct, isFinalWeek ? 'TEST' : 'MAIN');
+            sessions.push({
+              id: `sp-${w}-1`,
+              week: w,
+              day: 1,
+              phase: isFinalWeek ? 'Test 1RM / Pic' : (isDeloadWeek ? 'Deload' : (heavyPct >= 85 ? 'Intensification' : (isHyp ? 'Hypertrophie & Base' : 'Accumulation Force'))),
+              isDeload: isDeloadWeek,
+              isTest: isFinalWeek,
+              pct: heavyPct,
+              tmBumpKg: 0,
+              scheme: spec.scheme,
+              repTarget: spec.repTarget,
+              rpe: spec.rpe,
+              rest: spec.rest,
+              coachCue: spec.cue,
+              durationMin: 20,
+              status: 'pending',
+              proposedKgSnapshot: null,
+              actualKg: null,
+              actualReps: '',
+              notes: '',
+              completedAt: null
+            });
+          } else if (freq === 2) {
+            // Jour 1 : Force / Intensification (ou Activation avant Test en dernière semaine)
+            const d1Pct = isFinalWeek ? 75 : heavyPct;
+            const d1Spec = isFinalWeek
+              ? { scheme: isOly ? '4 × 2 reps' : '3 × 3 reps', repTarget: isOly ? 2 : 3, rpe: 'RPE 6.5', rest: 'Repos 2:00', cue: 'Séance d’affûtage nerveux avant le Test 1RM de la séance 2 : barres vives, zéro fatigue.' }
+              : makeMainScheme(d1Pct, 'MAIN');
+            sessions.push({
+              id: `sp-${w}-1`,
+              week: w,
+              day: 1,
+              phase: isFinalWeek ? 'Affûtage (Taper)' : (isDeloadWeek ? 'Deload' : (d1Pct >= 85 ? 'Force Lourde' : 'Force Principale')),
+              isDeload: isDeloadWeek || isFinalWeek,
+              isTest: false,
+              pct: d1Pct,
+              tmBumpKg: 0,
+              scheme: d1Spec.scheme,
+              repTarget: d1Spec.repTarget,
+              rpe: d1Spec.rpe,
+              rest: d1Spec.rest,
+              coachCue: d1Spec.cue,
+              durationMin: 20,
+              status: 'pending',
+              proposedKgSnapshot: null,
+              actualKg: null,
+              actualReps: '',
+              notes: '',
+              completedAt: null
+            });
+
+            // Jour 2 : Volume / Technique (ou Test 1RM en dernière semaine)
+            const d2Pct = isFinalWeek ? heavyPct : (isDeloadWeek ? 65 : Math.max(65, Math.round((heavyPct - (isOly ? 7.5 : 10)) / 2.5) * 2.5));
+            const d2Spec = isFinalWeek
+              ? makeMainScheme(d2Pct, 'TEST')
+              : (isOly
+                ? { scheme: 'EMOM 10\' • 2 reps/min', repTarget: 2, rpe: 'RPE 7', rest: 'Départ chaque minute', cue: 'Jour Technique/Vitesse : perfectionne le timing et la réception sous légère fatigue.' }
+                : (isDL
+                  ? { scheme: '5 × 3 reps (Pause genoux)', repTarget: 3, rpe: 'RPE 7', rest: 'Repos 2:00', cue: 'Deadlift technique (pause 2s aux genoux) : renforce la position du dos sans surcharger le SNC.' }
+                  : { scheme: isHyp ? '4 × 8 reps' : '4 × 6 reps', repTarget: isHyp ? 8 : 6, rpe: 'RPE 7.5', rest: 'Repos 1:30 – 2:00', cue: 'Jour Volume (style Hatch/H-V) : construis la masse musculaire qui soutiendra ton futur 1RM.' }));
+            sessions.push({
+              id: `sp-${w}-2`,
+              week: w,
+              day: 2,
+              phase: isFinalWeek ? 'Test 1RM / Pic' : (isDeloadWeek ? 'Deload Léger' : (isOly ? 'Technique & Vitesse' : 'Volume / Hypertrophie')),
+              isDeload: isDeloadWeek,
+              isTest: isFinalWeek,
+              pct: d2Pct,
+              tmBumpKg: 0,
+              scheme: d2Spec.scheme,
+              repTarget: d2Spec.repTarget,
+              rpe: d2Spec.rpe,
+              rest: d2Spec.rest,
+              coachCue: d2Spec.cue,
+              durationMin: 18,
+              status: 'pending',
+              proposedKgSnapshot: null,
+              actualKg: null,
+              actualReps: '',
+              notes: '',
+              completedAt: null
+            });
+          } else if (freq === 3) {
+            // Modèle HLM (Heavy / Light-Speed / Medium-Volume) inspiré Russian Squat & Bill Starr
+            // Jour 1 : Volume / Vague
+            const j1Pct = isFinalWeek ? 75 : (isDeloadWeek ? 67.5 : Math.max(70, Math.round((heavyPct - 5) / 2.5) * 2.5));
+            const j1Spec = isFinalWeek
+              ? { scheme: '4 × 2 reps', repTarget: 2, rpe: 'RPE 6.5', rest: 'Repos 2:00', cue: 'Ouverture de semaine de pic : barres rapides pour activer le système nerveux.' }
+              : (isOly
+                ? { scheme: '6 × 2 reps', repTarget: 2, rpe: 'RPE 7.5', rest: 'Repos 2:00', cue: 'Vague technique/volume : 12 répétitions de qualité (zone optimale Prilepin).' }
+                : (isDL
+                  ? { scheme: '5 × 3 reps', repTarget: 3, rpe: 'RPE 7.5', rest: 'Repos 2:00', cue: 'Jour Volume Deadlift contrôlé : explosif au décollage, dos verrouillé.' }
+                  : { scheme: w <= 2 ? '6 × 4 reps' : '5 × 5 reps', repTarget: w <= 2 ? 4 : 5, rpe: 'RPE 8', rest: 'Repos 2:00', cue: 'Vague Volume (style Russian Squat adapté) : accumule du tonnage de qualité.' }));
+            sessions.push({
+              id: `sp-${w}-1`,
+              week: w,
+              day: 1,
+              phase: isFinalWeek ? 'Affûtage' : (isDeloadWeek ? 'Deload' : 'Volume (Vague)'),
+              isDeload: isDeloadWeek || isFinalWeek,
+              isTest: false,
+              pct: j1Pct,
+              tmBumpKg: 0,
+              scheme: j1Spec.scheme,
+              repTarget: j1Spec.repTarget,
+              rpe: j1Spec.rpe,
+              rest: j1Spec.rest,
+              coachCue: j1Spec.cue,
+              durationMin: 20,
+              status: 'pending',
+              proposedKgSnapshot: null,
+              actualKg: null,
+              actualReps: '',
+              notes: '',
+              completedAt: null
+            });
+
+            // Jour 2 : Léger / Vitesse & Technique (clé pour tenir 3×/sem sans surentraînement)
+            const j2Pct = isFinalWeek ? 65 : (isDeloadWeek ? 60 : (isDL ? 65 : 70));
+            sessions.push({
+              id: `sp-${w}-2`,
+              week: w,
+              day: 2,
+              phase: 'Vitesse & Récup (Léger)',
+              isDeload: true,
+              isTest: false,
+              pct: j2Pct,
+              tmBumpKg: 0,
+              scheme: isOly ? 'EMOM 10\' • 1 rep/min' : '6 × 2 reps (explosif)',
+              repTarget: isOly ? 1 : 2,
+              rpe: 'RPE 6',
+              rest: 'Repos 1:00 – 1:30',
+              coachCue: 'Séance légère obligatoire en 3×/sem : récupère entre Volume et Force tout en développant ta vitesse de barre.',
+              durationMin: 15,
+              status: 'pending',
+              proposedKgSnapshot: null,
+              actualKg: null,
+              actualReps: '',
+              notes: '',
+              completedAt: null
+            });
+
+            // Jour 3 : Force / Intensification (ou Test 1RM final)
+            const j3Spec = makeMainScheme(heavyPct, isFinalWeek ? 'TEST' : 'MAIN');
+            sessions.push({
+              id: `sp-${w}-3`,
+              week: w,
+              day: 3,
+              phase: isFinalWeek ? 'Test 1RM / Pic' : (isDeloadWeek ? 'Deload Force' : 'Force / Intensification'),
+              isDeload: isDeloadWeek,
+              isTest: isFinalWeek,
+              pct: heavyPct,
+              tmBumpKg: 0,
+              scheme: j3Spec.scheme,
+              repTarget: j3Spec.repTarget,
+              rpe: j3Spec.rpe,
+              rest: j3Spec.rest,
+              coachCue: j3Spec.cue,
+              durationMin: 20,
+              status: 'pending',
+              proposedKgSnapshot: null,
+              actualKg: null,
+              actualReps: '',
+              notes: '',
+              completedAt: null
+            });
+          } else {
+            // freq === 4 : Spécialisation Ondulatoire (Smolov Jr sécurisé / Bulgarian-lite)
+            const daySpecs = isFinalWeek
+              ? [
+                  { day: 1, phase: 'Affûtage 1', pct: 75, isDeload: true, isTest: false, scheme: '4 × 2 reps', repTarget: 2, rpe: 'RPE 6.5', rest: 'Repos 2:00', cue: 'Décharge du volume : garde le mouvement fluide.' },
+                  { day: 2, phase: 'Vitesse', pct: 65, isDeload: true, isTest: false, scheme: '5 × 1 rep', repTarget: 1, rpe: 'RPE 6', rest: 'Repos 1:30', cue: 'Activation nerveuse rapide, zéro fatigue.' },
+                  { day: 3, phase: 'Rappel Lourd', pct: 85, isDeload: true, isTest: false, scheme: '2 × 1 rep', repTarget: 1, rpe: 'RPE 7.5', rest: 'Repos 2:30', cue: 'Sensation de charge avant le test (repos complet 48h après).' },
+                  { day: 4, phase: 'Test 1RM / Pic', pct: heavyPct, isDeload: false, isTest: true, ...makeMainScheme(heavyPct, 'TEST') }
+                ]
+              : [
+                  {
+                    day: 1,
+                    phase: isDeloadWeek ? 'Deload' : 'Volume Modéré',
+                    pct: isDeloadWeek ? 65 : Math.max(67.5, Math.round((heavyPct - 10) / 2.5) * 2.5),
+                    isDeload: isDeloadWeek,
+                    isTest: false,
+                    scheme: isOly ? '6 × 2 reps' : (isDL ? '4 × 4 reps' : '6 × 4 reps'),
+                    repTarget: isOly ? 2 : 4,
+                    rpe: isDeloadWeek ? 'RPE 6' : 'RPE 7.5',
+                    rest: 'Repos 1:30 – 2:00',
+                    cue: 'Jour 1 Spécialisation : volume propre pour bâtir la maîtrise motrice.'
+                  },
+                  {
+                    day: 2,
+                    phase: 'Technique / Tempo',
+                    pct: isDeloadWeek ? 60 : Math.max(65, Math.round((heavyPct - 15) / 2.5) * 2.5),
+                    isDeload: true,
+                    isTest: false,
+                    scheme: isOly ? '5 × 2 reps (pause)' : '5 × 3 reps (tempo 3-1-X)',
+                    repTarget: isOly ? 2 : 3,
+                    rpe: 'RPE 6.5',
+                    rest: 'Repos 1:30',
+                    cue: 'Jour 2 léger/technique : renforce le contrôle moteur sans fatigue SNC.'
+                  },
+                  {
+                    day: 3,
+                    phase: isDeloadWeek ? 'Deload' : 'Force Intermédiaire',
+                    pct: isDeloadWeek ? 70 : Math.max(75, Math.round((heavyPct - 5) / 2.5) * 2.5),
+                    isDeload: isDeloadWeek,
+                    isTest: false,
+                    scheme: isOly ? '6 × 2 reps' : (isDL ? '4 × 3 reps' : '5 × 3 reps'),
+                    repTarget: isOly ? 2 : 3,
+                    rpe: isDeloadWeek ? 'RPE 6.5' : 'RPE 8',
+                    rest: 'Repos 2:00 – 2:30',
+                    cue: 'Jour 3 : montée en intensité maîtrisée.'
+                  },
+                  {
+                    day: 4,
+                    phase: isDeloadWeek ? 'Deload Léger' : 'Intensification Lourde',
+                    pct: heavyPct,
+                    isDeload: isDeloadWeek,
+                    isTest: false,
+                    ...makeMainScheme(heavyPct, 'MAIN')
+                  }
+                ];
+
+            daySpecs.forEach(ds => {
+              sessions.push({
+                id: `sp-${w}-${ds.day}`,
+                week: w,
+                day: ds.day,
+                phase: ds.phase,
+                isDeload: ds.isDeload,
+                isTest: ds.isTest,
+                pct: ds.pct,
+                tmBumpKg: 0,
+                scheme: ds.scheme,
+                repTarget: ds.repTarget,
+                rpe: ds.rpe,
+                rest: ds.rest,
+                coachCue: ds.cue || ds.coachCue || '',
+                durationMin: 18,
+                status: 'pending',
+                proposedKgSnapshot: null,
+                actualKg: null,
+                actualReps: '',
+                notes: '',
+                completedAt: null
+              });
+            });
+          }
+        }
+
+        const modelLabels = {
+          PEAKING: 'Force Max (Prilepin)',
+          HYPERTROPHY: 'Base & Volume',
+          WENDLER: '5/3/1 Progressif'
+        };
+
+        return {
+          id: `strprog-${Date.now()}`,
+          createdAt: getTodayISO(),
+          name: (name || '').trim() || `Prog. ${lift} • ${freq}×/sem`,
+          lift,
+          category: cat,
+          initial1RM: Number(ref1RM),
+          working1RM: Number(ref1RM),
+          freq,
+          weeks,
+          model,
+          modelLabel: modelLabels[model] || 'Force Max',
+          sessions
+        };
+      }
+
+      function syncStrengthProgramFormHints() {
+        const liftEl = document.getElementById('strProgLift');
+        const rmEl = document.getElementById('strProg1RM');
+        const liftHint = document.getElementById('strProgLiftHint');
+        const freqHint = document.getElementById('strProgFreqHint');
+        if (!liftEl) return;
+
+        const lift = liftEl.value || LIFTS[0];
+        strProgConfig.lift = lift;
+        const best1RM = getBest1RMForLift(lift);
+        if (rmEl && rmEl.dataset.lastLift !== lift) {
+          rmEl.value = best1RM > 0 ? String(formatKg(best1RM)) : '';
+          rmEl.dataset.lastLift = lift;
+        }
+        if (liftHint) {
+          if (best1RM > 0) {
+            liftHint.className = 'text-[11px] text-emerald-400 mt-1.5';
+            liftHint.textContent = `1RM détecté dans tes PRs : ${formatKg(best1RM)} kg (modifiable).`;
+          } else {
+            liftHint.className = 'text-[11px] text-amber-300 mt-1.5';
+            liftHint.textContent = 'Aucun PR enregistré pour ce mouvement — indique ton 1RM estimé (kg).';
+          }
+        }
+        if (freqHint) {
+          const cat = classifyLift(lift);
+          const f = strProgConfig.freq;
+          if (cat === 'OLY') {
+            freqHint.textContent = `Haltérophilie (${f}×/sem) : schéma Prilepin strict 1–3 reps/série (technique, vitesse & force).`;
+          } else if (cat === 'DEADLIFT' && f >= 3) {
+            freqHint.textContent = `Deadlift ${f}×/sem : 1 séance lourde + séances vitesse/pause pour préserver ton dos & SNC.`;
+          } else if (f === 1) {
+            freqHint.textContent = '1×/sem : progression linéaire / vagues (idéal en complément de tes WODs CrossFit).';
+          } else if (f === 2) {
+            freqHint.textContent = '2×/sem (Optimal) : alternance Force lourde + Volume/Technique (style Hatch / H-V).';
+          } else if (f === 3) {
+            freqHint.textContent = '3×/sem (Haute fréquence) : schéma Lourd / Léger-Vitesse / Volume (HLM / Russian).';
+          } else {
+            freqHint.textContent = '4×/sem (Spécialisation) : cycle ondulatoire contrôlé avec deload et test 1RM.';
+          }
+        }
+      }
+
+      function upsertStrengthHistoryFromProgram(prog, sess) {
+        const key = `${prog.id}:${sess.id}`;
+        const propKg = sess.proposedKgSnapshot || getSessionProposedKg(prog, sess);
+        const usedKg = sess.actualKg || propKg;
+        const scoreText = `${sess.actualReps || sess.scheme} @ ${formatKg(usedKg)} kg`;
+        const statusNote = sess.status === 'alternative'
+          ? `Charge alt. (proposé ${formatKg(propKg)} kg)${sess.notes ? ` • ${sess.notes}` : ''}`
+          : (sess.notes || `Charge validée (${prog.name})`);
+
+        const existingIdx = (appData.strengthHistory || []).findIndex(h => h.programSessionKey === key);
+        const entry = {
+          id: existingIdx >= 0 ? appData.strengthHistory[existingIdx].id : `sh-${Date.now()}`,
+          programSessionKey: key,
+          title: `${prog.lift} — ${prog.name} (S${sess.week} J${sess.day})`,
+          date: sess.completedAt || getTodayISO(),
+          score: scoreText,
+          notes: statusNote,
+          blocks: [{
+            lift: prog.lift,
+            mins: sess.durationMin || 20,
+            scheme: sess.actualReps || sess.scheme,
+            pct: sess.pct,
+            rest: sess.rest,
+            loadText: `${sess.pct}% • Proposé ${formatKg(propKg)} kg • Réalisé ${formatKg(usedKg)} kg`
+          }]
+        };
+        if (existingIdx >= 0) appData.strengthHistory[existingIdx] = entry;
+        else appData.strengthHistory.unshift(entry);
+      }
+
+      function validateStrengthProgramSession(programId, sessionId) {
+        const prog = (appData.strengthPrograms || []).find(p => p.id === programId);
+        const sess = prog ? prog.sessions.find(s => s.id === sessionId) : null;
+        if (!prog || !sess) return;
+        const propKg = getSessionProposedKg(prog, sess);
+        sess.status = 'validated';
+        sess.proposedKgSnapshot = propKg;
+        sess.actualKg = propKg;
+        sess.actualReps = sess.scheme;
+        sess.completedAt = getTodayISO();
+        upsertStrengthHistoryFromProgram(prog, sess);
+        saveData();
+        renderStrengthProgramSection();
+        renderStrengthHistory();
+        if (currentStrength && currentStrength.programContext && currentStrength.programContext.sessionId === sessionId) {
+          renderCurrentStrength();
+        }
+        showToast(`Charge validée : ${formatKg(propKg)} kg !`, 'emerald');
+      }
+
+      function parseRepsForPrEstimate(repsStr, fallbackRep) {
+        const s = String(repsStr || '').trim();
+        const xMatch = s.match(/[×x]\s*(\d+)/i);
+        if (xMatch) return Math.max(1, parseInt(xMatch[1], 10));
+        const pureNum = s.match(/^(\d+)/);
+        if (pureNum) return Math.max(1, parseInt(pureNum[1], 10));
+        return Math.max(1, parseInt(fallbackRep, 10) || 1);
+      }
+
+      function updateAltLoadModalPreviews() {
+        if (!pendingAltLoadCtx) return;
+        const prog = (appData.strengthPrograms || []).find(p => p.id === pendingAltLoadCtx.programId);
+        const sess = prog ? prog.sessions.find(s => s.id === pendingAltLoadCtx.sessionId) : null;
+        if (!prog || !sess) return;
+
+        const actualKg = parseFloat(document.getElementById('altLoadKg')?.value);
+        const repsVal = document.getElementById('altLoadReps')?.value || '';
+        const recalcWrap = document.getElementById('altLoadRecalcWrap');
+        const recalcPrev = document.getElementById('altLoadRecalcPreview');
+        const prWrap = document.getElementById('altLoadSavePrWrap');
+        const prPrev = document.getElementById('altLoadSavePrPreview');
+
+        if (!(actualKg > 0)) {
+          if (prWrap) prWrap.classList.add('hidden');
+          return;
+        }
+
+        // Prévisualisation recalibrage 1RM de travail (désactivé en Deload)
+        if (recalcWrap && recalcPrev) {
+          if (sess.isDeload) {
+            recalcWrap.classList.add('hidden');
+          } else {
+            recalcWrap.classList.remove('hidden');
+            const ratio = Math.max(0.55, getSessionEffectiveRatio(prog, sess));
+            const rawImplied = actualKg / ratio;
+            const minBound = prog.working1RM * 0.78;
+            const maxBound = prog.working1RM * 1.22;
+            const newWorking = roundWeightKg(Math.min(maxBound, Math.max(minBound, rawImplied)));
+            const diff = newWorking - prog.working1RM;
+            const diffTxt = diff === 0 ? 'inchangé' : `${diff > 0 ? '+' : ''}${formatKg(diff)} kg`;
+            recalcPrev.textContent = `Nouveau 1RM de travail estimé : ${formatKg(newWorking)} kg (${diffTxt} vs ${formatKg(prog.working1RM)} kg).`;
+          }
+        }
+
+        // Détection nouveau PR
+        if (prWrap && prPrev) {
+          const repForPr = parseRepsForPrEstimate(repsVal, sess.repTarget);
+          const est1RM = calculate1RM(actualKg, repForPr);
+          const currentBest = getBest1RMForLift(prog.lift);
+          if (est1RM > currentBest && actualKg >= 10) {
+            prWrap.classList.remove('hidden');
+            prPrev.textContent = `${formatKg(actualKg)} kg × ${repForPr} → 1RM est. ${formatKg(est1RM)} kg (ancien : ${currentBest > 0 ? `${formatKg(currentBest)} kg` : 'aucun'}).`;
+          } else {
+            prWrap.classList.add('hidden');
+          }
+        }
+      }
+
+      function openAltLoadModal(programId, sessionId, fromActivePage = false) {
+        const prog = (appData.strengthPrograms || []).find(p => p.id === programId);
+        const sess = prog ? prog.sessions.find(s => s.id === sessionId) : null;
+        if (!prog || !sess) return;
+        const propKg = getSessionProposedKg(prog, sess);
+        pendingAltLoadCtx = { programId, sessionId, fromActivePage };
+
+        document.getElementById('altLoadMeta').textContent = `${prog.lift} • S${sess.week} J${sess.day} (${sess.scheme} @ ${sess.pct}%)`;
+        document.getElementById('altLoadProposedBadge').textContent = `${formatKg(propKg)} kg`;
+        document.getElementById('altLoadKg').value = String(sess.actualKg || propKg);
+        document.getElementById('altLoadReps').value = sess.actualReps || sess.scheme;
+        document.getElementById('altLoadNotes').value = sess.notes || '';
+        const recalcEl = document.getElementById('altLoadRecalc');
+        if (recalcEl) recalcEl.checked = false;
+        const prEl = document.getElementById('altLoadSavePr');
+        if (prEl) prEl.checked = true;
+
+        updateAltLoadModalPreviews();
+        document.getElementById('strengthAltLoadModal')?.classList.remove('hidden');
+      }
+
+      function closeAltLoadModal() {
+        document.getElementById('strengthAltLoadModal')?.classList.add('hidden');
+        pendingAltLoadCtx = null;
+      }
+
+      function launchStrengthProgramSession(programId, sessionId) {
+        const prog = (appData.strengthPrograms || []).find(p => p.id === programId);
+        const sess = prog ? prog.sessions.find(s => s.id === sessionId) : null;
+        if (!prog || !sess) return;
+        stopStrengthTimer();
+        const propKg = getSessionProposedKg(prog, sess);
+        const warmupText = getStrengthWarmupRamp(propKg);
+        const pctBaseLabel = prog.model === 'WENDLER' ? `${sess.pct}% TM` : `${sess.pct}% 1RM`;
+        currentStrength = {
+          duration: sess.durationMin || 20,
+          style: sess.scheme.includes('EMOM') ? 'EMOM' : 'HEAVY',
+          badge: `PROG • S${sess.week} J${sess.day} • ${sess.phase.toUpperCase()}`,
+          title: `${prog.lift} (${prog.name})`,
+          subtitle: sess.coachCue,
+          totalSeconds: (sess.durationMin || 20) * 60,
+          programContext: { programId: prog.id, sessionId: sess.id },
+          blocks: [
+            {
+              lift: `${prog.lift} — Échauffement`,
+              mins: 5,
+              scheme: 'Montée progressive',
+              pct: 50,
+              rest: 'Repos 1:00',
+              loadText: warmupText
+            },
+            {
+              lift: prog.lift,
+              mins: Math.max(10, (sess.durationMin || 20) - 5),
+              scheme: sess.scheme,
+              pct: sess.pct,
+              rest: `${sess.rest} • ${sess.rpe}`,
+              loadText: `Charge proposée : ${formatKg(propKg)} kg (${pctBaseLabel})`
+            }
+          ]
+        };
+        strengthSecondsLeft = currentStrength.totalSeconds;
+        renderCurrentStrength();
+        openStrengthActivePage();
+      }
+
+      function renderStrengthProgramSection() {
+        const liftSelect = document.getElementById('strProgLift');
+        if (liftSelect && liftSelect.options.length === 0) {
+          liftSelect.innerHTML = LIFTS.map(l => `<option value="${l}">${l}</option>`).join('');
+        }
+        syncStrengthProgramFormHints();
+
+        const programs = appData.strengthPrograms || [];
+        const headerBar = document.getElementById('strProgramHeaderBar');
+        const selectEl = document.getElementById('strProgramSelect');
+        const creatorCard = document.getElementById('strProgramCreatorCard');
+        const cancelBtn = document.getElementById('btnCancelNewStrProgram');
+        const activeView = document.getElementById('strActiveProgramView');
+
+        if (programs.length === 0) {
+          activeStrProgramId = null;
+          showStrProgCreator = true;
+          headerBar?.classList.add('hidden');
+          creatorCard?.classList.remove('hidden');
+          cancelBtn?.classList.add('hidden');
+          activeView?.classList.add('hidden');
+          return;
+        }
+
+        if (!activeStrProgramId || !programs.some(p => p.id === activeStrProgramId)) {
+          activeStrProgramId = programs[0].id;
+          const firstPendingSp = programs[0].sessions.find(s => s.status === 'pending');
+          activeStrWeek = firstPendingSp ? firstPendingSp.week : 1;
+        }
+        const prog = programs.find(p => p.id === activeStrProgramId) || programs[0];
+
+        headerBar?.classList.remove('hidden');
+        if (selectEl) {
+          selectEl.innerHTML = programs.map(p => `<option value="${p.id}" ${p.id === prog.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
+        }
+
+        if (showStrProgCreator) {
+          creatorCard?.classList.remove('hidden');
+          cancelBtn?.classList.remove('hidden');
+          activeView?.classList.add('hidden');
+          return;
+        }
+
+        creatorCard?.classList.add('hidden');
+        cancelBtn?.classList.add('hidden');
+        activeView?.classList.remove('hidden');
+
+        const total = prog.sessions.length;
+        const done = prog.sessions.filter(s => s.status !== 'pending').length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const nextPending = prog.sessions.find(s => s.status === 'pending');
+        if (activeStrWeek < 1 || activeStrWeek > prog.weeks) {
+          activeStrWeek = nextPending ? nextPending.week : 1;
+        }
+
+        const weekPillsHtml = Array.from({ length: prog.weeks }, (_, i) => i + 1).map(w => {
+          const wSess = prog.sessions.filter(s => s.week === w);
+          const allDone = wSess.length > 0 && wSess.every(s => s.status !== 'pending');
+          const isAct = w === activeStrWeek;
+          return `<button type="button" data-sp-week="${w}" class="shrink-0 min-h-[36px] px-3 rounded-xl border text-xs font-bold transition active:scale-95 ${
+            isAct
+              ? 'bg-orange-500/20 border-orange-500 text-orange-300'
+              : (allDone ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-surface-800 border-zinc-700/80 text-zinc-400')
+          }">S${w}${allDone ? ' ✓' : ''}</button>`;
+        }).join('');
+
+        const weekSessions = prog.sessions.filter(s => s.week === activeStrWeek);
+        const sessionsHtml = weekSessions.map(s => {
+          const propKg = getSessionProposedKg(prog, s);
+          let warmup = getStrengthWarmupRamp(propKg);
+          if (prog.model === 'WENDLER' && s.day === 1) {
+            const tm = roundWeightKg((Number(prog.working1RM) || Number(prog.initial1RM) || 0) * 0.90) + (Number(s.tmBumpKg) || 0);
+            if (s.pct === 85) warmup = `Vague 5/3/1 : ${formatKg(roundWeightKg(tm * 0.65))} kg × 5 → ${formatKg(roundWeightKg(tm * 0.75))} kg × 5 → Top set ${formatKg(propKg)} kg`;
+            else if (s.pct === 90) warmup = `Vague 5/3/1 : ${formatKg(roundWeightKg(tm * 0.70))} kg × 3 → ${formatKg(roundWeightKg(tm * 0.80))} kg × 3 → Top set ${formatKg(propKg)} kg`;
+            else if (s.pct === 95) warmup = `Vague 5/3/1 : ${formatKg(roundWeightKg(tm * 0.75))} kg × 5 → ${formatKg(roundWeightKg(tm * 0.85))} kg × 3 → Top set ${formatKg(propKg)} kg`;
+            else if (s.pct === 60) warmup = `Deload : ${formatKg(roundWeightKg(tm * 0.40))} kg × 5 → ${formatKg(roundWeightKg(tm * 0.50))} kg × 5 → ${formatKg(propKg)} kg × 5`;
+          }
+          const pctLabel = prog.model === 'WENDLER' ? `${s.pct}% TM` : `${s.pct}% 1RM`;
+          const isDone = s.status !== 'pending';
+          const isNext = nextPending && nextPending.id === s.id;
+
+          let actionBlock = '';
+          if (!isDone) {
+            actionBlock = `
+              <div class="mt-3 p-3 rounded-2xl bg-surface-950/80 border border-orange-500/30">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <div>
+                    <p class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">Charge proposée (${pctLabel})</p>
+                    <p class="font-display text-2xl text-orange-400 leading-none mt-0.5">${formatKg(propKg)} <span class="text-xs font-sans text-zinc-400">kg</span></p>
+                  </div>
+                  <button type="button" data-sp-launch="${s.id}" class="min-h-[36px] px-3 rounded-xl bg-surface-800 hover:bg-surface-700 border border-zinc-700 text-[11px] font-bold text-zinc-200 active:scale-95 transition">Chrono</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-sp-validate="${s.id}" class="min-h-[40px] px-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs uppercase active:scale-95 transition">✓ Valider ${formatKg(propKg)} kg</button>
+                  <button type="button" data-sp-alt="${s.id}" class="min-h-[40px] px-2.5 rounded-xl bg-surface-800 hover:bg-orange-500/15 border border-orange-500/40 text-orange-300 font-bold text-xs uppercase active:scale-95 transition">Autre charge</button>
+                </div>
+              </div>
+            `;
+          } else {
+            const isAlt = s.status === 'alternative';
+            const repEst = parseRepsForPrEstimate(s.actualReps || s.scheme, s.repTarget);
+            const est1RM = calculate1RM(s.actualKg || propKg, repEst);
+            const beatsPr = est1RM > getBest1RMForLift(prog.lift);
+            actionBlock = `
+              <div class="mt-3 p-3 rounded-2xl ${isAlt ? 'bg-amber-500/10 border-amber-500/35' : 'bg-emerald-500/10 border-emerald-500/35'} border">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold ${isAlt ? 'text-amber-300' : 'text-emerald-300'}">
+                      ${isAlt ? `✎ Charge alternative : ${formatKg(s.actualKg)} kg` : `✓ Charge validée : ${formatKg(s.actualKg)} kg`}
+                    </p>
+                    <p class="text-[11px] text-zinc-400 mt-0.5 break-words">
+                      ${isAlt ? `Proposé : ${formatKg(propKg)} kg • ` : ''}${formatDateFR(s.completedAt)}${s.actualReps && s.actualReps !== s.scheme ? ` • ${escapeHtml(s.actualReps)}` : ''}${s.notes ? ` • ${escapeHtml(s.notes)}` : ''}
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-sp-alt="${s.id}" class="px-2.5 py-1.5 rounded-lg bg-surface-900 border border-zinc-700 text-[10px] font-semibold text-zinc-200">Modifier</button>
+                    <button type="button" data-sp-undo="${s.id}" class="px-2 py-1.5 rounded-lg bg-surface-900 border border-zinc-700 text-[10px] font-semibold text-zinc-400 hover:text-red-400">↺</button>
+                  </div>
+                </div>
+                ${beatsPr ? `<button type="button" data-sp-save-pr="${s.id}" class="mt-2 w-full min-h-[34px] rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-[11px] font-bold text-emerald-300 active:scale-95 transition">+ Enregistrer en PR (1RM est. ${formatKg(est1RM)} kg)</button>` : ''}
+              </div>
+            `;
+          }
+
+          return `
+            <div class="bg-surface-900 border ${isDone ? (s.status === 'alternative' ? 'border-amber-500/35' : 'border-emerald-500/35') : (isNext ? 'border-orange-500/50' : 'border-zinc-800/80')} rounded-3xl p-4">
+              <div class="flex items-start justify-between gap-2 mb-1.5">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="px-2 py-0.5 rounded-md bg-orange-500/15 border border-orange-500/30 text-[10px] text-orange-400 font-bold uppercase tracking-wide">S${s.week} • J${s.day}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-surface-800 border border-zinc-700/80 text-[10px] text-zinc-300 font-bold uppercase">${escapeHtml(s.phase)}</span>
+                    ${isNext ? '<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-[10px] text-emerald-300 font-bold uppercase">Suivante</span>' : ''}
+                  </div>
+                  <h4 class="font-display text-lg uppercase text-white leading-tight break-words">${escapeHtml(s.scheme)}</h4>
+                </div>
+                <span class="px-2.5 py-1 rounded-xl bg-surface-800 border border-zinc-700/80 text-xs font-bold text-zinc-200 shrink-0">${escapeHtml(s.rpe)}</span>
+              </div>
+              <p class="text-[11px] text-zinc-400 leading-snug">${escapeHtml(warmup)}</p>
+              <p class="text-[11px] text-zinc-500 mt-0.5">${escapeHtml(s.rest)}</p>
+              <p class="text-[11px] text-zinc-300 bg-surface-800/60 border border-zinc-800 rounded-xl px-3 py-2 mt-2 leading-snug">${escapeHtml(s.coachCue)}</p>
+              ${actionBlock}
+            </div>
+          `;
+        }).join('');
+
+        const refDelta = prog.working1RM - prog.initial1RM;
+        const refDeltaTxt = refDelta !== 0 ? ` (${refDelta > 0 ? '+' : ''}${formatKg(refDelta)} kg)` : '';
+
+        activeView.innerHTML = `
+          <div class="bg-surface-900 border border-zinc-800/80 rounded-3xl p-4">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="min-w-0 flex-1">
+                <span class="inline-block px-2 py-0.5 rounded-md bg-orange-500/15 border border-orange-500/30 text-[10px] text-orange-400 font-bold uppercase tracking-wider mb-1">${escapeHtml(prog.lift)} • ${prog.freq}×/sem • ${escapeHtml(prog.modelLabel)}</span>
+                <h3 class="font-display text-xl uppercase text-white leading-tight break-words">${escapeHtml(prog.name)}</h3>
+                <p class="text-[11px] text-zinc-400 mt-0.5">1RM de travail : <strong class="text-emerald-400">${formatKg(prog.working1RM)} kg</strong>${refDeltaTxt}${prog.model === 'WENDLER' ? ` • TM : ${formatKg(roundWeightKg(prog.working1RM * 0.90))} kg` : ''}</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-sp-rename="${prog.id}" title="Renommer ce programme" class="w-9 h-9 rounded-xl bg-surface-800 border border-zinc-700 text-zinc-300 hover:text-orange-400 flex items-center justify-center active:scale-95 transition">${RENAME_ICON_SVG}</button>
+                <button type="button" data-sp-delete="${prog.id}" title="Supprimer ce programme" class="w-9 h-9 rounded-xl bg-surface-800 border border-zinc-700 text-zinc-400 hover:text-red-400 flex items-center justify-center active:scale-95 transition">✕</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="text-zinc-400">Suivi : <strong class="text-white">${done}/${total}</strong> séances</span>
+              <span class="font-display text-base text-emerald-400">${pct}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-surface-800 rounded-full overflow-hidden border border-zinc-700/50">
+              <div class="h-full bg-gradient-to-r from-orange-500 to-emerald-400 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">${weekPillsHtml}</div>
+
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Semaine ${activeStrWeek} / ${prog.weeks}</span>
+            <span class="text-[11px] text-zinc-500">${weekSessions.filter(s => s.status !== 'pending').length}/${weekSessions.length} faite(s)</span>
+          </div>
+
+          <div class="space-y-3">${sessionsHtml}</div>
+        `;
+      }
+
       // --- Navigation ---
       function safeRenderTab(tabId) {
         try {
@@ -3099,6 +5029,7 @@
           else if (tabId === 'add') updateSheetSyncUI();
           else if (tabId === 'strength') {
             renderStrengthLiftsChips();
+            renderStrengthProgramSection();
             renderSavedStrength();
             renderStrengthHistory();
             paintSliderTrack(document.getElementById('strengthDuration'));
@@ -3106,6 +5037,7 @@
             updateSettingsUI();
             renderFocusSkillsChips();
             syncDurationWithMoves();
+            renderHyroxSection();
             renderSavedWods();
             renderWodHistory();
           }
@@ -3129,13 +5061,19 @@
       }
 
       function triggerReset() {
-        openConfirm('Réinitialiser les données ?', 'Toutes vos données locales (PR, Skills, WODs, Force) seront effacées.', () => {
+        openConfirm('Réinitialiser les données ?', 'Toutes vos données locales (PR, Skills, WODs, Force, Programmes) seront effacées.', () => {
           appData = getDefaultData();
+          activeHyroxProgramId = null;
+          activeStrProgramId = null;
+          showHyroxCreator = false;
+          showStrProgCreator = false;
           saveData();
           renderPRs();
           renderSkills();
+          renderHyroxSection();
           renderSavedWods();
           renderWodHistory();
+          renderStrengthProgramSection();
           renderSavedStrength();
           renderStrengthHistory();
           showToast('Données réinitialisées', 'emerald');
@@ -3356,6 +5294,27 @@
           document.getElementById('btnRegenerateWod')?.addEventListener('click', () => generateWod(true));
           document.getElementById('btnCloseWodPage')?.addEventListener('click', closeWodActivePage);
           document.getElementById('btnWodSave')?.addEventListener('click', saveCurrentWod);
+          document.getElementById('btnRenameActiveWod')?.addEventListener('click', () => {
+            if (!currentWod) return;
+            openRenameModal({
+              title: 'Renommer le WOD',
+              sub: 'Modifie le nom de ce WOD.',
+              currentValue: currentWod.title,
+              onSave: newName => {
+                currentWod.title = newName;
+                if (currentWod.savedId) {
+                  const saved = (appData.savedWods || []).find(w => w.id === currentWod.savedId);
+                  if (saved) {
+                    saved.title = newName;
+                    saveData();
+                    renderSavedWods();
+                  }
+                }
+                renderCurrentWod();
+                showToast('WOD renommé !', 'emerald');
+              }
+            });
+          });
           document.getElementById('btnToggleWarmup')?.addEventListener('click', () => {
             const panel = document.getElementById('wodWarmupPanel');
             if (!panel) return;
@@ -3421,12 +5380,30 @@
             const launchWod = w => {
               stopWodTimer();
               wodRounds = 1;
-              currentWod = { ...w, exercises: w.exercises.map(x => ({ ...x })) };
+              currentWod = { ...w, savedId: w.id, exercises: w.exercises.map(x => ({ ...x })) };
               wodSecondsLeft = w.totalSeconds || 720;
               wodSecondsElapsed = 0;
               renderCurrentWod();
               openWodActivePage();
             };
+
+            const renameBtn = e.target.closest('button[data-rename-wod]');
+            if (renameBtn) {
+              const found = appData.savedWods.find(w => w.id === renameBtn.dataset.renameWod);
+              if (!found) return;
+              openRenameModal({
+                title: 'Renommer le WOD',
+                sub: 'Donne un nom personnalisé à ce WOD sauvegardé.',
+                currentValue: found.title,
+                onSave: newName => {
+                  found.title = newName;
+                  saveData();
+                  renderSavedWods();
+                  showToast('WOD renommé !', 'emerald');
+                }
+              });
+              return;
+            }
 
             const detailBtn = e.target.closest('button[data-detail-wod]');
             if (detailBtn) {
@@ -3504,6 +5481,25 @@
           });
 
           document.getElementById('wodHistoryList')?.addEventListener('click', e => {
+            const renameBtn = e.target.closest('button[data-rename-wod-hist]');
+            if (renameBtn) {
+              const h = appData.wodHistory.find(item => item.id === renameBtn.dataset.renameWodHist);
+              if (!h) return;
+              openRenameModal({
+                title: 'Renommer dans l’historique',
+                sub: 'Modifie le titre de cette séance WOD.',
+                currentValue: h.title,
+                onSave: newName => {
+                  h.title = newName;
+                  saveData();
+                  renderWodHistory();
+                  renderSavedWods();
+                  showToast('Séance WOD renommée !', 'emerald');
+                }
+              });
+              return;
+            }
+
             const detailBtn = e.target.closest('button[data-detail-wod-hist]');
             if (detailBtn) {
               const h = appData.wodHistory.find(item => item.id === detailBtn.dataset.detailWodHist);
@@ -3592,6 +5588,37 @@
           document.getElementById('btnRegenerateStrength')?.addEventListener('click', () => generateStrengthSession(true));
           document.getElementById('btnCloseStrengthPage')?.addEventListener('click', closeStrengthActivePage);
           document.getElementById('btnStrengthSave')?.addEventListener('click', saveCurrentStrength);
+          document.getElementById('btnRenameActiveStrength')?.addEventListener('click', () => {
+            if (!currentStrength) return;
+            openRenameModal({
+              title: 'Renommer la séance Force',
+              sub: 'Modifie le nom de cette séance Force.',
+              currentValue: currentStrength.title,
+              onSave: newName => {
+                currentStrength.title = newName;
+                if (currentStrength.savedId) {
+                  const saved = (appData.savedStrength || []).find(s => s.id === currentStrength.savedId);
+                  if (saved) {
+                    saved.title = newName;
+                    saveData();
+                    renderSavedStrength();
+                  }
+                }
+                renderCurrentStrength();
+                showToast('Séance Force renommée !', 'emerald');
+              }
+            });
+          });
+          document.getElementById('btnStrengthProgValidateActive')?.addEventListener('click', () => {
+            const ctx = currentStrength?.programContext;
+            if (!ctx) return;
+            validateStrengthProgramSession(ctx.programId, ctx.sessionId);
+          });
+          document.getElementById('btnStrengthProgAltActive')?.addEventListener('click', () => {
+            const ctx = currentStrength?.programContext;
+            if (!ctx) return;
+            openAltLoadModal(ctx.programId, ctx.sessionId, true);
+          });
           document.getElementById('btnStrengthStart')?.addEventListener('click', toggleStrengthTimer);
           document.getElementById('btnStrengthReset')?.addEventListener('click', () => {
             if (!currentStrength) return;
@@ -3617,11 +5644,29 @@
           document.getElementById('savedStrengthList')?.addEventListener('click', e => {
             const launchStr = s => {
               stopStrengthTimer();
-              currentStrength = { ...s, blocks: s.blocks.map(b => ({ ...b })) };
+              currentStrength = { ...s, savedId: s.id, blocks: s.blocks.map(b => ({ ...b })) };
               strengthSecondsLeft = s.totalSeconds || 900;
               renderCurrentStrength();
               openStrengthActivePage();
             };
+
+            const renameBtn = e.target.closest('button[data-rename-str]');
+            if (renameBtn) {
+              const found = appData.savedStrength.find(s => s.id === renameBtn.dataset.renameStr);
+              if (!found) return;
+              openRenameModal({
+                title: 'Renommer la séance Force',
+                sub: 'Donne un nom personnalisé à cette séance sauvegardée.',
+                currentValue: found.title,
+                onSave: newName => {
+                  found.title = newName;
+                  saveData();
+                  renderSavedStrength();
+                  showToast('Séance Force renommée !', 'emerald');
+                }
+              });
+              return;
+            }
 
             const detailBtn = e.target.closest('button[data-detail-str]');
             if (detailBtn) {
@@ -3680,6 +5725,24 @@
           });
 
           document.getElementById('strengthHistoryList')?.addEventListener('click', e => {
+            const renameBtn = e.target.closest('button[data-rename-str-hist]');
+            if (renameBtn) {
+              const h = appData.strengthHistory.find(item => item.id === renameBtn.dataset.renameStrHist);
+              if (!h) return;
+              openRenameModal({
+                title: 'Renommer dans l’historique',
+                sub: 'Modifie le titre de cette séance Force.',
+                currentValue: h.title,
+                onSave: newName => {
+                  h.title = newName;
+                  saveData();
+                  renderStrengthHistory();
+                  showToast('Séance Force renommée !', 'emerald');
+                }
+              });
+              return;
+            }
+
             const detailBtn = e.target.closest('button[data-detail-str-hist]');
             if (detailBtn) {
               const h = appData.strengthHistory.find(item => item.id === detailBtn.dataset.detailStrHist);
@@ -3760,14 +5823,478 @@
             if (typeof fn === 'function') fn();
           });
 
+          // Modale Renommer
+          document.getElementById('renameCancel')?.addEventListener('click', closeRenameModal);
+          document.getElementById('renameForm')?.addEventListener('submit', e => {
+            e.preventDefault();
+            const val = (document.getElementById('renameInput')?.value || '').trim();
+            if (!val) {
+              showToast('Le nom ne peut pas être vide', 'error');
+              return;
+            }
+            const fn = renameCallback;
+            closeRenameModal();
+            if (typeof fn === 'function') fn(val);
+          });
+
+          // PROGRAMME PRÉPA HYROX : événements
+          document.querySelectorAll('.hyrox-div-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              hyroxConfig.division = btn.dataset.hyroxDiv;
+              document.querySelectorAll('.hyrox-div-btn').forEach(b => {
+                const active = b === btn;
+                const colSpan = b.dataset.hyroxDiv === 'DOUBLES' ? 'col-span-2 min-h-[40px]' : 'min-h-[42px]';
+                b.className = `hyrox-div-btn ${colSpan} px-2 rounded-2xl border text-xs font-bold transition ${active ? 'bg-orange-500/15 border-orange-500 text-orange-300' : 'bg-surface-800 border-zinc-700/80 text-zinc-300'}`;
+              });
+            });
+          });
+
+          document.querySelectorAll('.hyrox-weeks-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              hyroxConfig.weeks = parseInt(btn.dataset.hyroxWeeks, 10) || 8;
+              document.querySelectorAll('.hyrox-weeks-btn').forEach(b => {
+                const active = b === btn;
+                b.className = `hyrox-weeks-btn min-h-[40px] rounded-xl border text-xs font-bold transition ${active ? 'bg-orange-500/15 border-orange-500 text-orange-300' : 'bg-surface-800 border-zinc-700/80 text-zinc-300'}`;
+              });
+            });
+          });
+
+          document.querySelectorAll('.hyrox-freq-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              hyroxConfig.freq = parseInt(btn.dataset.hyroxFreq, 10) || 4;
+              document.querySelectorAll('.hyrox-freq-btn').forEach(b => {
+                const active = b === btn;
+                b.className = `hyrox-freq-btn min-h-[40px] rounded-xl border text-xs font-bold transition ${active ? 'bg-orange-500/15 border-orange-500 text-orange-300' : 'bg-surface-800 border-zinc-700/80 text-zinc-300'}`;
+              });
+            });
+          });
+
+          document.querySelectorAll('.hyrox-level-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              hyroxConfig.level = btn.dataset.hyroxLevel;
+              document.querySelectorAll('.hyrox-level-btn').forEach(b => {
+                const active = b === btn;
+                b.className = `hyrox-level-btn min-h-[40px] px-1.5 rounded-2xl border text-[11px] font-bold transition ${active ? 'bg-orange-500/15 border-orange-500 text-orange-300' : 'bg-surface-800 border-zinc-700/80 text-zinc-300'}`;
+              });
+            });
+          });
+
+          document.getElementById('hyroxFocusChips')?.addEventListener('click', e => {
+            const btn = e.target.closest('button[data-hyrox-station]');
+            if (!btn) return;
+            const st = btn.dataset.hyroxStation;
+            const idx = hyroxConfig.focusStations.indexOf(st);
+            if (idx >= 0) hyroxConfig.focusStations.splice(idx, 1);
+            else hyroxConfig.focusStations.push(st);
+            renderHyroxFocusChips();
+          });
+
+          document.getElementById('btnClearHyroxFocus')?.addEventListener('click', () => {
+            hyroxConfig.focusStations = [];
+            renderHyroxFocusChips();
+          });
+
+          document.getElementById('btnToggleNewHyroxForm')?.addEventListener('click', () => {
+            showHyroxCreator = true;
+            renderHyroxSection();
+          });
+
+          document.getElementById('btnCancelNewHyrox')?.addEventListener('click', () => {
+            showHyroxCreator = false;
+            renderHyroxSection();
+          });
+
+          document.getElementById('hyroxProgramSelect')?.addEventListener('change', e => {
+            activeHyroxProgramId = e.target.value;
+            activeHyroxWeek = 1;
+            showHyroxCreator = false;
+            renderHyroxSection();
+          });
+
+          document.getElementById('btnGenerateHyroxProgram')?.addEventListener('click', () => {
+            const nameInput = document.getElementById('hyroxProgramName');
+            const prog = generateHyroxProgramData({
+              name: nameInput ? nameInput.value : '',
+              division: hyroxConfig.division,
+              weeks: hyroxConfig.weeks,
+              freq: hyroxConfig.freq,
+              level: hyroxConfig.level,
+              focusStations: hyroxConfig.focusStations
+            });
+            appData.hyroxPrograms.unshift(prog);
+            activeHyroxProgramId = prog.id;
+            activeHyroxWeek = 1;
+            showHyroxCreator = false;
+            if (nameInput) nameInput.value = '';
+            saveData();
+            renderHyroxSection();
+            showToast('Programme Hyrox généré !', 'emerald');
+          });
+
+          document.getElementById('hyroxActiveProgramView')?.addEventListener('click', e => {
+            const prog = (appData.hyroxPrograms || []).find(p => p.id === activeHyroxProgramId);
+            if (!prog) return;
+
+            const weekBtn = e.target.closest('button[data-hx-week]');
+            if (weekBtn) {
+              activeHyroxWeek = parseInt(weekBtn.dataset.hxWeek, 10) || 1;
+              renderHyroxSection();
+              return;
+            }
+
+            const renameBtn = e.target.closest('button[data-hx-rename]');
+            if (renameBtn) {
+              openRenameModal({
+                title: 'Renommer le programme Hyrox',
+                sub: 'Donne un nouveau nom à ta prépa Hyrox.',
+                currentValue: prog.name,
+                onSave: newName => {
+                  prog.name = newName;
+                  saveData();
+                  renderHyroxSection();
+                  showToast('Programme renommé !', 'emerald');
+                }
+              });
+              return;
+            }
+
+            const delBtn = e.target.closest('button[data-hx-delete]');
+            if (delBtn) {
+              openConfirm('Supprimer ce programme Hyrox ?', `Le suivi de "${prog.name}" sera supprimé.`, () => {
+                appData.hyroxPrograms = appData.hyroxPrograms.filter(p => p.id !== prog.id);
+                activeHyroxProgramId = null;
+                activeHyroxWeek = 1;
+                saveData();
+                renderHyroxSection();
+                showToast('Programme Hyrox supprimé');
+              });
+              return;
+            }
+
+            const launchBtn = e.target.closest('button[data-hx-launch]');
+            if (launchBtn) {
+              const sess = prog.sessions.find(s => s.id === launchBtn.dataset.hxLaunch);
+              if (!sess) return;
+              stopWodTimer();
+              wodRounds = 1;
+              const isEmom = sess.exercises.some(x => x.name.includes('EMOM'));
+              currentWod = {
+                format: isEmom ? 'EMOM' : 'FOR_TIME',
+                focusLabel: 'Hyrox',
+                badge: `HYROX • S${sess.week} J${sess.day} • ${sess.typeBadge}`,
+                title: sess.title,
+                subtitle: sess.coachCue,
+                totalSeconds: (sess.durationMin || 35) * 60,
+                warmupItems: [
+                  'Cardio progressif : 5 min trot souple ou Ski/Row léger',
+                  'Mobilité dynamique : hanches, chevilles, ouverture thoracique',
+                  'Activation : 2×10 fentes + 10 squats + 100 m accélération progressive'
+                ],
+                exercises: sess.exercises.map(ex => ({ ...ex }))
+              };
+              wodSecondsLeft = currentWod.totalSeconds;
+              wodSecondsElapsed = 0;
+              renderCurrentWod();
+              openWodActivePage();
+              return;
+            }
+
+            const compBtn = e.target.closest('button[data-hx-complete]');
+            if (compBtn) {
+              openHyroxSessionLogModal(prog.id, compBtn.dataset.hxComplete);
+              return;
+            }
+
+            const undoBtn = e.target.closest('button[data-hx-undo]');
+            if (undoBtn) {
+              const sess = prog.sessions.find(s => s.id === undoBtn.dataset.hxUndo);
+              if (!sess) return;
+              sess.completed = false;
+              sess.completedAt = null;
+              sess.score = '';
+              sess.notes = '';
+              saveData();
+              renderHyroxSection();
+              showToast('Validation annulée');
+            }
+          });
+
+          document.getElementById('hyroxLogCancel')?.addEventListener('click', closeHyroxSessionLogModal);
+          document.getElementById('hyroxSessionLogForm')?.addEventListener('submit', e => {
+            e.preventDefault();
+            if (!pendingHyroxLogCtx) return;
+            const prog = (appData.hyroxPrograms || []).find(p => p.id === pendingHyroxLogCtx.programId);
+            const sess = prog ? prog.sessions.find(s => s.id === pendingHyroxLogCtx.sessionId) : null;
+            if (!prog || !sess) return;
+            const score = (document.getElementById('hyroxLogScore')?.value || '').trim();
+            const notes = (document.getElementById('hyroxLogNotes')?.value || '').trim();
+            sess.completed = true;
+            sess.completedAt = getTodayISO();
+            sess.score = score;
+            sess.notes = notes;
+            appData.wodHistory.unshift({
+              id: `wh-${Date.now()}`,
+              title: `[Hyrox S${sess.week}J${sess.day}] ${sess.title}`,
+              date: sess.completedAt,
+              score,
+              notes: notes || prog.name,
+              format: 'FOR_TIME',
+              totalSeconds: (sess.durationMin || 35) * 60,
+              badge: `HYROX • ${sess.typeBadge}`,
+              exercises: sess.exercises.map(ex => ({ ...ex }))
+            });
+            saveData();
+            closeHyroxSessionLogModal();
+            renderHyroxSection();
+            renderWodHistory();
+            showToast('Séance Hyrox validée !', 'emerald');
+          });
+
+          // PROGRAMME FORCE : événements
+          document.getElementById('strProgLift')?.addEventListener('change', syncStrengthProgramFormHints);
+
+          document.querySelectorAll('.sp-freq-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              strProgConfig.freq = parseInt(btn.dataset.spFreq, 10) || 2;
+              document.querySelectorAll('.sp-freq-btn').forEach(b => {
+                const active = b === btn;
+                b.className = `sp-freq-btn min-h-[42px] rounded-2xl border text-xs font-bold transition ${active ? 'bg-orange-500/15 border-orange-500 text-orange-300' : 'bg-surface-800 border-zinc-700/80 text-zinc-300'}`;
+              });
+              syncStrengthProgramFormHints();
+            });
+          });
+
+          document.querySelectorAll('.sp-model-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              strProgConfig.model = btn.dataset.spModel || 'PEAKING';
+              document.querySelectorAll('.sp-model-btn').forEach(b => {
+                const active = b === btn;
+                b.className = `sp-model-btn min-h-[38px] px-2.5 rounded-xl border text-[11px] font-bold text-left transition ${active ? 'bg-orange-500/15 border-orange-500 text-orange-300' : 'bg-surface-800 border-zinc-700/80 text-zinc-300'}`;
+              });
+            });
+          });
+
+          document.querySelectorAll('.sp-weeks-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              strProgConfig.weeks = parseInt(btn.dataset.spWeeks, 10) || 6;
+              document.querySelectorAll('.sp-weeks-btn').forEach(b => {
+                const active = b === btn;
+                b.className = `sp-weeks-btn min-h-[38px] px-2.5 rounded-xl border text-[11px] font-bold transition ${active ? 'bg-orange-500/15 border-orange-500 text-orange-300' : 'bg-surface-800 border-zinc-700/80 text-zinc-300'}`;
+              });
+            });
+          });
+
+          document.getElementById('btnToggleNewStrProgram')?.addEventListener('click', () => {
+            showStrProgCreator = true;
+            renderStrengthProgramSection();
+          });
+
+          document.getElementById('btnCancelNewStrProgram')?.addEventListener('click', () => {
+            showStrProgCreator = false;
+            renderStrengthProgramSection();
+          });
+
+          document.getElementById('strProgramSelect')?.addEventListener('change', e => {
+            activeStrProgramId = e.target.value;
+            activeStrWeek = 1;
+            showStrProgCreator = false;
+            renderStrengthProgramSection();
+          });
+
+          document.getElementById('btnGenerateStrProgram')?.addEventListener('click', () => {
+            const lift = document.getElementById('strProgLift')?.value || LIFTS[0];
+            const rmInput = document.getElementById('strProg1RM');
+            const ref1RM = parseFloat(rmInput?.value);
+            const nameInput = document.getElementById('strProgName');
+            if (!(ref1RM > 0)) {
+              showToast('Entre un 1RM de référence (kg)', 'error');
+              rmInput?.focus();
+              return;
+            }
+            const prog = buildStrengthProgramData({
+              name: nameInput ? nameInput.value : '',
+              lift,
+              ref1RM,
+              freq: strProgConfig.freq,
+              weeks: strProgConfig.weeks,
+              model: strProgConfig.model
+            });
+            appData.strengthPrograms.unshift(prog);
+            activeStrProgramId = prog.id;
+            activeStrWeek = 1;
+            showStrProgCreator = false;
+            if (nameInput) nameInput.value = '';
+            saveData();
+            renderStrengthProgramSection();
+            showToast(`Programme ${lift} généré !`, 'emerald');
+          });
+
+          document.getElementById('strActiveProgramView')?.addEventListener('click', e => {
+            const prog = (appData.strengthPrograms || []).find(p => p.id === activeStrProgramId);
+            if (!prog) return;
+
+            const weekBtn = e.target.closest('button[data-sp-week]');
+            if (weekBtn) {
+              activeStrWeek = parseInt(weekBtn.dataset.spWeek, 10) || 1;
+              renderStrengthProgramSection();
+              return;
+            }
+
+            const renameBtn = e.target.closest('button[data-sp-rename]');
+            if (renameBtn) {
+              openRenameModal({
+                title: 'Renommer le programme Force',
+                sub: 'Donne un nouveau nom à ce cycle Force.',
+                currentValue: prog.name,
+                onSave: newName => {
+                  prog.name = newName;
+                  saveData();
+                  renderStrengthProgramSection();
+                  showToast('Programme renommé !', 'emerald');
+                }
+              });
+              return;
+            }
+
+            const delBtn = e.target.closest('button[data-sp-delete]');
+            if (delBtn) {
+              openConfirm('Supprimer ce programme Force ?', `Le suivi de "${prog.name}" sera supprimé.`, () => {
+                appData.strengthPrograms = appData.strengthPrograms.filter(p => p.id !== prog.id);
+                activeStrProgramId = null;
+                activeStrWeek = 1;
+                saveData();
+                renderStrengthProgramSection();
+                showToast('Programme Force supprimé');
+              });
+              return;
+            }
+
+            const valBtn = e.target.closest('button[data-sp-validate]');
+            if (valBtn) {
+              validateStrengthProgramSession(prog.id, valBtn.dataset.spValidate);
+              return;
+            }
+
+            const altBtn = e.target.closest('button[data-sp-alt]');
+            if (altBtn) {
+              openAltLoadModal(prog.id, altBtn.dataset.spAlt, false);
+              return;
+            }
+
+            const launchBtn = e.target.closest('button[data-sp-launch]');
+            if (launchBtn) {
+              launchStrengthProgramSession(prog.id, launchBtn.dataset.spLaunch);
+              return;
+            }
+
+            const undoBtn = e.target.closest('button[data-sp-undo]');
+            if (undoBtn) {
+              const sess = prog.sessions.find(s => s.id === undoBtn.dataset.spUndo);
+              if (!sess) return;
+              sess.status = 'pending';
+              sess.proposedKgSnapshot = null;
+              sess.actualKg = null;
+              sess.actualReps = '';
+              sess.notes = '';
+              sess.completedAt = null;
+              saveData();
+              renderStrengthProgramSection();
+              showToast('Séance remise en attente');
+              return;
+            }
+
+            const prBtn = e.target.closest('button[data-sp-save-pr]');
+            if (prBtn) {
+              const sess = prog.sessions.find(s => s.id === prBtn.dataset.spSavePr);
+              if (!sess || !(sess.actualKg > 0)) return;
+              const repEst = parseRepsForPrEstimate(sess.actualReps || sess.scheme, sess.repTarget);
+              appData.prs.push({
+                id: `pr-${Date.now()}`,
+                lift: prog.lift,
+                weight: sess.actualKg,
+                reps: repEst,
+                date: sess.completedAt || getTodayISO()
+              });
+              saveData();
+              renderPRs();
+              renderStrengthProgramSection();
+              showToast(`Nouveau PR ${prog.lift} enregistré !`, 'emerald');
+            }
+          });
+
+          document.getElementById('altLoadKg')?.addEventListener('input', updateAltLoadModalPreviews);
+          document.getElementById('altLoadReps')?.addEventListener('input', updateAltLoadModalPreviews);
+          document.getElementById('altLoadCancel')?.addEventListener('click', closeAltLoadModal);
+          document.getElementById('strengthAltLoadForm')?.addEventListener('submit', e => {
+            e.preventDefault();
+            if (!pendingAltLoadCtx) return;
+            const prog = (appData.strengthPrograms || []).find(p => p.id === pendingAltLoadCtx.programId);
+            const sess = prog ? prog.sessions.find(s => s.id === pendingAltLoadCtx.sessionId) : null;
+            if (!prog || !sess) return;
+
+            const actualKg = parseFloat(document.getElementById('altLoadKg')?.value);
+            const actualReps = (document.getElementById('altLoadReps')?.value || '').trim() || sess.scheme;
+            const notes = (document.getElementById('altLoadNotes')?.value || '').trim();
+            const wantRecalc = Boolean(document.getElementById('altLoadRecalc')?.checked) && !sess.isDeload;
+            const prWrapVisible = !document.getElementById('altLoadSavePrWrap')?.classList.contains('hidden');
+            const wantSavePr = prWrapVisible && Boolean(document.getElementById('altLoadSavePr')?.checked);
+
+            if (!(actualKg > 0)) {
+              showToast('Indique une charge valide (kg)', 'error');
+              return;
+            }
+
+            const propKg = getSessionProposedKg(prog, sess);
+            sess.proposedKgSnapshot = propKg;
+            sess.actualKg = actualKg;
+            sess.actualReps = actualReps;
+            sess.notes = notes;
+            sess.completedAt = getTodayISO();
+            sess.status = Math.abs(actualKg - propKg) < 0.01 ? 'validated' : 'alternative';
+
+            let recalcMsg = '';
+            if (wantRecalc) {
+              const ratio = Math.max(0.55, getSessionEffectiveRatio(prog, sess));
+              const rawImplied = actualKg / ratio;
+              const newWorking = roundWeightKg(Math.min(prog.working1RM * 1.22, Math.max(prog.working1RM * 0.78, rawImplied)));
+              if (newWorking > 0 && newWorking !== prog.working1RM) {
+                prog.working1RM = newWorking;
+                recalcMsg = ` • Charges suivantes ajustées (1RM ${formatKg(newWorking)} kg)`;
+              }
+            }
+
+            if (wantSavePr) {
+              const repForPr = parseRepsForPrEstimate(actualReps, sess.repTarget);
+              appData.prs.push({
+                id: `pr-${Date.now()}`,
+                lift: prog.lift,
+                weight: actualKg,
+                reps: repForPr,
+                date: sess.completedAt
+              });
+              renderPRs();
+            }
+
+            upsertStrengthHistoryFromProgram(prog, sess);
+            saveData();
+            const wasActive = pendingAltLoadCtx.fromActivePage;
+            closeAltLoadModal();
+            renderStrengthProgramSection();
+            renderStrengthHistory();
+            if (wasActive && currentStrength) renderCurrentStrength();
+            showToast(`Charge enregistrée : ${formatKg(actualKg)} kg${recalcMsg}`, 'emerald');
+          });
+
           setupPwa();
           safeRenderTab('prs');
           syncDurationWithMoves();
           renderFocusSkillsChips();
           renderStrengthLiftsChips();
           paintSliderTrack(document.getElementById('strengthDuration'));
+          renderHyroxSection();
           renderSavedWods();
           renderWodHistory();
+          renderStrengthProgramSection();
           renderSavedStrength();
           renderStrengthHistory();
         } catch (err) {
